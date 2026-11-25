@@ -12,20 +12,20 @@ export type Story = {
   status?: string;
   stats?: { n: string; l: string; src?: string }[]; // 2 to 4 big numbers; src only for market figures
   sections: { h: string; p: string[]; tag?: string }[]; // tag: Context, Brand, Web, App, Product, Result
-  extra?: string[]; // more gallery images beyond the project's media list
+  extra?: (string | string[])[]; // more gallery images beyond the project's media list; an inner array sits side by side 50/50
 };
 
 export const stories: Record<string, Story> = {
   haven: {
-    statement: 'Cyber insurance that feels calm: a web and mobile app that shows you’re covered and turns every leak into three clear steps.',
-    role: 'Product designer: brand, web app and mobile app',
-    scope: 'Brand identity, web dashboard, iOS and Android app, onboarding, leak resolution, claims',
-    status: 'Client work under NDA, shown under a new name and brand',
+    statement: 'Online identity protection that watches your personal data, warns you the moment it leaks and covers you up to $1M if your identity is stolen.',
+    role: 'Product designer who took the whole product from idea to launch in 10+ markets',
+    scope: 'A full startup from idea to launch: brand, positioning, web app, mobile app and the whole journey from sign-up to claims and prevention',
+    status: 'Shown under a new name and brand',
     stats: [
-      { n: '1.1M', l: 'identity theft reports in the US in a year', src: 'FTC, 2024' },
-      { n: '$12.5B', l: 'lost to fraud by US consumers', src: 'FTC, 2024' },
+      { n: '10+', l: 'markets at launch' },
+      { n: '4.8/5', l: 'user rating in the App Store' },
       { n: '$1M', l: 'identity theft cover in every Haven plan' },
-      { n: '3', l: 'steps to fix any leak' },
+      { n: '$12.5B', l: 'lost to fraud by US consumers', src: 'FTC, 2024' },
     ],
     sections: [
       { tag: 'Context', h: 'People want to be covered, not to run security tools',
@@ -37,13 +37,13 @@ export const stories: Record<string, Story> = {
       { tag: 'Web', h: 'Every leak opens as three short steps',
         p: ['Change the password, change it where you reused it, turn on two-step verification. Haven names the other accounts that share the password, and exposed data stays masked until you reveal it.'] },
       { tag: 'Web', h: 'Onboarding shows a real result in the first minute',
-        p: ['Right after payment Haven scans the email you signed up with, so a new customer sees what was found and how to fix it instead of an empty dashboard.'] },
+        p: ['Right after payment Haven scans the email you signed up with, so a new customer sees what was found and how to fix it instead of an empty dashboard. Seeing a real problem in their own data helped raise user conversion by 35%.'] },
       { tag: 'Web', h: 'A claim you can follow from submitted to payout',
         p: ['The policy is a card with who is covered, until when and for how much. Make a claim is the main action, and its status shows step by step until the decision.'] },
       { tag: 'App', h: 'Built for the moment something happens',
         p: ['The app starts with the push about a new leak and opens straight into the steps to fix it. Web and app share one set of components and tokens.'] },
     ],
-    extra: ['haven-brand-palette', 'haven-brand-arch', 'haven-app-lock', 'haven-app-home', 'haven-app-leak'],
+    extra: [['haven-brand-palette', 'haven-brand-arch'], 'haven-app-lock', 'haven-app-home', 'haven-app-leak'],
   },
 
   filevine: {

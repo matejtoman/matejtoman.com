@@ -31,10 +31,11 @@ const shape = async (k: string) => {
   const r = (m.width ?? 1) / (m.height ?? 1);
   return r < 0.8 ? 'tall' : r < 1.25 ? 'square' : 'wide';
 };
-const paired = story.sections.map((_, i) => gallery[i]);
+const paired = story.sections.map((_, i) => gallery[i] as string);
 const rest = gallery.slice(story.sections.length);
 const rows: { kind: string; items: string[] }[] = [];
 for (const k of rest) {
+  if (Array.isArray(k)) { rows.push({ kind: 'pair', items: k }); continue; }
   const kind = await shape(k);
   const last = rows.at(-1), max = kind === 'tall' ? 3 : kind === 'square' ? 2 : 1;
   if (last && last.kind === kind && last.items.length < max) last.items.push(k); else rows.push({ kind, items: [k] });
@@ -84,7 +85,7 @@ const description = story.statement.replace(/\[NEED: [^\]]+\]/g, '').trim();
       <section class="cs-gal" aria-label={`${name} work`}>
         {rows.map((r) => (
           <div class={`row ${r.kind}`}>
-            {r.items.map((g) => <Media k={g} class="rv" controls sizes={r.kind === 'wide' ? '100vw' : r.kind === 'square' ? '50vw' : '33vw'} />)}
+            {r.items.map((g) => <Media k={g} class="rv" controls sizes={r.kind === 'wide' ? '100vw' : r.kind === 'square' || r.kind === 'pair' ? '50vw' : '33vw'} />)}
           </div>
         ))}
       </section>
@@ -151,7 +152,7 @@ const description = story.statement.replace(/\[NEED: [^\]]+\]/g, '').trim();
 
   .cs-gal{display:grid;gap:8px;padding:0 var(--pad)}
   .cs-gal .row{display:grid;gap:8px}
-  .cs-gal .row.square{grid-template-columns:repeat(2,1fr)}
+  .cs-gal .row.square,.cs-gal .row.pair{grid-template-columns:repeat(2,1fr)}
   .cs-gal .row.tall{grid-template-columns:repeat(3,1fr);align-items:start}
   .cs-gal img,.cs-gal video{width:100%;border-radius:var(--r)}
   .rv{opacity:0;transform:translateY(32px);transition:opacity var(--reveal) var(--ease),transform var(--reveal) var(--ease)}
