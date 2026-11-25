@@ -109,7 +109,7 @@ export const stories: Record<string, Story> = {
       { n: '3', l: 'touchpoints rebranded: app, website, pitch' },
     ],
     sections: [
-      { tag: 'Context', h: 'Kegg makes fertility tracking clear enough to act on',
+      { tag: 'Context', h: 'kegg makes fertility tracking clear enough to act on',
         p: ['kegg Tech builds a connected device and app that give women personal insights about their fertility. I joined as product designer during a key growth stage.'] },
       { tag: 'Brand', h: 'One rebrand across the app, the website and the pitch',
         p: ['I led the full rebrand so the product feels modern and trustworthy wherever a user or an investor meets it.'] },
