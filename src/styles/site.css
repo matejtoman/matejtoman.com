@@ -121,3 +121,9 @@ main{transition:opacity var(--base) var(--ease)}
   .tile:hover img,.tile:hover video{transform:none}
   .preview{display:none}
 }
+
+/* easter egg: caret after the name. Blinks 5 times on load (WCAG 2.2.2: stops within 5 s),
+   blinks again while the name is hovered, solid with reduced motion. */
+.caret{display:inline-block;width:2px;height:1.15em;margin-left:3px;background:var(--acc);vertical-align:-0.22em;animation:blink 1s steps(1) 5}
+.brand:hover .caret,.brand:focus-visible .caret{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}

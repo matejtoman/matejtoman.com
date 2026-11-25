@@ -12,7 +12,7 @@ const still = (k: string) => `/img/${k.replace(/\.(mp4|webm)$/i, '')}.jpg`;
 ---
 <Base title={`${c.name} · Matej Toman`} description={c.statement} image={still(c.hero)}>
   <header class="hdr" id="hdr">
-    <a class="brand link" href="/">← Matej Toman <span>Senior Product Designer</span></a>
+    <a class="brand link" href="/">← Matej Toman<i class="caret" aria-hidden="true"></i> <span>Senior Product Designer</span></a>
     <nav><a class="link" href={site.resume}>Résumé</a><a class="link" href={`mailto:${site.email}`}>Email</a></nav>
   </header>
   <main class="cs">
