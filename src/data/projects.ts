@@ -65,7 +65,7 @@ export type CaseStudy = {
 
 export const cases: CaseStudy[] = [
   { slug: 'filevine', name: 'Filevine', type: 'Web design, design system', year: '2025',
-    thumb: 'fv-cover', hero: 'fv-cover', gallery: ['fv-wall'], next: 'sciforium',
+    thumb: 'fv-cover.mp4', hero: 'fv-cover.mp4', gallery: ['fv-system-scroll.mp4', 'fv-wall'], next: 'sciforium',
     statement: 'A modular website for a legal AI platform, built from 30+ sections that teams can assemble without a designer.',
     text: ['Filevine is a legal work platform that thousands of law firms use to run their cases, documents and deadlines. With LOIS, its Legal Operating Intelligence System, Filevine brings AI into the everyday work of legal teams.',
       'I designed the new Filevine and LOIS website as a modular system: a library of more than 30 sections, each in light and dark variants and in desktop and mobile layouts, built on shared foundations for color, type, spacing and components.'] },
