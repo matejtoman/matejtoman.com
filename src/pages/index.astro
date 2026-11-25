@@ -39,6 +39,7 @@ const open = ['Open', 'to', 'new', 'challenges,'];
         <><a class="case w" data-media={c.thumb} href={`/work/${c.slug}`}><img src={`/img/w/${c.thumb.replace(/\.(mp4|webm)$/i, '')}-400.webp`} data-full={`/img/w/${c.thumb.replace(/\.(mp4|webm)$/i, '')}-1200.webp`} alt="" width="400" height="225" /> {c.name}{i < cases.length - 1 ? ',' : ''}</a> </>
       ))}
       {tail.map((w) => <><span class="w">{w}</span> </>)}
+      <br />
       {open.map((w) => <><span class="w mute">{w}</span> </>)}
       <a class="w mail" href={`mailto:${site.email}`}>email me <b>↗</b></a>
     </h1>

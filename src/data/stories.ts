@@ -13,6 +13,28 @@ export type Story = {
 };
 
 export const stories: Record<string, Story> = {
+  haven: {
+    statement: 'Cyber insurance that feels calm: a web and mobile app that shows you’re covered and turns every leak into three clear steps.',
+    role: 'Product designer: brand, web app and mobile app',
+    scope: 'Brand identity, web dashboard, iOS and Android app, onboarding, claims',
+    status: 'Client work under NDA, shown under a new name and brand',
+    sections: [
+      { h: 'People want to be covered, not to run security tools',
+        p: ['Haven is consumer cyber insurance with dark web monitoring. It watches your email addresses, passwords, identity documents and financial data, and covers up to $1,000,000 if your identity is stolen.',
+            'Its customers don’t want another security dashboard. So every screen answers two questions first: am I covered, and has anything leaked?'] },
+      { h: 'Calm by default, red only when something needs you',
+        p: ['The brand is built on a calm blue and one shape: the arch from the logo, a doorway into a safe place. It frames the photography, carries the status on Home and replaces the glass and glow effects of the first direction.',
+            'Alert red appears only when there is something to do. The rest of the time the app says what it is doing in plain words: you’re covered, the last scan was six minutes ago.'] },
+      { h: 'Every leak opens as three short steps',
+        p: ['A leak is not a scary list of exposed data. It opens as a checklist: change the password, change it where you reused it, turn on two-step verification. Progress is saved, and the leak is marked as reviewed when you are done.',
+            'Onboarding runs a live dark web scan, so the first thing a new customer sees is a real result and a way to fix it.'] },
+      { h: 'One product on the web and in your pocket',
+        p: ['The web dashboard handles sign-up, billing and claims. The mobile app is built for the moment something happens: the push notification, the steps to fix it and the status of a claim, from submitted to payout.',
+            'Both run on one set of components and tokens, so a status pill, a card or a progress bar means the same thing everywhere.'] },
+    ],
+    extra: ['haven-brand-palette', 'haven-brand-arch', 'haven-app-lock', 'haven-app-home', 'haven-app-leak', 'haven-web-home', 'haven-web-cover'],
+  },
+
   filevine: {
     statement: 'A modular website for a legal AI platform, built from 30+ sections that teams can assemble without a designer.',
     role: 'Product designer, website and design system',

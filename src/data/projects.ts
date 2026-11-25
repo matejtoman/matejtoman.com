@@ -13,6 +13,8 @@ export type Project = {
 };
 
 export const projects: Record<string, Project> = {
+  haven: { slug: 'haven', name: 'Haven', type: 'Brand, web, mobile app', year: '2026', h: 440, href: '/work/haven',
+    media: ['haven-cover'], text: '' },
   filevine: { slug: 'filevine', name: 'Filevine', type: 'Web, design system', year: '2025', h: 440, href: '/work/filevine',
     media: ['fv-cover.mp4'], text: '' },
   sciforium: { slug: 'sciforium', name: 'Sciforium', type: 'Brand, web, product', year: '2026', h: 440, href: '/work/sciforium',
@@ -59,7 +61,7 @@ export const projects: Record<string, Project> = {
 
 /* Masonry columns, top to bottom. */
 export const columns: string[][] = [
-  ['filevine', 'dovera', 'emclient', 'finversum', 'toptal'],
+  ['haven', 'filevine', 'dovera', 'emclient', 'finversum', 'toptal'],
   ['sciforium', 'csob', 'gamee', 'ksc', 'helmut-newton'],
   ['kegg', 'scout-ai', 'decision-rules', 'malinna', 'ruepoint'],
 ];
@@ -71,6 +73,11 @@ export type CaseStudy = {
 };
 
 export const cases: CaseStudy[] = [
+  { slug: 'haven', name: 'Haven', type: 'Brand, web, mobile app', year: '2026',
+    thumb: 'haven-cover', hero: 'haven-cover', gallery: ['haven-wall.mp4', 'haven-brand-cover', 'haven-collage-stack', 'haven-collage-devices'], next: 'filevine',
+    statement: 'Cyber insurance that feels calm: a web and mobile app that shows you’re covered and turns every leak into three clear steps.',
+    text: ['Haven is consumer cyber insurance with dark web monitoring. It watches your personal data and covers up to $1,000,000 if your identity is stolen.',
+      'I designed the brand, the web dashboard and the mobile app around one idea: show people they are covered, and turn every leak into a few clear steps.'] },
   { slug: 'filevine', name: 'Filevine', type: 'Web design, design system', year: '2025',
     thumb: 'fv-cover.mp4', hero: 'fv-cover.mp4', gallery: ['fv-system-scroll.mp4', 'fv-wall'], next: 'sciforium',
     statement: 'A modular website for a legal AI platform, built from 30+ sections that teams can assemble without a designer.',
@@ -88,7 +95,7 @@ export const cases: CaseStudy[] = [
 ];
 
 export const about = [
-  ['2026', 'Sciforium', 'Brand, web, product'], ['2026', 'ČSOB', 'Web redesign'],
+  ['2026', 'Haven', 'Brand, web, mobile app'], ['2026', 'Sciforium', 'Brand, web, product'], ['2026', 'ČSOB', 'Web redesign'],
   ['2025', 'Filevine', 'Web, design system'], ['2025', 'Decision Rules', 'Website'],
   ['2025', 'Malinna', 'E-commerce'], ['2024–25', 'Kegg', 'Product, brand'],
   ['2024', 'Dôvera', 'UX, UI'], ['2024', 'Finversum', 'Product'],
