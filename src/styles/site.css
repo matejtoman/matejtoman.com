@@ -50,7 +50,9 @@ main{padding-top:152px}
 .tile.in{opacity:1;transform:none;transition:opacity var(--base) var(--ease),transform var(--fast) var(--ease),clip-path var(--slow) var(--ease)}
 .tile img,.tile video{width:100%;height:100%;object-fit:cover;transition:transform var(--slow) var(--ease)}
 /* hover: the frame pulls in around the work, the work itself stays put */
-.tile:hover,.tile:focus-visible{clip-path:inset(12px round var(--r))}
+/* clip the media, not the tile: a clipped tile shrinks its own hover area, so a cursor near the edge flickered on and off */
+.tile>:not(.chip){clip-path:inset(0 round var(--r));transition:clip-path var(--slow) var(--ease)}
+.tile:hover>:not(.chip),.tile:focus-visible>:not(.chip){clip-path:inset(12px round var(--r))}
 .tile:active{transform:scale(.98)}
 .chip{position:absolute;left:20px;bottom:20px;display:flex;gap:12px;padding:6px 8px;background:var(--bg);border-radius:4px;font-size:12px;opacity:0;transform:translateY(8px);transition:opacity var(--base) var(--ease),transform var(--base) var(--ease)}
 .chip span:nth-child(2){color:var(--mute)}
@@ -137,12 +139,12 @@ main{transition:opacity var(--base) var(--ease)}
 }
 @media (hover:none){
   .chip{opacity:1;transform:none;left:8px;bottom:8px}
-  .tile:hover{clip-path:inset(0 round var(--r))}
+  .tile:hover>:not(.chip){clip-path:inset(0 round var(--r))}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:1ms!important;animation:none!important}
   .sentence .w,.tile{opacity:1;transform:none}
-  .tile:hover,.tile:focus-visible{clip-path:none}
+  .tile:hover>:not(.chip),.tile:focus-visible>:not(.chip){clip-path:none}
   .preview{display:none}
 }
 
