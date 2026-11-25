@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Media from '../components/Media.astro';
 import { projects, columns, cases, about, site } from '../data/projects';
 
-const sheetData = Object.fromEntries(Object.values(projects).map((p) => [p.slug, { n: p.name, t: p.type, y: p.year, m: p.media, d: p.text }]));
+const sheetData = Object.fromEntries(Object.values(projects).filter((p) => !p.href).map((p) => [p.slug, { n: p.name, t: p.type, y: p.year, m: p.media, d: p.text }]));
 const lead = ['I', 'design', 'products', 'for'];
 const tail = ['and', 'a', 'top-3', 'Czech', 'bank.'];
 const open = ['Open', 'to', 'senior', 'roles,'];
@@ -41,9 +41,9 @@ const open = ['Open', 'to', 'senior', 'roles,'];
       {columns.map((col, ci) => (
         <div class="col">
           {col.map((slug) => { const p = projects[slug]; return (
-            <a class="tile" href={`#${p.slug}`} data-key={p.slug} style={`aspect-ratio:469/${p.h};transition-delay:${Math.min(ci * 60, 400)}ms`} aria-label={`${p.name}, ${p.type}, ${p.year}. Open project`}>
+            <a class="tile" href={p.href ?? `#${p.slug}`} data-key={p.slug} style={`aspect-ratio:469/${p.h};transition-delay:${Math.min(ci * 60, 400)}ms`} aria-label={`${p.name}, ${p.type}, ${p.year}. ${p.href ? 'Case study' : 'Open project'}`}>
               <Media k={p.media[0]} />
-              <span class="chip"><span>{p.name}</span><span>{p.type}</span><span>{p.year}</span><span>Open +</span></span>
+              <span class="chip"><span>{p.name}</span><span>{p.type}</span><span>{p.year}</span><span>{p.href ? 'Case study →' : 'Open +'}</span></span>
             </a>
           ); })}
         </div>
@@ -177,7 +177,7 @@ const open = ['Open', 'to', 'senior', 'roles,'];
       }, REDUCE ? 0 : 500);
     }
     grid.addEventListener('click', (e) => {
-      const t = (e.target as Element).closest<HTMLElement>('.tile'); if (!t) return;
+      const t = (e.target as Element).closest<HTMLElement>('.tile'); if (!t || !P[t.dataset.key!]) return;
       e.preventDefault(); openSheet(t.dataset.key!, t);
     });
     wrap.addEventListener('click', (e) => { if ((e.target as Element).closest('[data-close]')) closeSheet(); });

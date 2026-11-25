@@ -9,10 +9,13 @@ export type Project = {
   media: string[];
   text: string;
   h: number; // tile height at 469 px width (masonry rhythm)
+  href?: string; // set for case studies: the tile links to the page instead of opening in place
 };
 
 export const projects: Record<string, Project> = {
-  dovera: { slug: 'dovera', name: 'Dôvera', type: 'UX, UI', year: '2024', h: 500,
+  filevine: { slug: 'filevine', name: 'Filevine', type: 'Web, design system', year: '2025', h: 440, href: '/work/filevine',
+    media: ['fv-wall'], text: '' },
+  dovera: { slug: 'dovera', name: 'Dôvera', type: 'UX, UI', year: '2024', h: 460,
     media: ['dovera-cover', 'dovera-collage-wall', 'dovera-collage-stack'],
     text: 'Dôvera, a health insurance company, celebrated its 30th anniversary with its biggest rebrand and redesign to date. This included updating all of their online portals for patients, doctors, suppliers, and the whole healthcare network.' },
   csob: { slug: 'csob', name: 'ČSOB', type: 'Web redesign, NDA', year: '2026', h: 440,
@@ -24,7 +27,7 @@ export const projects: Record<string, Project> = {
   malinna: { slug: 'malinna', name: 'Malinna', type: 'E-commerce', year: '2025', h: 520,
     media: ['malinna-cover', 'malinna-collage-wall', 'malinna-collage-stack'],
     text: 'MALINNA° is a leading brand in the Czech and Slovak markets for organic cosmetics. They decided it was time to redesign their online store to match their growth and strengthen their position.' },
-  finversum: { slug: 'finversum', name: 'Finversum', type: 'Product', year: '2024', h: 480,
+  finversum: { slug: 'finversum', name: 'Finversum', type: 'Product', year: '2024', h: 420,
     media: ['finv-cover', 'collage-1-wall-tilted', 'collage-2-stagger'],
     text: 'Finversum is building the future of finance with an AI-driven platform that connects products and services in one place.' },
   'scout-ai': { slug: 'scout-ai', name: 'Scout AI', type: 'Product', year: '2023', h: 600,
@@ -39,10 +42,10 @@ export const projects: Record<string, Project> = {
   'helmut-newton': { slug: 'helmut-newton', name: 'Helmut Newton', type: 'Exhibition branding', year: '2019', h: 600,
     media: ['helmut-cover'],
     text: 'Branding and design for a major Helmut Newton exhibition at Museum Kampa.' },
-  toptal: { slug: 'toptal', name: 'Toptal', type: 'Product', year: '2015', h: 420,
+  toptal: { slug: 'toptal', name: 'Toptal', type: 'Product', year: '2015', h: 380,
     media: ['toptal-cover'],
     text: 'Toptal is a global network of elite freelance talent specializing in software development, design, and finance.' },
-  emclient: { slug: 'emclient', name: 'eM Client', type: 'Product', year: '2015', h: 420,
+  emclient: { slug: 'emclient', name: 'eM Client', type: 'Product', year: '2015', h: 380,
     media: ['emclient-cover', 'emclient-collage-wall', 'emclient-collage-stack'],
     text: 'eM Client is an email, calendar, tasks and contacts app for desktop and mobile.' },
   ksc: { slug: 'ksc', name: 'Košice Airport', type: 'Brand identity', year: '2012', h: 480,
@@ -52,8 +55,8 @@ export const projects: Record<string, Project> = {
 
 /* Masonry columns, top to bottom. */
 export const columns: string[][] = [
-  ['dovera', 'helmut-newton', 'emclient', 'finversum'],
-  ['csob', 'gamee', 'ksc', 'toptal'],
+  ['filevine', 'dovera', 'emclient', 'finversum', 'toptal'],
+  ['csob', 'gamee', 'ksc', 'helmut-newton'],
   ['scout-ai', 'decision-rules', 'malinna', 'ruepoint'],
 ];
 
