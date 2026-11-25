@@ -1,5 +1,7 @@
 ---
 import { CYCLE } from '../data/cycle';
+import SIZES from '../data/img-sizes.json';
+import sharp from 'sharp';
 /* One media slot: image, or looping video with a .jpg poster (see src/data/projects.ts). */
 interface Props { k: string; class?: string; lazy?: boolean; controls?: boolean; alt?: string; sizes?: string }
 const { k, class: cls = '', lazy = true, controls = false, alt = '', sizes = '100vw' } = Astro.props;
@@ -9,9 +11,11 @@ const base = k.replace(/\.(mp4|webm)$/i, '');
 const poster = `/img/${base}.jpg`;
 const vPoster = `/img/w/${base}-${controls ? 1600 : 1200}.webp`;
 const small = `/vid/w/${base}-1200.mp4`;
-const srcset = [400, 800, 1200, 1600].map((w) => `/img/w/${base}-${w}.webp ${w}w`).join(', ');
+const widths: number[] = (SIZES as Record<string, number[]>)[base] ?? [400, 800, 1200, 1600];
+const meta = isVid ? null : await sharp(`public${poster}`).metadata();
+const set = (fmt: string) => widths.map((w) => `/img/w/${base}-${w}.${fmt} ${w}w`).join(', ');
 ---
-{!isVid && <img class={cls} src={poster} srcset={srcset} sizes={sizes} alt={alt} loading={lazy ? 'lazy' : 'eager'} decoding="async" />}
+{!isVid && <picture><source type="image/avif" srcset={set('avif')} sizes={sizes} /><img class={cls} src={poster} srcset={set('webp')} sizes={sizes} alt={alt} width={meta?.width} height={meta?.height} loading={lazy ? 'lazy' : 'eager'} decoding="async" /></picture>}
 {isVid && !controls && <video class={cls} data-src={`/vid/${k}`} data-small={small} poster={vPoster} muted loop={!cycle} data-cycle={cycle || undefined} playsinline preload="none" aria-label={alt || undefined}></video>}
 {isVid && controls && (
   <span class={`vwrap ${cls}`}>

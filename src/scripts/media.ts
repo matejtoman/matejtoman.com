@@ -10,10 +10,11 @@ export { CYCLE };
 export const isVid = (k: string) => /\.(mp4|webm)$/i.test(k);
 export const poster = (k: string) => `/img/${k.replace(/\.(mp4|webm)$/i, '')}.jpg`;
 
-export const srcset = (k: string) => { const b = k.replace(/\.(mp4|webm)$/i, ''); return [400, 800, 1200, 1600].map((w) => `/img/w/${b}-${w}.webp ${w}w`).join(', '); };
+import SIZES from '../data/img-sizes.json';
+export const srcset = (k: string, fmt = 'webp') => { const b = k.replace(/\.(mp4|webm)$/i, ''); return ((SIZES as Record<string, number[]>)[b] ?? [400, 800, 1200, 1600]).map((w) => `/img/w/${b}-${w}.${fmt} ${w}w`).join(', '); };
 
 export function mediaHTML(k: string, { cls = '', lazy = true, controls = false, sizes = '100vw' } = {}) {
-  if (!isVid(k)) return `<img class="${cls}" src="${poster(k)}" srcset="${srcset(k)}" sizes="${sizes}" alt=""${lazy ? ' loading="lazy"' : ''}>`;
+  if (!isVid(k)) return `<picture><source type="image/avif" srcset="${srcset(k, 'avif')}" sizes="${sizes}"><img class="${cls}" src="${poster(k)}" srcset="${srcset(k)}" sizes="${sizes}" alt=""${lazy ? ' loading="lazy"' : ''}></picture>`;
   const b = k.replace(/\.(mp4|webm)$/i, '');
   const v = `<video data-src="/vid/${k}" data-small="/vid/w/${b}-1200.mp4" poster="/img/w/${b}-${controls ? 1600 : 1200}.webp" muted${CYCLE.has(k) ? ' data-cycle' : ' loop'} playsinline preload="none"${controls ? '' : ` class="${cls}"`}></video>`;
   return controls ? `<span class="vwrap ${cls}">${v}<button class="vbtn" type="button">Pause</button></span>` : v;
