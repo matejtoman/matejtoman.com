@@ -5,9 +5,9 @@ const { k, class: cls = '', lazy = true, controls = false, alt = '', sizes = '10
 const isVid = /\.(mp4|webm)$/i.test(k);
 const base = k.replace(/\.(mp4|webm)$/i, '');
 const poster = `/img/${base}.jpg`;
-const vPoster = `/img/w/${base}-${controls ? 1600 : 800}.webp`;
-const small = `/vid/w/${base}-800.mp4`;
-const srcset = [400, 800, 1600].map((w) => `/img/w/${base}-${w}.webp ${w}w`).join(', ');
+const vPoster = `/img/w/${base}-${controls ? 1600 : 1200}.webp`;
+const small = `/vid/w/${base}-1200.mp4`;
+const srcset = [400, 800, 1200, 1600].map((w) => `/img/w/${base}-${w}.webp ${w}w`).join(', ');
 ---
 {!isVid && <img class={cls} src={poster} srcset={srcset} sizes={sizes} alt={alt} loading={lazy ? 'lazy' : 'eager'} decoding="async" />}
 {isVid && !controls && <video class={cls} data-src={`/vid/${k}`} data-small={small} poster={vPoster} muted loop playsinline preload="none" aria-label={alt || undefined}></video>}
