@@ -41,7 +41,7 @@ for (const k of gallery) {
 /* [NEED: ...] renders as a visible placeholder so gaps are impossible to miss. */
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const fmt = (t: string) => esc(t).replace(/\[NEED: ([^\]]+)\]/g, '<mark class="need">NEED: $1</mark>');
-const facts = [['Role', story.role], ['Scope', story.scope], ['Team', story.team], ['Status', story.status]].filter(([, v]) => v) as [string, string][];
+const facts = [['Role', story.role], ['Scope', story.scope ?? type], ['Team', story.team], ['Status', story.status]].filter(([, v]) => v) as [string, string][];
 const description = story.statement.replace(/\[NEED: [^\]]+\]/g, '').trim();
 ---
 <Base title={`${name} · Matej Toman`} description={description} image={still(hero)}>
@@ -50,7 +50,7 @@ const description = story.statement.replace(/\[NEED: [^\]]+\]/g, '').trim();
     <nav><a class="link" href={site.resume}>Résumé</a><a class="link" href={`mailto:${site.email}`}>Email</a></nav>
   </header>
   <main class="cs">
-    <p class="cs-meta"><span>{name}</span><span>{type}</span><span>{year}</span></p>
+    <p class="cs-meta"><span>{name}</span><span>{year}</span></p>
     <figure class="cs-hero" id="hero"><Media k={hero} lazy={false} controls alt={`${name}, ${type}`} /></figure>
 
     <section class="cs-intro rv">
@@ -97,8 +97,8 @@ const description = story.statement.replace(/\[NEED: [^\]]+\]/g, '').trim();
 
 <style is:global>
   .cs{padding-top:72px}
-  .cs-meta{display:grid;grid-template-columns:repeat(3,1fr);padding:0 var(--pad) 8px}
-  .cs-meta span:nth-child(2){color:var(--mute)}.cs-meta span:last-child{color:var(--mute);text-align:right}
+  .cs-meta{display:flex;justify-content:space-between;padding:0 var(--pad) 8px}
+  .cs-meta span:last-child{color:var(--mute)}
   .cs-hero{position:relative;margin:0 var(--pad);border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;clip-path:inset(0 4% 0 4% round var(--r));opacity:0;transition:clip-path var(--reveal) var(--ease),opacity var(--reveal) var(--ease)}
   .cs-hero.in{clip-path:inset(0 0 0 0 round var(--r));opacity:1}
   .cs-hero img,.cs-hero video{width:100%;height:100%;object-fit:cover}
@@ -129,7 +129,6 @@ const description = story.statement.replace(/\[NEED: [^\]]+\]/g, '').trim();
   .cs-next{display:flex;justify-content:space-between;padding:32px 0 20px;margin:24px var(--pad) 0;border-top:1px solid var(--line)}
   @media (max-width:900px){.cs-intro,.cs-sec{grid-template-columns:1fr}.cs-intro{gap:32px}}
   @media (max-width:600px){
-    .cs-meta{grid-template-columns:1fr auto}.cs-meta span:nth-child(2){grid-row:2;grid-column:1/-1}
     .cs-hero{aspect-ratio:4/3}
     .cs-intro{padding:24px var(--pad) 56px}
     .cs-sec{padding-bottom:48px}.cs-sec div{font-size:14px}
