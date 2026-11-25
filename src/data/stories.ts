@@ -55,21 +55,24 @@ export const stories: Record<string, Story> = {
   },
 
   sciforium: {
-    statement: 'One identity across the brand, the marketing site and the developer console.',
-    role: 'Designer: brand, website and product',
-    scope: 'Brand identity, marketing website, developer console, design system',
+    statement: 'A developer console for running open AI models: pick one, call it through one API, or deploy it on your own GPUs.',
+    role: 'Designer: product, brand and website',
+    scope: 'Developer console, brand identity, marketing website, design system',
     team: '[NEED: founders and engineers you worked with]',
     status: '[NEED: live, or launch date]',
     sections: [
-      { h: 'Open AI models on Sciforium’s own hardware, behind one API',
-        p: ['Sciforium is an AI infrastructure company from San Francisco. It runs open models on its own hardware and gives developers one OpenAI-compatible API to use them. The company is backed by AMD and SignalFire.'] },
-      { h: 'Brand, website and console designed as one product',
-        p: ['I designed the brand, the marketing website and the developer console where teams choose a model, get their API keys and deploy.',
-            'All three sit on one shared design system, so the type, color and components a developer sees on the website are the same ones they work with in the console.'] },
+      { h: 'Every way to run a model, in one console',
+        p: ['Sciforium is an AI infrastructure company from San Francisco, backed by AMD and SignalFire. It runs open models on its own AMD Instinct GPUs and gives developers one OpenAI-compatible API to call them.',
+            'The console brings it all into one place: serverless models paid per token, the Decisions API with Sciforium’s own Solon model, On-Demand and dedicated GPUs, and training for drafters and decision models. Every model page puts the price and working code side by side.'] },
+      { h: 'The price is clear before you deploy',
+        p: ['Reserving GPUs is the most expensive step in the console, so On-Demand is a three-step configurator with a summary that updates as you choose: model, deployment shape, duration and replicas, then GPU-hours, rate and the total.',
+            'Each shape lists its quantization, context length and GPUs per replica, so an engineer can compare options without opening the docs.'] },
+      { h: 'One design system for the console, the brand and the website',
+        p: ['I designed the console together with the brand and the marketing website. All three share the same type, color and components, so moving from the website into the console feels like one product.',
+            'Inside the console the brand stays quiet: warm neutrals, Bitter for headings, a mono face for numbers and code, and the magenta accent only where it means something, like Sciforium’s own models or a probability.'] },
       { h: 'Results',
         p: ['[NEED: one result: launch date, signups, time to first API call, or what the founders said]'] },
     ],
-    extra: ['sciforium-module-01', 'sciforium-module-03', 'sciforium-module-05'],
   },
 
   kegg: {
