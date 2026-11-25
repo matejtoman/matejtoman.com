@@ -205,6 +205,7 @@ const open = ['Open', 'to', 'new', 'challenges,'];
     const fromHash = () => {
       const slug = decodeURIComponent(location.hash.slice(1));
       if (slug === 'about') return setAbout(true);
+      if (document.querySelector(`.tile[data-key="${CSS.escape(slug)}"]`)) return location.replace(`/work/${slug}`); /* old Squarespace #slug links */
       if (P[slug] && wrap.hidden) openSheet(slug, document.querySelector<HTMLElement>(`.tile[data-key="${slug}"]`));
     };
     /* footer switch: pause or resume all video (WCAG 2.2.2) */

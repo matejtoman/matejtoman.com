@@ -63,10 +63,16 @@ const description = story.statement.replace(/\[NEED: [^\]]+\]/g, '').trim();
 
     <figure class="cs-hero" id="hero"><Media k={hero} lazy={false} controls alt={`${name}, ${type}`} /></figure>
 
+    {story.stats && (
+      <section class="cs-stats rv" aria-label="In numbers">
+        {story.stats.map((x) => <div><b>{x.n}</b><span>{x.l}</span>{x.src && <small>{x.src}</small>}</div>)}
+      </section>
+    )}
+
     {story.sections.map((s, i) => (
       <section class:list={['cs-row', 'rv', { flip: i % 2 === 1, solo: !paired[i] }]}>
         <div class="cs-txt">
-          <span class="cs-n">{String(i + 1).padStart(2, '0')}</span>
+          <span class="cs-n">{String(i + 1).padStart(2, '0')}{s.tag && <> · {s.tag}</>}</span>
           <h2>{s.h}</h2>
           <div class="cs-p">{s.p.map((t) => <p set:html={fmt(t)} />)}</div>
         </div>
@@ -133,6 +139,13 @@ const description = story.statement.replace(/\[NEED: [^\]]+\]/g, '').trim();
   .cs-p p+p{margin-top:14px}
   .cs-img{border-radius:var(--r);overflow:hidden;min-height:100%}
   .cs-img img,.cs-img video,.cs-img .vwrap{width:100%;height:100%;object-fit:cover}
+
+  /* big numbers: project facts first, market context marked with its source */
+  .cs-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;padding:56px var(--pad) 64px}
+  .cs-stats div{display:grid;gap:10px;align-content:start;border-top:1px solid var(--line, rgba(127,127,127,.25));padding-top:16px}
+  .cs-stats b{font:400 clamp(40px,5vw,76px)/1 var(--sans);letter-spacing:-0.035em}
+  .cs-stats span{max-width:24ch}
+  .cs-stats small{color:var(--mute);font:11px/1.4 var(--mono)}
 
   .need{background:none;color:var(--acc);border:1px dashed var(--acc);border-radius:2px;padding:0 4px;font:12px/1.6 var(--mono)}
 

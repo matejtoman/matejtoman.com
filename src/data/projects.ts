@@ -59,6 +59,9 @@ export const projects: Record<string, Project> = {
     text: 'Košice International Airport wanted a full brand refresh, and my concept was chosen. Together, we created a new visual identity.' },
 };
 
+/* Every project has its own case study page. */
+for (const p of Object.values(projects)) p.href ??= `/work/${p.slug}`;
+
 /* Masonry columns, top to bottom. */
 export const columns: string[][] = [
   ['haven', 'filevine', 'dovera', 'emclient', 'finversum', 'toptal'],
