@@ -24,9 +24,14 @@ function syncBtn(w: Element) {
   b.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video');
 }
 
+/* Global motion switch: off with reduced motion, Save-Data, or after the visitor paused it. */
+let motionOff = REDUCE || !!(navigator as any).connection?.saveData ||
+  (() => { try { return localStorage.getItem('motion') === 'off'; } catch { return false; } })();
+export const motionIsOff = () => motionOff;
+
 export const vio = new IntersectionObserver((es) => es.forEach((e) => {
   const v = e.target as HTMLVideoElement;
-  const want = v.dataset.user === 'play' || (!REDUCE && v.dataset.user !== 'paused');
+  const want = v.dataset.user === 'play' || (!motionOff && v.dataset.user !== 'paused');
   if (e.isIntersecting && want) playV(v); else v.pause();
 }), { threshold: 0.25 });
 
@@ -42,6 +47,23 @@ export function wireVideos(root: ParentNode = document) {
     v.addEventListener('pause', () => syncBtn(w));
     syncBtn(w); vio.observe(v);
   });
+}
+
+/* Tiles: play while at least a quarter is on screen, pause when it leaves. */
+const tio = new IntersectionObserver((es) => es.forEach((e) => {
+  const v = e.target as HTMLVideoElement;
+  if (e.isIntersecting && !motionOff) playV(v); else v.pause();
+}), { threshold: 0.25 });
+export function autoplayInView(el: HTMLElement) { const v = el.querySelector('video'); if (v) tio.observe(v); }
+
+export function setMotion(off: boolean) {
+  motionOff = off;
+  try { localStorage.setItem('motion', off ? 'off' : 'on'); } catch {}
+  document.querySelectorAll('video').forEach((v) => { if (off) v.pause(); });
+  if (!off) { // re-check what is on screen
+    document.querySelectorAll<HTMLVideoElement>('.tile video').forEach((v) => { tio.unobserve(v); tio.observe(v); });
+    document.querySelectorAll<HTMLVideoElement>('.vwrap video').forEach((v) => { vio.unobserve(v); vio.observe(v); });
+  }
 }
 
 export function hoverVideo(el: HTMLElement) {

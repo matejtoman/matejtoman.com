@@ -65,6 +65,7 @@ main{padding-top:152px}
 .ftr div a:not(:first-child){color:var(--mute)}
 .ftr a{position:relative}
 .ftr span{color:var(--mute)}
+#motionBtn{color:var(--mute);margin-right:32px}#motionBtn:hover{color:var(--tx)}
 
 /* about panel */
 .about{position:fixed;top:40px;left:calc((100% - 32px)/3 + 16px);right:8px;background:var(--panel);border-radius:4px;padding:24px;z-index:35;opacity:0;transform:translateY(-16px);transition:opacity var(--slow) var(--ease),transform var(--slow) var(--ease);max-height:calc(100vh - 56px);overflow:auto}

@@ -53,7 +53,7 @@ const open = ['Open', 'to', 'senior', 'roles,'];
 
   <footer class="ftr">
     <div><a href={`mailto:${site.email}`}>{site.email}</a><a href={site.linkedin}>LinkedIn</a><a href={site.x}>X</a></div>
-    <span>© {new Date().getFullYear()}</span>
+    <span><button class="link" id="motionBtn" type="button" hidden>Pause motion</button>© {new Date().getFullYear()}</span>
   </footer>
 
   <div class="preview" id="preview" aria-hidden="true"></div>
@@ -72,7 +72,7 @@ const open = ['Open', 'to', 'senior', 'roles,'];
 
   <script type="application/json" id="projectData" set:html={JSON.stringify(sheetData)}></script>
   <script>
-    import { REDUCE, isVid, mediaHTML, playV, vio, wireVideos, hoverVideo, headerAutoHide } from '../scripts/media';
+    import { REDUCE, isVid, mediaHTML, playV, vio, wireVideos, autoplayInView, motionIsOff, setMotion, headerAutoHide } from '../scripts/media';
 
     type P = { n: string; t: string; y: string; m: string[]; d: string };
     const P: Record<string, P> = JSON.parse(document.getElementById('projectData')!.textContent!);
@@ -81,7 +81,7 @@ const open = ['Open', 'to', 'senior', 'roles,'];
 
     /* tiles: hover video, reveal once */
     const tiles = [...document.querySelectorAll<HTMLElement>('.tile')];
-    tiles.forEach((t) => { hoverVideo(t); if (REDUCE) t.style.transitionDelay = '0ms'; });
+    tiles.forEach((t) => { autoplayInView(t); if (REDUCE) t.style.transitionDelay = '0ms'; });
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
       const t = e.target as HTMLElement; t.classList.add('in'); io.unobserve(t);
@@ -193,6 +193,12 @@ const open = ['Open', 'to', 'senior', 'roles,'];
       if (slug === 'about') return setAbout(true);
       if (P[slug] && wrap.hidden) openSheet(slug, document.querySelector<HTMLElement>(`.tile[data-key="${slug}"]`));
     };
+    /* footer switch: pause or resume all video (WCAG 2.2.2) */
+    const motionBtn = $('motionBtn');
+    const syncMotion = () => { motionBtn.textContent = motionIsOff() ? 'Play motion' : 'Pause motion'; motionBtn.setAttribute('aria-pressed', String(motionIsOff())); };
+    if (document.querySelector('video')) { motionBtn.hidden = false; syncMotion(); }
+    motionBtn.addEventListener('click', () => { setMotion(!motionIsOff()); syncMotion(); });
+
     fromHash();
     addEventListener('hashchange', fromHash);
   </script>
