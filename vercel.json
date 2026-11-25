@@ -1,0 +1,102 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/portfolio-mt/filevine",
+      "destination": "/work/filevine",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-mt/sciforium",
+      "destination": "/work/sciforium",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-mt/kegg",
+      "destination": "/work/kegg",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-mt/dovera",
+      "destination": "/#dovera",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-mt/csob",
+      "destination": "/#csob",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-mt/decision-rules",
+      "destination": "/#decision-rules",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-mt/malinna",
+      "destination": "/#malinna",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-mt/finversum",
+      "destination": "/#finversum",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-mt/scout-ai",
+      "destination": "/#scout-ai",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-mt/ruepoint",
+      "destination": "/#ruepoint",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-mt/gamee",
+      "destination": "/#gamee",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-mt/helmut-newton",
+      "destination": "/#helmut-newton",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-mt/toptal",
+      "destination": "/#toptal",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-mt/emclient",
+      "destination": "/#emclient",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-mt/ksc",
+      "destination": "/#ksc",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-mt/about",
+      "destination": "/#about",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-mt",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/photography",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/cart",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}

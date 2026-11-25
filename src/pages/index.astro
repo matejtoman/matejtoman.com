@@ -1,0 +1,198 @@
+---
+import Base from '../layouts/Base.astro';
+import Media from '../components/Media.astro';
+import { projects, columns, cases, about, site } from '../data/projects';
+
+const sheetData = Object.fromEntries(Object.values(projects).map((p) => [p.slug, { n: p.name, t: p.type, y: p.year, m: p.media, d: p.text }]));
+const lead = ['I', 'design', 'products', 'for'];
+const tail = ['and', 'a', 'top-3', 'Czech', 'bank.'];
+const open = ['Open', 'to', 'senior', 'roles,'];
+---
+<Base title="Matej Toman · Senior Product Designer">
+  <header class="hdr" id="hdr">
+    <a class="brand" href="/">Matej Toman <span>Senior Product Designer</span></a>
+    <nav>
+      <button class="link" id="aboutBtn" aria-expanded="false" aria-controls="about">About</button>
+      <a class="link" href={site.resume}>Résumé</a>
+    </nav>
+  </header>
+
+  <aside class="about" id="about" hidden>
+    <p class="status"><i></i>Open to senior and lead product design roles. Remote, EU / US.</p>
+    <p class="bio">I turn ideas and early-stage startups into products people actually use: concept, UX, UI, brand and the design system the team keeps building on. 13 years, in-house at Toptal, Symbio and Sudolabs, and directly with founders. AI-first since 2024.</p>
+    <table>
+      {about.map(([y, n, t]) => <tr><td>{y}</td><td>{n}</td><td>{t}</td></tr>)}
+    </table>
+    <p class="links"><a href={site.resume}>Résumé (PDF)</a><a href={`mailto:${site.email}`}>{site.email}</a><a href={site.linkedin}>LinkedIn</a></p>
+  </aside>
+
+  <main>
+    <h1 class="sentence" id="sentence">
+      {lead.map((w) => <><span class="w">{w}</span> </>)}
+      {cases.map((c, i) => (
+        <><a class="case w" data-media={c.thumb} href={`/work/${c.slug}`}><img src={`/img/${c.thumb.replace(/\.(mp4|webm)$/i, '')}.jpg`} alt="" /> {c.name}{i < cases.length - 1 ? ',' : ''}</a> </>
+      ))}
+      {tail.map((w) => <><span class="w">{w}</span> </>)}
+      {open.map((w) => <><span class="w mute">{w}</span> </>)}
+      <a class="w mail" href={`mailto:${site.email}`}>email me <b>↗</b></a>
+    </h1>
+
+    <section class="grid" id="work" aria-label="More work">
+      {columns.map((col, ci) => (
+        <div class="col">
+          {col.map((slug) => { const p = projects[slug]; return (
+            <a class="tile" href={`#${p.slug}`} data-key={p.slug} style={`aspect-ratio:469/${p.h};transition-delay:${Math.min(ci * 60, 400)}ms`} aria-label={`${p.name}, ${p.type}, ${p.year}. Open project`}>
+              <Media k={p.media[0]} />
+              <span class="chip"><span>{p.name}</span><span>{p.type}</span><span>{p.year}</span><span>Open +</span></span>
+            </a>
+          ); })}
+        </div>
+      ))}
+    </section>
+  </main>
+
+  <footer class="ftr">
+    <div><a href={`mailto:${site.email}`}>{site.email}</a><a href={site.linkedin}>LinkedIn</a><a href={site.x}>X</a></div>
+    <span>© {new Date().getFullYear()}</span>
+  </footer>
+
+  <div class="preview" id="preview" aria-hidden="true"></div>
+
+  <div class="sheet-wrap" id="sheetWrap" hidden>
+    <div class="backdrop" data-close></div>
+    <article class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-media" id="sheetMedia"></div>
+      <div class="sheet-text">
+        <p class="meta"><span id="sheetTitle"></span><span id="sheetType"></span><span id="sheetYear"></span></p>
+        <p class="desc" id="sheetDesc"></p>
+        <p class="sheet-nav"><span><button class="link" id="prev" aria-label="Previous image">←</button> <span id="count"></span> <button class="link" id="next" aria-label="Next image">→</button></span><button class="link" data-close>Close ✕ <span class="mute">Esc</span></button></p>
+      </div>
+    </article>
+  </div>
+
+  <script type="application/json" id="projectData" set:html={JSON.stringify(sheetData)}></script>
+  <script>
+    import { REDUCE, isVid, mediaHTML, playV, vio, wireVideos, hoverVideo, headerAutoHide } from '../scripts/media';
+
+    type P = { n: string; t: string; y: string; m: string[]; d: string };
+    const P: Record<string, P> = JSON.parse(document.getElementById('projectData')!.textContent!);
+    const $ = (id: string) => document.getElementById(id)!;
+    const grid = $('work'), sentence = $('sentence');
+
+    /* tiles: hover video, reveal once */
+    const tiles = [...document.querySelectorAll<HTMLElement>('.tile')];
+    tiles.forEach((t) => { hoverVideo(t); if (REDUCE) t.style.transitionDelay = '0ms'; });
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const t = e.target as HTMLElement; t.classList.add('in'); io.unobserve(t);
+      setTimeout(() => (t.style.transitionDelay = '0ms'), 1200);
+    }), { rootMargin: '0px 0px -8% 0px' });
+    tiles.forEach((t) => io.observe(t));
+
+    /* sentence: staggered entrance */
+    const words = [...sentence.querySelectorAll<HTMLElement>('.w')];
+    words.forEach((w, i) => (w.style.transitionDelay = REDUCE ? '0ms' : `${Math.min(i * 60, 400) + 100}ms`));
+    requestAnimationFrame(() => requestAnimationFrame(() => sentence.classList.add('in')));
+    setTimeout(() => words.forEach((w) => (w.style.transitionDelay = '0ms')), 1400);
+
+    /* signature: preview follows the cursor over a case name */
+    const preview = $('preview');
+    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, active: HTMLElement | null = null;
+    const loop = () => { cx += (tx - cx) * 0.15; cy += (ty - cy) * 0.15;
+      preview.style.transform = `translate3d(${cx}px,${cy}px,0)`; raf = requestAnimationFrame(loop); };
+    const dim = (a: HTMLElement | null) => { sentence.classList.toggle('dim', !!a); words.forEach((w) => w.classList.toggle('on', w === a)); };
+    function showPreview(a: HTMLElement, e: MouseEvent) {
+      active = a; dim(a); if (REDUCE) return;
+      const key = a.dataset.media || '';
+      if (preview.dataset.k !== key) { preview.dataset.k = key;
+        preview.innerHTML = isVid(key) ? mediaHTML(key) : `<img src="${a.querySelector('img')!.src}" alt="">`; }
+      const pv = preview.querySelector('video'); if (pv) { pv.currentTime = 0; playV(pv); }
+      tx = e.clientX + 24; ty = e.clientY + 24; if (!raf) { cx = tx; cy = ty; loop(); }
+      preview.classList.add('on');
+    }
+    function hidePreview() {
+      if (!active) return; active = null; dim(null); preview.classList.remove('on');
+      preview.querySelector('video')?.pause();
+      setTimeout(() => { if (!active && raf) { cancelAnimationFrame(raf); raf = 0; } }, 320);
+    }
+    sentence.querySelectorAll<HTMLElement>('.case').forEach((a) => {
+      a.addEventListener('mouseenter', (e) => showPreview(a, e));
+      a.addEventListener('mousemove', (e) => { tx = e.clientX + 24; ty = e.clientY + 24;
+        if (tx + 500 > innerWidth) tx = e.clientX - 504; if (ty + 340 > innerHeight) ty = e.clientY - 344; });
+      a.addEventListener('mouseleave', hidePreview);
+      a.addEventListener('focus', () => dim(a));
+      a.addEventListener('blur', () => dim(null));
+    });
+
+    /* about panel */
+    const about = $('about'), aboutBtn = $('aboutBtn'); let aboutOpen = false;
+    headerAutoHide(() => aboutOpen, hidePreview);
+    function setAbout(open: boolean) {
+      aboutOpen = open; aboutBtn.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('dim-grid', open);
+      if (open) {
+        about.hidden = false;
+        about.querySelectorAll<HTMLElement>('tr').forEach((tr, i) => (tr.style.transitionDelay = REDUCE ? '0ms' : `${Math.min(i * 24, 400)}ms`));
+        requestAnimationFrame(() => requestAnimationFrame(() => about.classList.add('open'))); $('hdr').classList.remove('hide');
+      } else { about.classList.remove('open'); setTimeout(() => { if (!aboutOpen) about.hidden = true; }, 500); }
+    }
+    aboutBtn.addEventListener('click', () => setAbout(!aboutOpen));
+    document.addEventListener('click', (e) => { if (aboutOpen && !about.contains(e.target as Node) && e.target !== aboutBtn) setAbout(false); });
+
+    /* project opens in place, grows from its tile (FLIP); #slug deep links */
+    const wrap = $('sheetWrap'), sheet = $('sheet'), sMedia = $('sheetMedia');
+    let cur: P | null = null, idx = 0, fromTile: HTMLElement | null = null;
+    const stopSheetVideo = () => sMedia.querySelectorAll('video').forEach((v) => { vio.unobserve(v); v.pause(); });
+    function setImg(i: number) {
+      if (!cur) return; idx = (i + cur.m.length) % cur.m.length; stopSheetVideo();
+      sMedia.innerHTML = mediaHTML(cur.m[idx], { lazy: false, controls: true }); wireVideos(sMedia);
+      $('count').textContent = `${idx + 1} / ${cur.m.length}`;
+      const multi = cur.m.length > 1; $('prev').hidden = !multi; $('next').hidden = !multi;
+    }
+    function flipFrom(t: HTMLElement) {
+      const a = t.getBoundingClientRect(), s = sheet.getBoundingClientRect();
+      return `translate(${a.left - s.left}px,${a.top - s.top}px) scale(${a.width / s.width},${a.height / s.height})`;
+    }
+    function openSheet(slug: string, tile: HTMLElement | null) {
+      cur = P[slug]; if (!cur) return; fromTile = tile;
+      $('sheetTitle').textContent = cur.n; $('sheetType').textContent = cur.t;
+      $('sheetYear').textContent = cur.y; $('sheetDesc').textContent = cur.d;
+      setImg(0); wrap.hidden = false; document.body.style.overflow = 'hidden';
+      if (!REDUCE && tile) {
+        sheet.style.transition = 'none'; sheet.style.transform = flipFrom(tile); sheet.style.opacity = '.6';
+        sheet.getBoundingClientRect();
+        sheet.style.transition = 'transform 500ms cubic-bezier(0.22,1,0.36,1), opacity 300ms cubic-bezier(0.22,1,0.36,1)';
+        sheet.style.transform = 'none'; sheet.style.opacity = '1';
+      }
+      requestAnimationFrame(() => wrap.classList.add('open'));
+      if (location.hash !== `#${slug}`) history.replaceState(null, '', `#${slug}`);
+      sheet.querySelector<HTMLElement>('[data-close]')!.focus({ preventScroll: true });
+    }
+    function closeSheet() {
+      if (wrap.hidden) return; wrap.classList.remove('open'); stopSheetVideo();
+      if (!REDUCE && fromTile) { sheet.style.transform = flipFrom(fromTile); sheet.style.opacity = '0'; }
+      history.replaceState(null, '', location.pathname + location.search);
+      setTimeout(() => {
+        wrap.hidden = true; sheet.style.transform = ''; sheet.style.opacity = ''; document.body.style.overflow = '';
+        fromTile?.focus({ preventScroll: true });
+      }, REDUCE ? 0 : 500);
+    }
+    grid.addEventListener('click', (e) => {
+      const t = (e.target as Element).closest<HTMLElement>('.tile'); if (!t) return;
+      e.preventDefault(); openSheet(t.dataset.key!, t);
+    });
+    wrap.addEventListener('click', (e) => { if ((e.target as Element).closest('[data-close]')) closeSheet(); });
+    $('prev').addEventListener('click', () => setImg(idx - 1));
+    $('next').addEventListener('click', () => setImg(idx + 1));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeSheet(); if (aboutOpen) setAbout(false); }
+      if (!wrap.hidden && e.key === 'ArrowRight') setImg(idx + 1);
+      if (!wrap.hidden && e.key === 'ArrowLeft') setImg(idx - 1);
+    });
+    const fromHash = () => {
+      const slug = decodeURIComponent(location.hash.slice(1));
+      if (slug === 'about') return setAbout(true);
+      if (P[slug]) openSheet(slug, document.querySelector<HTMLElement>(`.tile[data-key="${slug}"]`));
+    };
+    fromHash();
+  </script>
+</Base>

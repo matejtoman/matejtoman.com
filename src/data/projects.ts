@@ -1,0 +1,98 @@
+/* Media keys: "dovera-cover" -> /img/dovera-cover.jpg.
+   Add ".mp4" ("dovera-cover.mp4") to use /vid/dovera-cover.mp4 with the .jpg as poster. */
+
+export type Project = {
+  slug: string; // old Squarespace slug, also the #hash that opens the project
+  name: string;
+  type: string;
+  year: string;
+  media: string[];
+  text: string;
+  h: number; // tile height at 469 px width (masonry rhythm)
+};
+
+export const projects: Record<string, Project> = {
+  dovera: { slug: 'dovera', name: 'Dôvera', type: 'UX, UI', year: '2024', h: 500,
+    media: ['dovera-cover', 'dovera-collage-wall', 'dovera-collage-stack'],
+    text: 'Dôvera, a health insurance company, celebrated its 30th anniversary with its biggest rebrand and redesign to date. This included updating all of their online portals for patients, doctors, suppliers, and the whole healthcare network.' },
+  csob: { slug: 'csob', name: 'ČSOB', type: 'Web redesign, NDA', year: '2026', h: 440,
+    media: ['csob-cover', 'csob-detail-1-devices', 'csob-detail-3-desktop-phones'],
+    text: 'ČSOB is one of the largest banks in the Czech Republic. I was part of the team that redesigned its public website. My role covered the UX and setting up the UI concept: the overall visual direction and the component system.' },
+  'decision-rules': { slug: 'decision-rules', name: 'Decision Rules', type: 'Website', year: '2025', h: 460,
+    media: ['dr-cover', 'decision-rules-collage-wall', 'decision-rules-collage-stack'],
+    text: 'DecisionRules secured investment and decided to focus on the U.S. market, so they commissioned a full website redesign. My role was to refresh their online presence to match this new growth phase.' },
+  malinna: { slug: 'malinna', name: 'Malinna', type: 'E-commerce', year: '2025', h: 520,
+    media: ['malinna-cover', 'malinna-collage-wall', 'malinna-collage-stack'],
+    text: 'MALINNA° is a leading brand in the Czech and Slovak markets for organic cosmetics. They decided it was time to redesign their online store to match their growth and strengthen their position.' },
+  finversum: { slug: 'finversum', name: 'Finversum', type: 'Product', year: '2024', h: 480,
+    media: ['finv-cover', 'collage-1-wall-tilted', 'collage-2-stagger'],
+    text: 'Finversum is building the future of finance with an AI-driven platform that connects products and services in one place.' },
+  'scout-ai': { slug: 'scout-ai', name: 'Scout AI', type: 'Product', year: '2023', h: 600,
+    media: ['scout-cover', 'sa-collage-1-wall', 'sa-collage-2-stack'],
+    text: 'A football player app that brings all important information into one place. It tracks player stats, behavior off the pitch, and personal details.' },
+  ruepoint: { slug: 'ruepoint', name: 'Ruepoint', type: 'Product, data', year: '2023', h: 500,
+    media: ['ruepoint-cover', 'rp-collage-1-wall', 'rp-collage-2-stack'],
+    text: 'Ruepoint is a communications insights and measurement company that helps organizations make smarter, data-based decisions about their media.' },
+  gamee: { slug: 'gamee', name: 'Gamee', type: 'Mobile, Telegram', year: '2023', h: 640,
+    media: ['gamee-cover', 'gamee-collage-wall', 'gamee-collage-devices'],
+    text: 'Gamee is a mobile gaming platform with fast, skill-based games and a strong social feel.' },
+  'helmut-newton': { slug: 'helmut-newton', name: 'Helmut Newton', type: 'Exhibition branding', year: '2019', h: 600,
+    media: ['helmut-cover'],
+    text: 'Branding and design for a major Helmut Newton exhibition at Museum Kampa.' },
+  toptal: { slug: 'toptal', name: 'Toptal', type: 'Product', year: '2015', h: 420,
+    media: ['toptal-cover'],
+    text: 'Toptal is a global network of elite freelance talent specializing in software development, design, and finance.' },
+  emclient: { slug: 'emclient', name: 'eM Client', type: 'Product', year: '2015', h: 420,
+    media: ['emclient-cover', 'emclient-collage-wall', 'emclient-collage-stack'],
+    text: 'eM Client is an email, calendar, tasks and contacts app for desktop and mobile.' },
+  ksc: { slug: 'ksc', name: 'Košice Airport', type: 'Brand identity', year: '2012', h: 480,
+    media: ['ksc-cover', 'ksc-01-cover', 'ksc-03-logo-versions', 'ksc-07-travel-kit'],
+    text: 'Košice International Airport wanted a full brand refresh, and my concept was chosen. Together, we created a new visual identity.' },
+};
+
+/* Masonry columns, top to bottom. */
+export const columns: string[][] = [
+  ['dovera', 'helmut-newton', 'emclient', 'finversum'],
+  ['csob', 'gamee', 'ksc', 'toptal'],
+  ['scout-ai', 'decision-rules', 'malinna', 'ruepoint'],
+];
+
+export type CaseStudy = {
+  slug: string; name: string; type: string; year: string;
+  thumb: string; hero: string; gallery: string[]; next: string;
+  statement: string; text: string[];
+};
+
+export const cases: CaseStudy[] = [
+  { slug: 'filevine', name: 'Filevine', type: 'Web design, design system', year: '2025',
+    thumb: 'fv-cover', hero: 'fv-cover', gallery: ['fv-wall'], next: 'sciforium',
+    statement: 'A modular website for a legal AI platform, built from 30+ sections that teams can assemble without a designer.',
+    text: ['Filevine is a legal work platform that thousands of law firms use to run their cases, documents and deadlines. With LOIS, its Legal Operating Intelligence System, Filevine brings AI into the everyday work of legal teams.',
+      'I designed the new Filevine and LOIS website as a modular system: a library of more than 30 sections, each in light and dark variants and in desktop and mobile layouts, built on shared foundations for color, type, spacing and components.'] },
+  { slug: 'sciforium', name: 'Sciforium', type: 'Brand, web, product', year: '2026',
+    thumb: 'sf-cover', hero: 'sf-cover', gallery: ['sf-wall', 'sciforium-collage-stack'], next: 'kegg',
+    statement: 'One identity across the brand, the marketing site and the developer console.',
+    text: ['Sciforium is an AI infrastructure company from San Francisco that runs open AI models on its own hardware and makes them available to developers through one simple, OpenAI-compatible API. The company is backed by investment from AMD and SignalFire.',
+      'I designed the Sciforium brand, the marketing website and the product: the developer console where teams choose models, get their API keys and deploy.'] },
+  { slug: 'kegg', name: 'Kegg', type: 'Product, brand', year: '2024–25',
+    thumb: 'kegg-cover', hero: 'kegg-cover', gallery: ['kegg-collage-wall', 'kegg-collage-stack'], next: 'filevine',
+    statement: 'A connected fertility device and app that turns daily readings into clear, personal insights.',
+    text: ['kegg Tech is advancing women’s fertility and health with a connected device and app that deliver clear, personalized insights.'] },
+];
+
+export const about = [
+  ['2026', 'Sciforium', 'Brand, web, product'], ['2026', 'ČSOB', 'Web redesign'],
+  ['2025', 'Filevine', 'Web, design system'], ['2025', 'Decision Rules', 'Website'],
+  ['2025', 'Malinna', 'E-commerce'], ['2024–25', 'Kegg', 'Product, brand'],
+  ['2024', 'Dôvera', 'UX, UI'], ['2024', 'Finversum', 'Product'],
+  ['2023', 'Gamee', 'Mobile'], ['2023', 'Scout AI', 'Product'], ['2023', 'Ruepoint', 'Product, data'],
+  ['2019', 'Museum Kampa', 'Exhibition branding'], ['2015', 'Toptal', 'Product, in-house'],
+  ['2015', 'eM Client', 'Product'], ['2012', 'Košice Airport', 'Brand identity'],
+];
+
+export const site = {
+  email: 'info@matejtoman.com',
+  resume: 'https://www.matejtoman.com/s/Matej-Toman-CV-2026.pdf', // TODO: add public/resume.pdf and switch to /resume.pdf before DNS moves
+  linkedin: 'https://www.linkedin.com/in/matejtoman/',
+  x: 'https://x.com/matejtoman',
+};

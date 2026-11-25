@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import Media from '../../components/Media.astro';
+import { cases, site, type CaseStudy } from '../../data/projects';
+
+export function getStaticPaths() {
+  return cases.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: CaseStudy };
+const next = cases.find((x) => x.slug === c.next)!;
+const still = (k: string) => `/img/${k.replace(/\.(mp4|webm)$/i, '')}.jpg`;
+---
+<Base title={`${c.name} · Matej Toman`} description={c.statement} image={still(c.hero)}>
+  <header class="hdr" id="hdr">
+    <a class="brand link" href="/">← Matej Toman <span>Senior Product Designer</span></a>
+    <nav><a class="link" href={site.resume}>Résumé</a><a class="link" href={`mailto:${site.email}`}>Email</a></nav>
+  </header>
+  <main class="cs">
+    <p class="cs-meta"><span>{c.name}</span><span>{c.type}</span><span>{c.year}</span></p>
+    <figure class="cs-hero" id="hero"><Media k={c.hero} lazy={false} controls alt={`${c.name}, ${c.type}`} /></figure>
+    <section class="cs-copy rv">
+      <h1>{c.statement}</h1>
+      <div>{c.text.map((p) => <p>{p}</p>)}</div>
+    </section>
+    <section class="cs-gal">
+      {c.gallery.map((g) => <Media k={g} class="rv" controls />)}
+    </section>
+    <nav class="cs-next">
+      <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
+      <a class="link" href={`/work/${next.slug}`}>Next&nbsp;&nbsp;&nbsp;{next.name} →</a>
+    </nav>
+  </main>
+  <script>
+    import { wireVideos, headerAutoHide } from '../../scripts/media';
+    const hero = document.getElementById('hero')!;
+    requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('in')));
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+    wireVideos();
+    headerAutoHide();
+  </script>
+</Base>
+
+<style is:global>
+  .cs{padding-top:64px}
+  .cs-meta{display:grid;grid-template-columns:repeat(3,1fr);padding:0 8px 8px}
+  .cs-meta span:nth-child(2){color:var(--mute)}.cs-meta span:last-child{color:var(--mute);text-align:right}
+  .cs-hero{position:relative;margin:0 8px;border-radius:4px;overflow:hidden;aspect-ratio:16/9;clip-path:inset(0 4% 0 4% round 4px);opacity:0;transition:clip-path var(--reveal) var(--ease),opacity var(--reveal) var(--ease)}
+  .cs-hero.in{clip-path:inset(0 0 0 0 round 4px);opacity:1}
+  .cs-hero img,.cs-hero video{width:100%;height:100%;object-fit:cover}
+  .cs-hero .vwrap{position:absolute;inset:0}
+  .cs-copy{display:grid;grid-template-columns:2fr 1fr;gap:8px;padding:32px 8px 120px}
+  .cs-copy h1{font:400 clamp(26px,2.3vw,32px)/1.25 var(--sans);letter-spacing:-0.02em;max-width:28ch}
+  .cs-copy div{color:var(--mute);max-width:46ch}.cs-copy div p+p{margin-top:16px}
+  .cs-gal{display:grid;gap:8px;padding:0 8px}
+  .cs-gal img,.cs-gal video{width:100%;border-radius:4px}
+  .rv{opacity:0;transform:translateY(32px);transition:opacity var(--reveal) var(--ease),transform var(--reveal) var(--ease)}
+  .rv.in{opacity:1;transform:none}
+  .cs-next{display:flex;justify-content:space-between;padding:32px 8px 16px;margin:24px 8px 0;border-top:1px solid var(--line)}
+  @media (max-width:900px){.cs-copy{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){.cs-hero,.rv{clip-path:none;opacity:1;transform:none}}
+</style>
