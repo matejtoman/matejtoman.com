@@ -61,13 +61,13 @@ export const projects: Record<string, Project> = {
 
 /* Masonry columns, top to bottom. */
 export const columns: string[][] = [
-  ['filevine', 'dovera', 'emclient', 'finversum', 'toptal'],
+  ['haven', 'filevine', 'dovera', 'emclient', 'finversum', 'toptal'],
   ['sciforium', 'csob', 'gamee', 'ksc', 'helmut-newton'],
   ['kegg', 'scout-ai', 'decision-rules', 'malinna', 'ruepoint'],
 ];
 
 /* Built at /work/<slug> but kept off the homepage, the Next links and the sitemap for now. */
-export const hidden = ['haven'];
+export const hidden: string[] = [];
 
 export type CaseStudy = {
   slug: string; name: string; type: string; year: string;
@@ -77,7 +77,7 @@ export type CaseStudy = {
 
 export const cases: CaseStudy[] = [
   { slug: 'haven', name: 'Haven', type: 'Brand, web, mobile app', year: '2026',
-    thumb: 'haven-cover.mp4', hero: 'haven-cover.mp4', gallery: ['haven-wall.mp4', 'haven-brand-cover', 'haven-collage-stack', 'haven-collage-devices'], next: 'filevine',
+    thumb: 'haven-cover.mp4', hero: 'haven-cover.mp4', gallery: ['haven-wall.mp4', 'haven-brand-cover', 'haven-web-home', 'haven-collage-stack', 'haven-web-scan', 'haven-web-cover', 'haven-collage-devices'], next: 'filevine',
     statement: 'Cyber insurance that feels calm: a web and mobile app that shows you’re covered and turns every leak into three clear steps.',
     text: ['Haven is consumer cyber insurance with dark web monitoring. It watches your personal data and covers up to $1,000,000 if your identity is stolen.',
       'I designed the brand, the web dashboard and the mobile app around one idea: show people they are covered, and turn every leak into a few clear steps.'] },
