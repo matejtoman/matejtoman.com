@@ -46,7 +46,7 @@ export const projects: Record<string, Project> = {
     media: ['gamee-cover', 'gamee-collage-wall', 'gamee-collage-devices'],
     text: 'Gamee is a mobile gaming platform with fast, skill-based games and a strong social feel.' },
   'helmut-newton': { slug: 'helmut-newton', name: 'Helmut Newton', type: 'Exhibition branding', year: '2019', h: 480,
-    media: ['helmut-cover'],
+    media: ['helmut-cover.mp4'],
     text: 'Branding and design for a major Helmut Newton exhibition at Museum Kampa.' },
   toptal: { slug: 'toptal', name: 'Toptal', type: 'Product', year: '2015', h: 480,
     media: ['toptal-cover'],
