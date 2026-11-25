@@ -4,7 +4,7 @@
 export const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const HOVER = matchMedia('(hover: hover)').matches;
 
-import { CYCLE, FIRST_WAIT, ROUND_GAP } from '../data/cycle';
+import { CYCLE, FIRST_WAIT, ROUND_GAP, QUICK_START, QUICK_WAIT } from '../data/cycle';
 const rand = ([a, b]: [number, number]) => a + Math.random() * (b - a);
 export { CYCLE };
 
@@ -36,7 +36,8 @@ const timers = new WeakMap<HTMLVideoElement, number>();
 function stopCycle(v: HTMLVideoElement) { clearTimeout(timers.get(v)); timers.delete(v); v.pause(); }
 function startCycle(v: HTMLVideoElement) {
   if (timers.has(v) || !v.paused) return;
-  const wait = rand(v.dataset.played ? ROUND_GAP : FIRST_WAIT);
+  const quick = QUICK_START.has((v.dataset.src ?? '').split('/').pop() ?? '');
+  const wait = rand(v.dataset.played ? ROUND_GAP : quick ? QUICK_WAIT : FIRST_WAIT);
   timers.set(v, window.setTimeout(() => { timers.delete(v); if (v.dataset.vis === '1') { v.dataset.played = '1'; playV(v); } }, wait));
 }
 function wireCycle(v: HTMLVideoElement) {

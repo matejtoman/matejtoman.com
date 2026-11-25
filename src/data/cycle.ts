@@ -7,3 +7,6 @@ export const CYCLE = { has: (k: string) => /\.(mp4|webm)$/i.test(k) && !NO_CYCLE
 /* First start after the video comes on screen, then the pause between rounds (ms). */
 export const FIRST_WAIT: [number, number] = [1500, 7000];
 export const ROUND_GAP: [number, number] = [4000, 9000];
+/* Videos that should start almost right away when they come on screen. */
+export const QUICK_START = new Set<string>(['helmut-cover.mp4']);
+export const QUICK_WAIT: [number, number] = [200, 700];
