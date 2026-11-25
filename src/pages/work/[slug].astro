@@ -2,11 +2,11 @@
 import sharp from 'sharp';
 import Base from '../../layouts/Base.astro';
 import Media from '../../components/Media.astro';
-import { projects, cases, columns, site } from '../../data/projects';
+import { projects, cases, columns, site, hidden } from '../../data/projects';
 import { stories } from '../../data/stories';
 
 /* Order of "Next": the three featured case studies, then the grid top to bottom, left to right. */
-const order = [...cases.map((c) => c.slug), ...columns.flat().filter((s) => !cases.some((c) => c.slug === s))];
+const order = [...cases.map((c) => c.slug), ...columns.flat().filter((s) => !cases.some((c) => c.slug === s))].filter((s) => !hidden.includes(s));
 
 export async function getStaticPaths() {
   const order = [...cases.map((c) => c.slug), ...columns.flat().filter((s) => !cases.some((c) => c.slug === s))];
@@ -20,7 +20,7 @@ const p = projects[slug];
 const name = c?.name ?? p.name, type = c?.type ?? p.type, year = c?.year ?? p.year;
 const hero = c?.hero ?? p.media[0];
 const gallery = [...(c ? c.gallery : p.media.slice(1)), ...(story.extra ?? [])];
-const nextSlug = order[(order.indexOf(slug) + 1) % order.length];
+const nextSlug = order[(Math.max(order.indexOf(slug), -1) + 1) % order.length];
 const next = cases.find((x) => x.slug === nextSlug) ?? projects[nextSlug];
 const still = (k: string) => `/img/${k.replace(/\.(mp4|webm)$/i, '')}.jpg`;
 

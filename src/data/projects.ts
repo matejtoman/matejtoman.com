@@ -61,10 +61,13 @@ export const projects: Record<string, Project> = {
 
 /* Masonry columns, top to bottom. */
 export const columns: string[][] = [
-  ['haven', 'filevine', 'dovera', 'emclient', 'finversum', 'toptal'],
+  ['filevine', 'dovera', 'emclient', 'finversum', 'toptal'],
   ['sciforium', 'csob', 'gamee', 'ksc', 'helmut-newton'],
   ['kegg', 'scout-ai', 'decision-rules', 'malinna', 'ruepoint'],
 ];
+
+/* Built at /work/<slug> but kept off the homepage, the Next links and the sitemap for now. */
+export const hidden = ['haven'];
 
 export type CaseStudy = {
   slug: string; name: string; type: string; year: string;

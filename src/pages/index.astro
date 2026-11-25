@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Media from '../components/Media.astro';
-import { projects, columns, cases, about, site } from '../data/projects';
+import { projects, columns, cases as allCases, about, site, hidden } from '../data/projects';
+const cases = allCases.filter((c) => !hidden.includes(c.slug));
 
 const sheetData = Object.fromEntries(Object.values(projects).filter((p) => !p.href).map((p) => [p.slug, { n: p.name, t: p.type, y: p.year, m: p.media, d: p.text }]));
 const lead = ['Senior', 'product', 'designer', 'for', 'AI,', 'fintech', 'and', 'healthtech', 'products.', 'Lately', 'for'];

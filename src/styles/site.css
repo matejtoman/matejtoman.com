@@ -24,7 +24,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* sentence */
 main{padding-top:152px}
-.sentence{font:400 clamp(36px,4.2vw,60px)/1.2 var(--sans);letter-spacing:-0.03em;padding:0 var(--pad);max-width:1220px}
+.sentence{font:400 clamp(36px,4.2vw,60px)/1.2 var(--sans);letter-spacing:-0.03em;padding:0 var(--pad);max-width:1900px}
 .sentence .w{display:inline-block;opacity:0;transform:translateY(24px);transition:opacity var(--reveal) var(--ease),transform var(--reveal) var(--ease),filter var(--base) var(--ease)}
 .sentence.in .w{opacity:1;transform:none}
 .sentence .mute{color:var(--mute)}
