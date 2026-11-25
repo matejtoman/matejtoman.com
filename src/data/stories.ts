@@ -43,7 +43,7 @@ export const stories: Record<string, Story> = {
       { tag: 'App', h: 'Built for the moment something happens',
         p: ['The app starts with the push about a new leak and opens straight into the steps to fix it. Web and app share one set of components and tokens.'] },
     ],
-    extra: ['haven-collage-overview', 'haven-brand-palette', 'haven-brand-arch', 'haven-app-lock', 'haven-app-home', 'haven-app-leak'],
+    extra: ['haven-brand-palette', 'haven-brand-arch', 'haven-app-lock', 'haven-app-home', 'haven-app-leak'],
   },
 
   filevine: {
