@@ -5,6 +5,7 @@ export type Project = {
   slug: string; // old Squarespace slug, also the #hash that opens the project
   name: string;
   type: string;
+  client?: string; // who the client is, shown on the homepage tile
   year: string;
   media: string[];
   text: string;
@@ -58,6 +59,18 @@ export const projects: Record<string, Project> = {
     media: ['ksc-cover.mp4', 'ksc-01-cover', 'ksc-03-logo-versions', 'ksc-07-travel-kit'],
     text: 'Košice International Airport wanted a full brand refresh, and my concept was chosen. Together, we created a new visual identity.' },
 };
+
+/* Who each client is, shown on the homepage tile next to the name. */
+const clients: Record<string, string> = {
+  haven: 'Online identity protection', sciforium: 'AI infrastructure platform', kegg: 'Fertility health tech',
+  filevine: 'Leader in legal AI', csob: 'One of the largest banks in CZ', 'scout-ai': 'Player scouting for football clubs',
+  dovera: 'Largest private health insurer in SK', gamee: 'Mobile games with 1.5M monthly players',
+  emclient: 'Email client used by 4M+ people', 'decision-rules': 'Leading business rules engine',
+  finversum: 'AI platform for financial products', ksc: 'International airport in eastern SK',
+  malinna: 'Organic cosmetics brand', toptal: 'Leading network for remote talent',
+  'helmut-newton': 'Exhibition at Museum Kampa, Prague', ruepoint: 'Media intelligence and monitoring',
+};
+for (const [k, v] of Object.entries(clients)) projects[k].client = v;
 
 /* Every project has its own case study page. */
 for (const p of Object.values(projects)) p.href ??= `/work/${p.slug}`;

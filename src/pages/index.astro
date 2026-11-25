@@ -51,7 +51,8 @@ const open = ['Open', 'to', 'new', 'challenges,'];
           {col.map((slug) => { const p = projects[slug]; return (
             <a class="tile" href={p.href ?? `#${p.slug}`} data-key={p.slug} style={`aspect-ratio:469/${p.h};transition-delay:${Math.min(ci * 60, 400)}ms`}>
               <Media k={p.media[0]} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" />
-              <span class="chip"><span>{p.name}</span><span>{p.type}</span><span>{p.href ? 'Case study →' : 'Open +'}</span></span>
+              <span class="chip"><span>{p.name}</span><span>{p.client ?? p.type}</span></span>
+              <span class="chip go">{p.href ? 'Case study →' : 'Open +'}</span>
             </a>
           ); })}
         </div>
