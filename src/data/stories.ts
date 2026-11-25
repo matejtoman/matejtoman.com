@@ -1,0 +1,229 @@
+/* Case study copy for every project. Written from Matej's own project texts (old site, project folders).
+   Anything not in those sources is marked [NEED: ...] and renders as a visible placeholder.
+   Rules: copywriting-en + web-copy-en (US spelling, no em dash, headings make a claim, no invented numbers). */
+
+export type Story = {
+  statement: string; // H1, one claim
+  role: string;
+  scope: string;
+  team?: string;
+  status?: string;
+  sections: { h: string; p: string[] }[];
+  extra?: string[]; // more gallery images beyond the project's media list
+};
+
+export const stories: Record<string, Story> = {
+  filevine: {
+    statement: 'A modular website for a legal AI platform, built from 30+ sections that teams can assemble without a designer.',
+    role: 'Product designer, website and design system',
+    scope: 'Web design, design system, light and dark, desktop and mobile',
+    team: '[NEED: who you worked with: marketing, dev agency, in-house devs]',
+    status: '[NEED: live URL]',
+    sections: [
+      { h: 'Thousands of law firms run their cases on Filevine',
+        p: ['Filevine is a legal work platform for cases, documents and deadlines. With LOIS, its Legal Operating Intelligence System, it brings AI into the everyday work of legal teams.',
+            'The website had to explain a new AI product to lawyers and keep up with a marketing team that ships pages every week. [NEED: what was wrong with the old site, in one line]'] },
+      { h: 'A library of sections instead of one-off pages',
+        p: ['I designed more than 30 sections, each in light and dark variants and in desktop and mobile layouts. They share one set of foundations for color, type, spacing and components.',
+            'Every page on the site is assembled from these modules, so a new landing page is a matter of picking sections and writing copy.'] },
+      { h: 'Marketing launches pages without waiting for design',
+        p: ['The team builds new pages from the library and the brand stays consistent across all of them. [NEED: pages built so far, or time to launch a page before and after]'] },
+    ],
+    extra: ['filevine-module-02', 'filevine-module-04', 'filevine-module-06', 'filevine-module-10'],
+  },
+
+  sciforium: {
+    statement: 'One identity across the brand, the marketing site and the developer console.',
+    role: 'Designer: brand, website and product',
+    scope: 'Brand identity, marketing website, developer console, design system',
+    team: '[NEED: founders and engineers you worked with]',
+    status: '[NEED: live, or launch date]',
+    sections: [
+      { h: 'Open AI models on Sciforium’s own hardware, behind one API',
+        p: ['Sciforium is an AI infrastructure company from San Francisco. It runs open models on its own hardware and gives developers one OpenAI-compatible API to use them. The company is backed by AMD and SignalFire.'] },
+      { h: 'Brand, website and console designed as one product',
+        p: ['I designed the brand, the marketing website and the developer console where teams choose a model, get their API keys and deploy.',
+            'All three sit on one shared design system, so the type, color and components a developer sees on the website are the same ones they work with in the console.'] },
+      { h: 'Results',
+        p: ['[NEED: one result: launch date, signups, time to first API call, or what the founders said]'] },
+    ],
+    extra: ['sciforium-module-01', 'sciforium-module-03', 'sciforium-module-05'],
+  },
+
+  kegg: {
+    statement: 'A connected fertility device and app that turns daily readings into clear, personal insights.',
+    role: 'Product designer, led the rebrand',
+    scope: 'App UX and UI, brand, website, investor materials',
+    team: '[NEED: team size and who you reported to]',
+    status: '[NEED: live in App Store / Google Play]',
+    sections: [
+      { h: 'Kegg makes fertility tracking clear enough to act on',
+        p: ['kegg Tech builds a connected device and app that give women clear, personal insights about their fertility and health.',
+            'I joined as a product designer during a key growth stage.'] },
+      { h: 'One rebrand across the app, the website and the pitch',
+        p: ['I led the full rebrand: the app, the website and the brand materials, so the product feels modern and trustworthy everywhere a user or an investor meets it.',
+            'I also worked on investor communications, turning the product story into material for the next funding round.'] },
+      { h: 'The new identity helped close the next round',
+        p: ['The rebrand and the investor materials supported funding for further product development and expansion. [NEED: round size or investor names, if public]'] },
+    ],
+    extra: ['kegg-page-01', 'kegg-page-02', 'kegg-page-03'],
+  },
+
+  dovera: {
+    statement: 'Thousands of health insurance screens moved into one new design system for Dôvera’s 30th anniversary.',
+    role: 'UX and UI designer, with Dôvera’s internal UX team',
+    scope: 'Portals for patients, doctors, suppliers and the healthcare network',
+    status: 'Live. Under NDA, few visuals can be shown.',
+    sections: [
+      { h: 'Dôvera’s biggest rebrand in 30 years',
+        p: ['Dôvera is a Slovak health insurance company. For its 30th anniversary it went through the biggest rebrand and redesign in its history, including every online portal: for patients, doctors, suppliers and the wider healthcare network.'] },
+      { h: 'Thousands of screens, one layout and one design system',
+        p: ['I worked closely with Dôvera’s internal UX team to move thousands of screens into a new layout and design system. It was the most demanding project I have worked on.',
+            '[NEED: one concrete example: a flow you redesigned, or how the system was rolled out]'] },
+      { h: 'Twelve years of work with one client',
+        p: ['I have worked with Dôvera since 2013. I helped turn their old website into a user-focused platform that is still in use, and worked on their first mobile app and the online health insurance card.'] },
+    ],
+  },
+
+  csob: {
+    statement: 'UX and the UI concept for the public website of one of the largest banks in the Czech Republic.',
+    role: 'UX and UI concept, in the redesign team',
+    scope: 'Public website: visual direction, component system, UX',
+    status: 'Launches in 2027. Under NDA until then, visuals are blurred.',
+    sections: [
+      { h: 'A new public website for a top-3 Czech bank',
+        p: ['ČSOB is one of the largest banks in the Czech Republic. I was part of the team that redesigned its public website.'] },
+      { h: 'The visual direction and components the whole site is built on',
+        p: ['My role covered the UX and the UI concept: the overall visual direction, the component system and the style every page of the new site uses.',
+            '[NEED: what you can say publicly about the process or scale, e.g. number of page types]'] },
+    ],
+  },
+
+  'decision-rules': {
+    statement: 'A new website for an AI decision-automation platform moving into the U.S. market.',
+    role: 'UX and UI designer',
+    scope: 'Full website redesign: structure, visual style, UX',
+    status: '[NEED: live URL]',
+    sections: [
+      { h: 'New funding and a new market called for a new site',
+        p: ['DecisionRules had just raised investment and decided to focus on the U.S. market, so they commissioned a full website redesign.'] },
+      { h: 'Every major section rebuilt for a technical U.S. buyer',
+        p: ['I reworked the visual style, the structure and the user experience of every major section, so the site presents DecisionRules as an AI-powered decision-automation platform.',
+            '[NEED: one detail: a page or flow that changed most, or who you worked with]'] },
+    ],
+  },
+
+  malinna: {
+    statement: 'A redesigned Shopify store for a leading organic cosmetics brand in Czechia and Slovakia.',
+    role: 'UX and UI designer, Shopify build',
+    scope: 'E-commerce UX, visual style, branding, Shopify store',
+    status: '[NEED: live URL]',
+    sections: [
+      { h: 'The brand had outgrown its store',
+        p: ['MALINNA° is a leading organic cosmetics brand in the Czech and Slovak markets. It needed an online store that matched its growth and its premium, eco-friendly image.'] },
+      { h: 'Layout, shopping journey and look, redesigned and built on Shopify',
+        p: ['I redesigned the whole store, from layout and the path to checkout to the visual style and branding, and built it on Shopify.',
+            '[NEED: one result: conversion, average order value, or what the client said]'] },
+    ],
+  },
+
+  finversum: {
+    statement: 'Brand, website and app for an AI platform that connects financial products in one place.',
+    role: 'UX and UI designer',
+    scope: 'Brand, website, mobile app',
+    sections: [
+      { h: 'One place for every financial product an investor uses',
+        p: ['Finversum is building an AI-driven platform that connects financial products and services in one place, with tools that adapt as an investor’s needs change.'] },
+      { h: 'A brand, a website and an app with one look',
+        p: ['I designed the brand, the website and the app, tied together by one visual language.',
+            '[NEED: stage of the company and what happened next: launch, users, funding]'] },
+    ],
+  },
+
+  'scout-ai': {
+    statement: 'A scouting app that puts a football player’s stats, behavior and market value on one screen.',
+    role: 'UX and UI designer',
+    scope: 'Product design',
+    sections: [
+      { h: 'Scouting data lived in too many places',
+        p: ['Scout AI brings a player’s stats, behavior off the pitch and personal details into one place, to help measure their market value.'] },
+      { h: 'Build a team and see what it would cost',
+        p: ['Coaches can build a squad, swap players in and out and see straight away what the team would cost. Scouting and planning transfers take less time.',
+            '[NEED: who used it: clubs, agencies, number of users]'] },
+    ],
+  },
+
+  ruepoint: {
+    statement: 'An in-house media intelligence system that replaced several outside tools.',
+    role: 'Product designer of the system',
+    scope: 'Product design, data and dashboards',
+    sections: [
+      { h: 'Several outside tools, replaced by one in-house system',
+        p: ['Ruepoint helps organizations make data-based decisions about their media and PR. It decided to replace several outside tools with its own media intelligence system.'] },
+      { h: 'I designed how the system works and how people use it',
+        p: ['I joined as the system’s designer and shaped how it works and how people use it.',
+            '[NEED: which tools it replaced, and what changed for the analysts]'] },
+    ],
+  },
+
+  gamee: {
+    statement: 'Skill-based mobile games with a social layer, played by 1.5 million people a month.',
+    role: 'UX and UI designer',
+    scope: 'Mobile app, games on Telegram',
+    sections: [
+      { h: 'Fast games, friends and rewards in one app',
+        p: ['Gamee is a mobile gaming platform with fast, skill-based games. Players challenge friends, join competitions and earn rewards. It has more than 1.5 million monthly players and is working to bring 100 million gamers into Web3.'] },
+      { h: 'Gamee’s games, moved into Telegram',
+        p: ['I worked on the UX and UI of the app and on bringing Gamee’s games to Telegram.',
+            '[NEED: what you designed exactly and one result]'] },
+    ],
+  },
+
+  'helmut-newton': {
+    statement: 'Branding and design for a major Helmut Newton exhibition at Museum Kampa in Prague.',
+    role: 'Designer',
+    scope: 'Exhibition branding and design',
+    sections: [
+      { h: 'An identity for one of the photographer’s major exhibitions',
+        p: ['I designed the branding for Museum Kampa’s exhibition of Helmut Newton’s work. [NEED: what you made: posters, catalogue, signage, and the year it ran]'] },
+    ],
+  },
+
+  toptal: {
+    statement: 'Several years on the core product team of Toptal’s talent platform.',
+    role: 'UX and UI designer, in-house',
+    scope: 'Product design, in-house',
+    sections: [
+      { h: 'A network that accepts the top 3% of applicants',
+        p: ['Toptal connects companies with vetted freelance developers, designers and finance experts. Only the top 3% of applicants are accepted.'] },
+      { h: 'Designing the platform that matches talent with clients',
+        p: ['For several years I was part of the core team that built Toptal’s HR platform.',
+            '[NEED: years, which parts of the product you owned, and one result]'] },
+    ],
+  },
+
+  emclient: {
+    statement: 'Email, calendar, tasks, contacts and notes in one desktop and mobile app.',
+    role: 'UX and UI designer',
+    scope: 'Desktop and mobile app',
+    sections: [
+      { h: 'One app instead of five',
+        p: ['eM Client is an email client for Windows, macOS, Android and iOS that combines email, calendar, tasks, contacts and notes. It works with Gmail, Exchange and Outlook and supports PGP encryption.'] },
+      { h: 'What I designed',
+        p: ['[NEED: what you designed for eM Client and when]'] },
+    ],
+  },
+
+  ksc: {
+    statement: 'A brand identity for Košice International Airport, in use for more than ten years.',
+    role: 'Brand designer, winning concept',
+    scope: 'Brand identity, logo system, applications',
+    status: 'In use since 2012',
+    sections: [
+      { h: 'A full brand refresh, and my concept was chosen',
+        p: ['Košice International Airport wanted a full brand refresh and invited concepts. Mine was chosen. [NEED: was it a competition, how many entries]'] },
+      { h: 'An identity that has lasted more than a decade',
+        p: ['Together with the airport we built the new visual identity, from the logo versions to the travel kit. It has been in use since 2012.'] },
+    ],
+  },
+};

@@ -1,33 +1,85 @@
 ---
+import sharp from 'sharp';
 import Base from '../../layouts/Base.astro';
 import Media from '../../components/Media.astro';
-import { cases, site, type CaseStudy } from '../../data/projects';
+import { projects, cases, columns, site } from '../../data/projects';
+import { stories } from '../../data/stories';
 
-export function getStaticPaths() {
-  return cases.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+/* Order of "Next": the three featured case studies, then the grid top to bottom, left to right. */
+const order = [...cases.map((c) => c.slug), ...columns.flat().filter((s) => !cases.some((c) => c.slug === s))];
+
+export async function getStaticPaths() {
+  const order = [...cases.map((c) => c.slug), ...columns.flat().filter((s) => !cases.some((c) => c.slug === s))];
+  return order.filter((s) => stories[s]).map((slug) => ({ params: { slug } }));
 }
-const { c } = Astro.props as { c: CaseStudy };
-const next = cases.find((x) => x.slug === c.next)!;
+
+const { slug } = Astro.params as { slug: string };
+const story = stories[slug];
+const c = cases.find((x) => x.slug === slug);
+const p = projects[slug];
+const name = c?.name ?? p.name, type = c?.type ?? p.type, year = c?.year ?? p.year;
+const hero = c?.hero ?? p.media[0];
+const gallery = [...(c ? c.gallery : p.media.slice(1)), ...(story.extra ?? [])];
+const nextSlug = order[(order.indexOf(slug) + 1) % order.length];
+const next = cases.find((x) => x.slug === nextSlug) ?? projects[nextSlug];
 const still = (k: string) => `/img/${k.replace(/\.(mp4|webm)$/i, '')}.jpg`;
+
+/* Group the gallery: tall images (phone screens) three to a row, square-ish two to a row, wide ones full width. */
+const shape = async (k: string) => {
+  if (/\.(mp4|webm)$/i.test(k)) return 'wide';
+  const m = await sharp(`public${still(k)}`).metadata();
+  const r = (m.width ?? 1) / (m.height ?? 1);
+  return r < 0.8 ? 'tall' : r < 1.25 ? 'square' : 'wide';
+};
+const rows: { kind: string; items: string[] }[] = [];
+for (const k of gallery) {
+  const kind = await shape(k);
+  const last = rows.at(-1), max = kind === 'tall' ? 3 : kind === 'square' ? 2 : 1;
+  if (last && last.kind === kind && last.items.length < max) last.items.push(k); else rows.push({ kind, items: [k] });
+}
+
+/* [NEED: ...] renders as a visible placeholder so gaps are impossible to miss. */
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const fmt = (t: string) => esc(t).replace(/\[NEED: ([^\]]+)\]/g, '<mark class="need">NEED: $1</mark>');
+const facts = [['Role', story.role], ['Scope', story.scope], ['Team', story.team], ['Status', story.status]].filter(([, v]) => v) as [string, string][];
+const description = story.statement.replace(/\[NEED: [^\]]+\]/g, '').trim();
 ---
-<Base title={`${c.name} · Matej Toman`} description={c.statement} image={still(c.hero)}>
+<Base title={`${name} · Matej Toman`} description={description} image={still(hero)}>
   <header class="hdr" id="hdr">
     <a class="brand link" href="/">← Matej Toman<i class="caret" aria-hidden="true"></i> <span>Senior Product Designer</span></a>
     <nav><a class="link" href={site.resume}>Résumé</a><a class="link" href={`mailto:${site.email}`}>Email</a></nav>
   </header>
   <main class="cs">
-    <p class="cs-meta"><span>{c.name}</span><span>{c.type}</span><span>{c.year}</span></p>
-    <figure class="cs-hero" id="hero"><Media k={c.hero} lazy={false} controls alt={`${c.name}, ${c.type}`} /></figure>
-    <section class="cs-copy rv">
-      <h1>{c.statement}</h1>
-      <div>{c.text.map((p) => <p>{p}</p>)}</div>
+    <p class="cs-meta"><span>{name}</span><span>{type}</span><span>{year}</span></p>
+    <figure class="cs-hero" id="hero"><Media k={hero} lazy={false} controls alt={`${name}, ${type}`} /></figure>
+
+    <section class="cs-intro rv">
+      <h1 set:html={fmt(story.statement)} />
+      <dl class="cs-facts">
+        {facts.map(([k, v]) => <><dt>{k}</dt><dd set:html={fmt(v)} /></>)}
+      </dl>
     </section>
-    <section class="cs-gal">
-      {c.gallery.map((g) => <Media k={g} class="rv" controls />)}
-    </section>
+
+    {story.sections.map((s, i) => (
+      <section class="cs-sec rv">
+        <h2><span class="cs-n">{String(i + 1).padStart(2, '0')}</span>{s.h}</h2>
+        <div>{s.p.map((t) => <p set:html={fmt(t)} />)}</div>
+      </section>
+    ))}
+
+    {rows.length > 0 && (
+      <section class="cs-gal" aria-label={`${name} work`}>
+        {rows.map((r) => (
+          <div class={`row ${r.kind}`}>
+            {r.items.map((g) => <Media k={g} class="rv" controls sizes={r.kind === 'wide' ? '100vw' : r.kind === 'square' ? '50vw' : '33vw'} />)}
+          </div>
+        ))}
+      </section>
+    )}
+
     <nav class="cs-next">
       <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
-      <a class="link" href={`/work/${next.slug}`}>Next&nbsp;&nbsp;&nbsp;{next.name} →</a>
+      <a class="link" href={`/work/${nextSlug}`}>Next&nbsp;&nbsp;&nbsp;{next.name} →</a>
     </nav>
   </main>
   <script>
@@ -51,19 +103,38 @@ const still = (k: string) => `/img/${k.replace(/\.(mp4|webm)$/i, '')}.jpg`;
   .cs-hero.in{clip-path:inset(0 0 0 0 round 4px);opacity:1}
   .cs-hero img,.cs-hero video{width:100%;height:100%;object-fit:cover}
   .cs-hero .vwrap{position:absolute;inset:0}
-  .cs-copy{display:grid;grid-template-columns:2fr 1fr;gap:8px;padding:32px 8px 120px}
-  .cs-copy h1{font:400 clamp(26px,2.3vw,32px)/1.25 var(--sans);letter-spacing:-0.02em;max-width:28ch}
-  .cs-copy div{color:var(--mute);max-width:46ch}.cs-copy div p+p{margin-top:16px}
-  .cs-gal{display:grid;gap:8px;padding:0 8px}
+
+  /* intro: statement left, facts right */
+  .cs-intro{display:grid;grid-template-columns:2fr 1fr;gap:8px;padding:32px 8px 96px}
+  .cs-intro h1{font:400 clamp(26px,2.3vw,32px)/1.25 var(--sans);letter-spacing:-0.02em;max-width:28ch}
+  .cs-facts{display:grid;grid-template-columns:72px 1fr;gap:6px 16px;align-content:start}
+  .cs-facts dt{color:var(--mute)}
+
+  /* story sections: number + claim heading left, text right */
+  .cs-sec{display:grid;grid-template-columns:2fr 1fr;gap:8px;padding:0 8px 72px}
+  .cs-sec h2{font:400 clamp(20px,1.6vw,24px)/1.3 var(--sans);letter-spacing:-0.01em;max-width:30ch;display:flex;gap:16px}
+  .cs-n{font:12px/2.2 var(--mono);color:var(--mute);flex:none}
+  .cs-sec div{color:var(--mute);max-width:46ch;font-size:13px;line-height:1.65}
+  .cs-sec div p+p{margin-top:14px}
+
+  .need{background:none;color:var(--acc);border:1px dashed var(--acc);border-radius:2px;padding:0 4px;font:12px/1.6 var(--mono)}
+
+  .cs-gal{display:grid;gap:8px;padding:48px 8px 0}
+  .cs-gal .row{display:grid;gap:8px}
+  .cs-gal .row.square{grid-template-columns:repeat(2,1fr)}
+  .cs-gal .row.tall{grid-template-columns:repeat(3,1fr);align-items:start}
   .cs-gal img,.cs-gal video{width:100%;border-radius:4px}
   .rv{opacity:0;transform:translateY(32px);transition:opacity var(--reveal) var(--ease),transform var(--reveal) var(--ease)}
   .rv.in{opacity:1;transform:none}
   .cs-next{display:flex;justify-content:space-between;padding:32px 8px 16px;margin:24px 8px 0;border-top:1px solid var(--line)}
-  @media (max-width:900px){.cs-copy{grid-template-columns:1fr}}
+  @media (max-width:900px){.cs-intro,.cs-sec{grid-template-columns:1fr}.cs-intro{gap:32px}}
   @media (max-width:600px){
     .cs-meta{grid-template-columns:1fr auto}.cs-meta span:nth-child(2){grid-row:2;grid-column:1/-1}
     .cs-hero{aspect-ratio:4/3}
-    .cs-copy{padding:24px 8px 64px}.cs-copy div{font-size:14px;line-height:1.6}
+    .cs-intro{padding:24px 8px 56px}
+    .cs-sec{padding-bottom:48px}.cs-sec div{font-size:14px}
+    .cs-gal .row.square{grid-template-columns:1fr}
+    .cs-gal .row.tall{grid-template-columns:repeat(2,1fr)}
   }
   @media (prefers-reduced-motion:reduce){.cs-hero,.rv{clip-path:none;opacity:1;transform:none}}
 </style>

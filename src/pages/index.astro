@@ -65,6 +65,7 @@ const open = ['Open', 'to', 'senior', 'roles,'];
       <div class="sheet-text">
         <p class="meta"><span id="sheetTitle"></span><span id="sheetType"></span><span id="sheetYear"></span></p>
         <p class="desc" id="sheetDesc"></p>
+        <p class="sheet-more"><a class="mail" id="sheetLink" href="#">Read the case study <b>↗</b></a></p>
         <p class="sheet-nav"><span><button class="link" id="prev" aria-label="Previous image">←</button> <span id="count"></span> <button class="link" id="next" aria-label="Next image">→</button></span><button class="link" data-close>Close ✕ <span class="mute">Esc</span></button></p>
       </div>
     </article>
@@ -159,6 +160,7 @@ const open = ['Open', 'to', 'senior', 'roles,'];
       cur = P[slug]; if (!cur) return; fromTile = tile;
       $('sheetTitle').textContent = cur.n; $('sheetType').textContent = cur.t;
       $('sheetYear').textContent = cur.y; $('sheetDesc').textContent = cur.d;
+      ($('sheetLink') as HTMLAnchorElement).href = `/work/${slug}`;
       setImg(0); wrap.hidden = false; document.body.style.overflow = 'hidden'; setInert(true);
       if (!REDUCE && tile) {
         sheet.style.transition = 'none'; sheet.style.transform = flipFrom(tile); sheet.style.opacity = '.6';

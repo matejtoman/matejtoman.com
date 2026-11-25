@@ -20,67 +20,67 @@
     },
     {
       "source": "/portfolio-mt/dovera",
-      "destination": "/#dovera",
+      "destination": "/work/dovera",
       "permanent": true
     },
     {
       "source": "/portfolio-mt/csob",
-      "destination": "/#csob",
+      "destination": "/work/csob",
       "permanent": true
     },
     {
       "source": "/portfolio-mt/decision-rules",
-      "destination": "/#decision-rules",
+      "destination": "/work/decision-rules",
       "permanent": true
     },
     {
       "source": "/portfolio-mt/malinna",
-      "destination": "/#malinna",
+      "destination": "/work/malinna",
       "permanent": true
     },
     {
       "source": "/portfolio-mt/finversum",
-      "destination": "/#finversum",
+      "destination": "/work/finversum",
       "permanent": true
     },
     {
       "source": "/portfolio-mt/scout-ai",
-      "destination": "/#scout-ai",
+      "destination": "/work/scout-ai",
       "permanent": true
     },
     {
       "source": "/portfolio-mt/ruepoint",
-      "destination": "/#ruepoint",
+      "destination": "/work/ruepoint",
       "permanent": true
     },
     {
       "source": "/portfolio-mt/gamee",
-      "destination": "/#gamee",
+      "destination": "/work/gamee",
       "permanent": true
     },
     {
       "source": "/portfolio-mt/helmut-newton",
-      "destination": "/#helmut-newton",
+      "destination": "/work/helmut-newton",
       "permanent": true
     },
     {
       "source": "/portfolio-mt/toptal",
-      "destination": "/#toptal",
+      "destination": "/work/toptal",
       "permanent": true
     },
     {
       "source": "/portfolio-mt/emclient",
-      "destination": "/#emclient",
+      "destination": "/work/emclient",
       "permanent": true
     },
     {
       "source": "/portfolio-mt/ksc",
-      "destination": "/#ksc",
+      "destination": "/work/ksc",
       "permanent": true
     },
     {
       "source": "/portfolio-mt/about",
-      "destination": "/#about",
+      "destination": "/work/about",
       "permanent": true
     },
     {

@@ -97,6 +97,7 @@ main{transition:opacity var(--base) var(--ease)}
 .sheet-text .meta span:not(:first-child){color:var(--mute)}
 .sheet-text .meta span:last-child{margin-left:auto}
 .sheet-text .desc{font:400 22px/1.45 var(--sans);letter-spacing:-0.01em;margin-top:40px;max-width:30ch}
+.sheet-more{margin-top:32px;font:400 18px/1.4 var(--sans)}
 .sheet-nav{margin-top:auto;display:flex;justify-content:space-between;color:var(--mute)}
 .sheet-nav button{color:var(--tx)}
 
