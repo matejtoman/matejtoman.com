@@ -97,6 +97,11 @@
       "source": "/cart",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/s/Matej-Toman-CV-2026.pdf",
+      "destination": "/resume.pdf",
+      "permanent": true
     }
   ]
 }

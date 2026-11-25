@@ -92,7 +92,7 @@ export const about = [
 
 export const site = {
   email: 'info@matejtoman.com',
-  resume: 'https://www.matejtoman.com/s/Matej-Toman-CV-2026.pdf', // TODO: add public/resume.pdf and switch to /resume.pdf before DNS moves
+  resume: '/resume.pdf',
   linkedin: 'https://www.linkedin.com/in/matejtoman/',
   x: 'https://x.com/matejtoman',
 };
