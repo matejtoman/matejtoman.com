@@ -4,6 +4,9 @@
 export const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const HOVER = matchMedia('(hover: hover)').matches;
 
+import { CYCLE, CYCLE_GAP as GAP } from '../data/cycle';
+export { CYCLE };
+
 export const isVid = (k: string) => /\.(mp4|webm)$/i.test(k);
 export const poster = (k: string) => `/img/${k.replace(/\.(mp4|webm)$/i, '')}.jpg`;
 
@@ -12,7 +15,7 @@ export const srcset = (k: string) => { const b = k.replace(/\.(mp4|webm)$/i, '')
 export function mediaHTML(k: string, { cls = '', lazy = true, controls = false, sizes = '100vw' } = {}) {
   if (!isVid(k)) return `<img class="${cls}" src="${poster(k)}" srcset="${srcset(k)}" sizes="${sizes}" alt=""${lazy ? ' loading="lazy"' : ''}>`;
   const b = k.replace(/\.(mp4|webm)$/i, '');
-  const v = `<video data-src="/vid/${k}" data-small="/vid/w/${b}-1200.mp4" poster="/img/w/${b}-${controls ? 1600 : 1200}.webp" muted loop playsinline preload="none"${controls ? '' : ` class="${cls}"`}></video>`;
+  const v = `<video data-src="/vid/${k}" data-small="/vid/w/${b}-1200.mp4" poster="/img/w/${b}-${controls ? 1600 : 1200}.webp" muted${CYCLE.has(k) ? ' data-cycle' : ' loop'} playsinline preload="none"${controls ? '' : ` class="${cls}"`}></video>`;
   return controls ? `<span class="vwrap ${cls}">${v}<button class="vbtn" type="button">Pause</button></span>` : v;
 }
 
@@ -23,6 +26,26 @@ export function playV(v: HTMLVideoElement) {
     v.src = useSmall ? v.dataset.small! : v.dataset.src;
   }
   v.play()?.catch(() => {});
+}
+
+/* Rounds: schedule the next play only while the video is on screen and motion is allowed. */
+const timers = new WeakMap<HTMLVideoElement, number>();
+function stopCycle(v: HTMLVideoElement) { clearTimeout(timers.get(v)); timers.delete(v); v.pause(); }
+function startCycle(v: HTMLVideoElement) {
+  if (timers.has(v) || !v.paused) return;
+  timers.set(v, window.setTimeout(() => { timers.delete(v); if (v.dataset.vis === '1') playV(v); }, GAP));
+}
+function wireCycle(v: HTMLVideoElement) {
+  if (v.dataset.cwired) return; v.dataset.cwired = '1';
+  v.addEventListener('ended', () => {
+    v.currentTime = 0; // back to the first frame
+    if (v.dataset.vis === '1' && !motionOff && v.dataset.user !== 'paused') startCycle(v);
+  });
+}
+function inView(v: HTMLVideoElement, on: boolean, want: boolean) {
+  v.dataset.vis = on ? '1' : '';
+  if (v.hasAttribute('data-cycle')) { wireCycle(v); if (on && want) startCycle(v); else stopCycle(v); return; }
+  if (on && want) playV(v); else v.pause();
 }
 
 function syncBtn(w: Element) {
@@ -41,7 +64,7 @@ if (motionOff) document.documentElement.classList.add('still');
 export const vio = new IntersectionObserver((es) => es.forEach((e) => {
   const v = e.target as HTMLVideoElement;
   const want = v.dataset.user === 'play' || (!motionOff && v.dataset.user !== 'paused');
-  if (e.isIntersecting && want) playV(v); else v.pause();
+  inView(v, e.isIntersecting, want);
 }), { threshold: 0.25 });
 
 export function wireVideos(root: ParentNode = document) {
@@ -50,7 +73,7 @@ export function wireVideos(root: ParentNode = document) {
     const v = w.querySelector('video')!, b = w.querySelector('.vbtn')!;
     b.addEventListener('click', (e) => {
       e.stopPropagation();
-      if (v.paused) { v.dataset.user = 'play'; playV(v); } else { v.dataset.user = 'paused'; v.pause(); }
+      if (v.paused) { v.dataset.user = 'play'; clearTimeout(timers.get(v)); timers.delete(v); playV(v); } else { v.dataset.user = 'paused'; stopCycle(v); }
     });
     v.addEventListener('play', () => syncBtn(w));
     v.addEventListener('pause', () => syncBtn(w));
@@ -61,7 +84,7 @@ export function wireVideos(root: ParentNode = document) {
 /* Tiles: play while at least a quarter is on screen, pause when it leaves. */
 const tio = new IntersectionObserver((es) => es.forEach((e) => {
   const v = e.target as HTMLVideoElement;
-  if (e.isIntersecting && !motionOff) playV(v); else v.pause();
+  inView(v, e.isIntersecting, !motionOff);
 }), { threshold: 0.25 });
 /* Start after the page has loaded, so video decoding never competes with the first paint. */
 const afterLoad = new Promise<void>((r) => (document.readyState === 'complete' ? r() : addEventListener('load', () => r(), { once: true })))
@@ -72,7 +95,7 @@ export function setMotion(off: boolean) {
   motionOff = off;
   document.documentElement.classList.toggle('still', off);
   try { localStorage.setItem('motion', off ? 'off' : 'on'); } catch {}
-  document.querySelectorAll('video').forEach((v) => { if (off) v.pause(); });
+  document.querySelectorAll('video').forEach((v) => { if (off) stopCycle(v); });
   if (!off) { // re-check what is on screen
     document.querySelectorAll<HTMLVideoElement>('.tile video').forEach((v) => { tio.unobserve(v); tio.observe(v); });
     document.querySelectorAll<HTMLVideoElement>('.vwrap video').forEach((v) => { vio.unobserve(v); vio.observe(v); });
