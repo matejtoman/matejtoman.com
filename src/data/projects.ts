@@ -66,7 +66,7 @@ const clients: Record<string, string> = {
   filevine: 'Leader in legal AI', csob: 'One of the largest banks in CZ', 'scout-ai': 'Player scouting for football clubs',
   dovera: 'Largest private health insurer in SK', gamee: 'Mobile games with 1.5M monthly players',
   emclient: 'Email client used by 4M+ people', 'decision-rules': 'Leading business rules engine',
-  finversum: 'AI platform for financial products', ksc: 'International airport in eastern SK',
+  finversum: 'AI platform for financial products', ksc: 'International airport in SK',
   malinna: 'Organic cosmetics brand', toptal: 'Leading network for remote talent',
   'helmut-newton': 'Exhibition at Museum Kampa, Prague', ruepoint: 'Media intelligence and monitoring',
 };
