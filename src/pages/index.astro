@@ -18,12 +18,18 @@ const open = ['Open', 'to', 'senior', 'roles,'];
   </header>
 
   <aside class="about" id="about" hidden>
-    <p class="status"><i></i>Open to senior and lead product design roles. Remote, EU / US.</p>
-    <p class="bio">I turn ideas and early-stage startups into products people actually use: concept, UX, UI, brand and the design system the team keeps building on. 13 years, in-house at Toptal, Symbio and Sudolabs, and directly with founders. AI-first since 2024.</p>
+    <div class="top">
+      <p class="status"><i></i>Open to senior and lead product design roles. Remote, EU / US.</p>
+      <button class="link close" id="aboutClose" type="button" aria-label="Close About">Close ✕</button>
+    </div>
+    <div class="bio">
+      <p>I turn ideas and early-stage startups into products people actually use: concept, UX, UI, brand and the design system the team keeps building on.</p>
+      <p>13 years, in-house at Sudolabs, Symbio and Toptal, and directly with founders.</p>
+    </div>
     <table>
-      {about.map(([y, n, t]) => <tr><td>{y}</td><td>{n}</td><td>{t}</td></tr>)}
+      {about.map(([, n, t]) => <tr><td>{n}</td><td>{t}</td></tr>)}
     </table>
-    <p class="links"><a href={site.resume}>Résumé (PDF)</a><a href={`mailto:${site.email}`}>{site.email}</a><a href={site.linkedin}>LinkedIn</a></p>
+    <p class="links"><a href={site.resume}>Résumé (PDF)</a><a href={site.linkedin}>LinkedIn</a><a href={`mailto:${site.email}`}>{site.email}</a></p>
   </aside>
 
   <main>
@@ -43,7 +49,7 @@ const open = ['Open', 'to', 'senior', 'roles,'];
           {col.map((slug) => { const p = projects[slug]; return (
             <a class="tile" href={p.href ?? `#${p.slug}`} data-key={p.slug} style={`aspect-ratio:469/${p.h};transition-delay:${Math.min(ci * 60, 400)}ms`}>
               <Media k={p.media[0]} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" />
-              <span class="chip"><span>{p.name}</span><span>{p.type}</span><span>{p.year}</span><span>{p.href ? 'Case study →' : 'Open +'}</span></span>
+              <span class="chip"><span>{p.name}</span><span>{p.type}</span><span>{p.href ? 'Case study →' : 'Open +'}</span></span>
             </a>
           ); })}
         </div>
@@ -137,6 +143,7 @@ const open = ['Open', 'to', 'senior', 'roles,'];
       } else { about.classList.remove('open'); setTimeout(() => { if (!aboutOpen) about.hidden = true; }, 500); }
     }
     aboutBtn.addEventListener('click', () => setAbout(!aboutOpen));
+    $('aboutClose').addEventListener('click', () => { setAbout(false); aboutBtn.focus(); });
     document.addEventListener('click', (e) => { if (aboutOpen && !about.contains(e.target as Node) && e.target !== aboutBtn) setAbout(false); });
 
     /* project opens in place, grows from its tile (FLIP); #slug deep links */

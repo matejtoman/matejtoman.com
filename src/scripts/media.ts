@@ -35,6 +35,8 @@ function syncBtn(w: Element) {
 let motionOff = REDUCE || !!(navigator as any).connection?.saveData ||
   (() => { try { return localStorage.getItem('motion') === 'off'; } catch { return false; } })();
 export const motionIsOff = () => motionOff;
+/* .still on <html> stops CSS loops too (the caret) */
+if (motionOff) document.documentElement.classList.add('still');
 
 export const vio = new IntersectionObserver((es) => es.forEach((e) => {
   const v = e.target as HTMLVideoElement;
@@ -68,6 +70,7 @@ export function autoplayInView(el: HTMLElement) { const v = el.querySelector('vi
 
 export function setMotion(off: boolean) {
   motionOff = off;
+  document.documentElement.classList.toggle('still', off);
   try { localStorage.setItem('motion', off ? 'off' : 'on'); } catch {}
   document.querySelectorAll('video').forEach((v) => { if (off) v.pause(); });
   if (!off) { // re-check what is on screen
