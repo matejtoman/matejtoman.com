@@ -31,7 +31,6 @@ main{padding-top:152px}
 .sentence .mute{color:var(--mute)}
 .case img{display:inline-block;height:.95em;width:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r);vertical-align:-0.12em;margin-right:.18em;transition:transform var(--base) var(--ease)}
 .case:hover img,.case:focus-visible img{transform:scale(1.06)}
-.sentence.dim .w:not(.on){opacity:.3}
 .mail{color:var(--acc);background:linear-gradient(var(--acc),var(--acc)) 0 100%/100% 2px no-repeat;transition:background-size var(--base) var(--ease),opacity var(--reveal) var(--ease),transform var(--reveal) var(--ease)}
 .mail:hover{background-size:100% 4px}
 .mail b{display:inline-block;font-weight:400;transition:transform var(--base) var(--ease)}
@@ -53,7 +52,6 @@ main{padding-top:152px}
 /* hover: the frame pulls in around the work, the work itself stays put */
 .tile:hover,.tile:focus-visible{clip-path:inset(12px round var(--r))}
 .tile:active{transform:scale(.98)}
-.grid:has(.tile:hover) .tile.in:not(:hover){opacity:.55}
 .chip{position:absolute;left:20px;bottom:20px;display:flex;gap:12px;padding:6px 8px;background:var(--bg);border-radius:4px;font-size:12px;opacity:0;transform:translateY(8px);transition:opacity var(--base) var(--ease),transform var(--base) var(--ease)}
 .chip span:nth-child(2){color:var(--mute)}
 .tile:hover .chip,.tile:focus-visible .chip{opacity:1;transform:none}
@@ -140,12 +138,10 @@ main{transition:opacity var(--base) var(--ease)}
 @media (hover:none){
   .chip{opacity:1;transform:none;left:8px;bottom:8px}
   .tile:hover{clip-path:inset(0 round var(--r))}
-  .grid:has(.tile:hover) .tile.in:not(:hover){opacity:1}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:1ms!important;animation:none!important}
   .sentence .w,.tile{opacity:1;transform:none}
-  .grid:has(.tile:hover) .tile:not(:hover){opacity:1}
   .tile:hover,.tile:focus-visible{clip-path:none}
   .preview{display:none}
 }
