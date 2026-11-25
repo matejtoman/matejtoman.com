@@ -32,7 +32,7 @@ export const stories: Record<string, Story> = {
         p: ['The web dashboard handles sign-up, billing and claims. The mobile app is built for the moment something happens: the push notification, the steps to fix it and the status of a claim, from submitted to payout.',
             'Both run on one set of components and tokens, so a status pill, a card or a progress bar means the same thing everywhere.'] },
     ],
-    extra: ['haven-brand-palette', 'haven-brand-arch', 'haven-app-lock', 'haven-app-home', 'haven-app-leak', 'haven-web-home', 'haven-web-cover'],
+    extra: ['haven-collage-overview', 'haven-brand-palette', 'haven-brand-arch', 'haven-app-lock', 'haven-app-home', 'haven-app-leak', 'haven-web-home', 'haven-web-cover'],
   },
 
   filevine: {
