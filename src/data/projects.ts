@@ -37,7 +37,7 @@ export const projects: Record<string, Project> = {
     media: ['finv-cover', 'collage-1-wall-tilted', 'collage-2-stagger'],
     text: 'Finversum is building the future of finance with an AI-driven platform that connects products and services in one place.' },
   'scout-ai': { slug: 'scout-ai', name: 'Scout AI', type: 'Product', year: '2023', h: 560,
-    media: ['scout-cover', 'sa-collage-1-wall', 'sa-collage-2-stack'],
+    media: ['scout-cover.mp4', 'sa-collage-1-wall', 'sa-collage-2-stack'],
     text: 'A football player app that brings all important information into one place. It tracks player stats, behavior off the pitch, and personal details.' },
   ruepoint: { slug: 'ruepoint', name: 'Ruepoint', type: 'Product, data', year: '2023', h: 440,
     media: ['ruepoint-cover.mp4', 'rp-collage-1-wall', 'rp-collage-2-stack'],
