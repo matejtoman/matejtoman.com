@@ -5,7 +5,8 @@ import { projects, columns, cases as allCases, about, site, hidden } from '../da
 const cases = allCases.filter((c) => !hidden.includes(c.slug));
 
 const sheetData = Object.fromEntries(Object.values(projects).filter((p) => !p.href).map((p) => [p.slug, { n: p.name, t: p.type, y: p.year, m: p.media, d: p.text }]));
-const lead = ['Senior', 'product', 'designer.', 'Hard', 'problems,', 'simple', 'products.', 'Lately', 'for'];
+const lead = ['Senior', 'product', 'designer.', 'Hard', 'problems,', 'simple', 'products.'];
+const lately1 = ['Lately', 'for'];
 const lately = cases.filter((c) => c.slug !== 'haven'); // Haven stays in the grid, not in the headline
 const tail = ['and', 'ČSOB.'];
 const open = ['Open', 'to', 'new', 'challenges,'];
@@ -37,6 +38,8 @@ const open = ['Open', 'to', 'new', 'challenges,'];
   <main>
     <h1 class="sentence" id="sentence">
       {lead.map((w) => <><span class="w">{w}</span> </>)}
+      <br />
+      {lately1.map((w) => <><span class="w">{w}</span> </>)}
       {lately.map((c, i) => (
         <><a class="case w" data-media={c.thumb} href={`/work/${c.slug}`}><img src={`/img/w/${c.thumb.replace(/\.(mp4|webm)$/i, '')}-400.webp`} data-full={`/img/w/${c.thumb.replace(/\.(mp4|webm)$/i, '')}-1200.webp`} alt="" width="400" height="225" /> {c.name}{i < lately.length - 1 ? ',' : ''}</a> </>
       ))}
