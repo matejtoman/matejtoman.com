@@ -28,7 +28,7 @@ const open = ['Open', 'to', 'new', 'challenges,'];
       <p>13 years, in-house at Sudolabs, Symbio and Toptal, and directly with founders.</p>
     </div>
     <table>
-      {about.map(([, n, t]) => <tr><td>{n}</td><td>{t}</td></tr>)}
+      {about.filter(([, n]) => !hidden.some((h) => projects[h]?.name === n)).map(([, n, t]) => <tr><td>{n}</td><td>{t}</td></tr>)}
     </table>
     <p class="links"><a href={site.resume}>Résumé (PDF)</a><a href={site.linkedin}>LinkedIn</a><a href={`mailto:${site.email}`}>{site.email}</a></p>
   </aside>
