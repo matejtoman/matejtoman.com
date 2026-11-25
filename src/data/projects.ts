@@ -14,7 +14,7 @@ export type Project = {
 
 export const projects: Record<string, Project> = {
   filevine: { slug: 'filevine', name: 'Filevine', type: 'Web, design system', year: '2025', h: 440, href: '/work/filevine',
-    media: ['fv-cover'], text: '' },
+    media: ['fv-cover.mp4'], text: '' },
   dovera: { slug: 'dovera', name: 'Dôvera', type: 'UX, UI', year: '2024', h: 460,
     media: ['dovera-cover', 'dovera-collage-wall', 'dovera-collage-stack'],
     text: 'Dôvera, a health insurance company, celebrated its 30th anniversary with its biggest rebrand and redesign to date. This included updating all of their online portals for patients, doctors, suppliers, and the whole healthcare network.' },
