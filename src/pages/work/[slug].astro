@@ -31,8 +31,10 @@ const shape = async (k: string) => {
   const r = (m.width ?? 1) / (m.height ?? 1);
   return r < 0.8 ? 'tall' : r < 1.25 ? 'square' : 'wide';
 };
+const paired = story.sections.map((_, i) => gallery[i]);
+const rest = gallery.slice(story.sections.length);
 const rows: { kind: string; items: string[] }[] = [];
-for (const k of gallery) {
+for (const k of rest) {
   const kind = await shape(k);
   const last = rows.at(-1), max = kind === 'tall' ? 3 : kind === 'square' ? 2 : 1;
   if (last && last.kind === kind && last.items.length < max) last.items.push(k); else rows.push({ kind, items: [k] });
@@ -50,8 +52,7 @@ const description = story.statement.replace(/\[NEED: [^\]]+\]/g, '').trim();
     <nav><a class="link" href={site.resume}>Résumé</a><a class="link" href={`mailto:${site.email}`}>Email</a></nav>
   </header>
   <main class="cs">
-    <p class="cs-meta"><span>{name}</span><span>{year}</span></p>
-    <figure class="cs-hero" id="hero"><Media k={hero} lazy={false} controls alt={`${name}, ${type}`} /></figure>
+    <p class="cs-meta"><span>{name}</span><span>{type}</span><span>{year}</span></p>
 
     <section class="cs-intro rv">
       <h1 set:html={fmt(story.statement)} />
@@ -60,10 +61,16 @@ const description = story.statement.replace(/\[NEED: [^\]]+\]/g, '').trim();
       </dl>
     </section>
 
+    <figure class="cs-hero" id="hero"><Media k={hero} lazy={false} controls alt={`${name}, ${type}`} /></figure>
+
     {story.sections.map((s, i) => (
-      <section class="cs-sec rv">
-        <h2><span class="cs-n">{String(i + 1).padStart(2, '0')}</span>{s.h}</h2>
-        <div>{s.p.map((t) => <p set:html={fmt(t)} />)}</div>
+      <section class:list={['cs-row', 'rv', { flip: i % 2 === 1, solo: !paired[i] }]}>
+        <div class="cs-txt">
+          <span class="cs-n">{String(i + 1).padStart(2, '0')}</span>
+          <h2>{s.h}</h2>
+          <div class="cs-p">{s.p.map((t) => <p set:html={fmt(t)} />)}</div>
+        </div>
+        {paired[i] && <figure class="cs-img"><Media k={paired[i]} controls sizes="(max-width: 900px) 100vw, 50vw" /></figure>}
       </section>
     ))}
 
@@ -97,30 +104,37 @@ const description = story.statement.replace(/\[NEED: [^\]]+\]/g, '').trim();
 
 <style is:global>
   .cs{padding-top:72px}
-  .cs-meta{display:flex;justify-content:space-between;padding:0 var(--pad) 8px}
-  .cs-meta span:last-child{color:var(--mute)}
-  .cs-hero{position:relative;margin:0 var(--pad);border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;clip-path:inset(0 4% 0 4% round var(--r));opacity:0;transition:clip-path var(--reveal) var(--ease),opacity var(--reveal) var(--ease)}
+  .cs-meta{display:grid;grid-template-columns:repeat(3,1fr);padding:0 var(--pad) 8px}
+  .cs-meta span:nth-child(2){color:var(--mute);text-align:center}.cs-meta span:last-child{color:var(--mute);text-align:right}
+
+  /* V2 (Figma WF 35:55): intro 50:50, hero full width, then each claim in a 50:50 row with its image, sides alternating */
+  .cs-intro{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:48px var(--pad) 72px}
+  .cs-intro h1{font:400 clamp(28px,2.8vw,44px)/1.18 var(--sans);letter-spacing:-0.02em;max-width:24ch}
+  .cs-facts{display:grid;gap:14px;align-content:start;padding-top:8px}
+  .cs-facts dt{color:var(--mute)}
+  .cs-facts dd{max-width:52ch}
+
+  .cs-hero{position:relative;margin:0 var(--pad) 8px;border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;clip-path:inset(0 4% 0 4% round var(--r));opacity:0;transition:clip-path var(--reveal) var(--ease),opacity var(--reveal) var(--ease)}
   .cs-hero.in{clip-path:inset(0 0 0 0 round var(--r));opacity:1}
   .cs-hero img,.cs-hero video{width:100%;height:100%;object-fit:cover}
   .cs-hero .vwrap{position:absolute;inset:0}
 
-  /* Same 3 columns as the homepage grid, read left to right without a jump:
-     intro = statement over a row of facts; section = claim in column 1, text right next to it in column 2. */
-  .cs-intro{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 8px;padding:40px var(--pad) 120px}
-  .cs-intro h1{grid-column:1/3;font:400 clamp(28px,2.6vw,40px)/1.2 var(--sans);letter-spacing:-0.02em;max-width:30ch}
-  .cs-facts{grid-column:1/3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 8px}
-  .cs-facts dt{color:var(--mute);margin-bottom:4px}
-  .cs-facts dd{padding-right:16px}
-
-  .cs-sec{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 var(--pad) 96px}
-  .cs-sec h2{font:400 clamp(20px,1.6vw,26px)/1.3 var(--sans);letter-spacing:-0.01em;max-width:26ch;display:flex;gap:16px;padding-right:24px}
-  .cs-n{font:12px/2.2 var(--mono);color:var(--mute);flex:none}
-  .cs-sec div{color:var(--mute);max-width:52ch;font-size:13px;line-height:1.65;padding-top:4px}
-  .cs-sec div p+p{margin-top:14px}
+  .cs-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;padding:0 var(--pad);margin-bottom:8px}
+  .cs-txt{padding:48px 64px 48px 0}
+  .cs-row.flip .cs-img{order:-1}
+  .cs-row.flip .cs-txt{padding:48px 0 48px 64px}
+  .cs-row.solo{margin:48px 0 56px}
+  .cs-row.solo.flip .cs-txt{grid-column:2}
+  .cs-n{display:block;font:12px/1 var(--mono);color:var(--mute);margin-bottom:16px}
+  .cs-txt h2{font:400 clamp(22px,1.9vw,30px)/1.25 var(--sans);letter-spacing:-0.015em;max-width:24ch;margin-bottom:20px}
+  .cs-p{color:var(--mute);max-width:52ch;font-size:13px;line-height:1.65}
+  .cs-p p+p{margin-top:14px}
+  .cs-img{border-radius:var(--r);overflow:hidden}
+  .cs-img img,.cs-img video{width:100%}
 
   .need{background:none;color:var(--acc);border:1px dashed var(--acc);border-radius:2px;padding:0 4px;font:12px/1.6 var(--mono)}
 
-  .cs-gal{display:grid;gap:8px;padding:48px var(--pad) 0}
+  .cs-gal{display:grid;gap:8px;padding:0 var(--pad)}
   .cs-gal .row{display:grid;gap:8px}
   .cs-gal .row.square{grid-template-columns:repeat(2,1fr)}
   .cs-gal .row.tall{grid-template-columns:repeat(3,1fr);align-items:start}
@@ -128,12 +142,17 @@ const description = story.statement.replace(/\[NEED: [^\]]+\]/g, '').trim();
   .rv{opacity:0;transform:translateY(32px);transition:opacity var(--reveal) var(--ease),transform var(--reveal) var(--ease)}
   .rv.in{opacity:1;transform:none}
   .cs-next{display:flex;justify-content:space-between;padding:32px 0 20px;margin:24px var(--pad) 0}
-  @media (max-width:1100px){.cs-sec{grid-template-columns:1fr 1fr}.cs-intro h1,.cs-facts{grid-column:1/-1}}
-  @media (max-width:900px){.cs-intro,.cs-sec{grid-template-columns:1fr}.cs-intro{gap:32px}.cs-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.cs-sec div{padding-top:0}}
+  @media (max-width:900px){
+    .cs-intro,.cs-row{grid-template-columns:1fr}.cs-intro{gap:32px}
+    .cs-row .cs-txt,.cs-row.flip .cs-txt{padding:32px 0 24px;grid-column:auto}
+    .cs-row.flip .cs-img{order:0}
+    .cs-row{margin-bottom:24px}.cs-row.solo{margin:16px 0 32px}
+  }
   @media (max-width:600px){
+    .cs-meta{grid-template-columns:1fr auto}.cs-meta span:nth-child(2){grid-row:2;grid-column:1/-1;text-align:left}
     .cs-hero{aspect-ratio:4/3}
-    .cs-intro{padding:24px var(--pad) 56px}.cs-facts{grid-template-columns:1fr}
-    .cs-sec{padding-bottom:48px}.cs-sec div{font-size:14px}
+    .cs-intro{padding:24px var(--pad) 40px}
+    .cs-p{font-size:14px}
     .cs-gal .row.square{grid-template-columns:1fr}
     .cs-gal .row.tall{grid-template-columns:repeat(2,1fr)}
   }
