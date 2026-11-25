@@ -20,7 +20,7 @@ export const projects: Record<string, Project> = {
   sciforium: { slug: 'sciforium', name: 'Sciforium', type: 'Product, brand, web', year: '2026', h: 440, href: '/work/sciforium',
     media: ['sf-cover'], text: '' },
   kegg: { slug: 'kegg', name: 'Kegg', type: 'Product, brand', year: '2024–25', h: 440, href: '/work/kegg',
-    media: ['kegg-cover'], text: '' },
+    media: ['kegg-cover.mp4'], text: '' },
   dovera: { slug: 'dovera', name: 'Dôvera', type: 'UX, UI', year: '2024', h: 520,
     media: ['dovera-cover', 'dovera-collage-wall', 'dovera-collage-stack'],
     text: 'Dôvera, a health insurance company, celebrated its 30th anniversary with its biggest rebrand and redesign to date. This included updating all of their online portals for patients, doctors, suppliers, and the whole healthcare network.' },
@@ -92,7 +92,7 @@ export const cases: CaseStudy[] = [
     text: ['Sciforium is an AI infrastructure company from San Francisco that runs open AI models on its own AMD Instinct GPUs and makes them available to developers through one OpenAI-compatible API. The company is backed by AMD and SignalFire.',
       'I designed the product, the developer console where teams choose a model, get an API key and deploy, together with the Sciforium brand and the marketing website.'] },
   { slug: 'kegg', name: 'Kegg', type: 'Product, brand', year: '2024–25',
-    thumb: 'kegg-cover', hero: 'kegg-cover', gallery: ['kegg-collage-wall', 'kegg-collage-stack'], next: 'filevine',
+    thumb: 'kegg-cover.mp4', hero: 'kegg-cover.mp4', gallery: ['kegg-collage-wall', 'kegg-collage-stack'], next: 'filevine',
     statement: 'A connected fertility device and app that turns daily readings into clear, personal insights.',
     text: ['kegg Tech is advancing women’s fertility and health with a connected device and app that deliver clear, personalized insights.'] },
 ];
