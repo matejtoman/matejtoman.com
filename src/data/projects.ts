@@ -90,7 +90,7 @@ export const cases: CaseStudy[] = [
     text: ['Filevine is a legal work platform that thousands of law firms use to run their cases, documents and deadlines. With LOIS, its Legal Operating Intelligence System, Filevine brings AI into the everyday work of legal teams.',
       'I designed the new Filevine and LOIS website as a modular system: a library of more than 30 sections, each in light and dark variants and in desktop and mobile layouts, built on shared foundations for color, type, spacing and components.'] },
   { slug: 'sciforium', name: 'Sciforium', type: 'Product, brand, web', year: '2026',
-    thumb: 'sf-cover', hero: 'sf-console-tour.mp4', gallery: ['sf-decisions-scroll.mp4', 'sf-ondemand', 'sf-wall', 'sf-console-wall', 'sciforium-collage-stack', 'sf-mod-decision', 'sf-mod-pricing', 'sf-mod-analytics', 'sf-mod-keys'], next: 'kegg',
+    thumb: 'sf-cover', hero: 'sf-console-mockup.mp4', gallery: ['sf-scr-home', 'sf-scr-serverless', 'sf-decisions-scroll.mp4', 'sf-scr-model-detail', 'sf-scr-on-demand', 'sf-scr-analytics', 'sf-wall', 'sf-console-wall', 'sciforium-collage-stack'], next: 'kegg',
     statement: 'A developer console for running open AI models: pick one, call it through one API, or deploy it on your own GPUs.',
     text: ['Sciforium is an AI infrastructure company from San Francisco that runs open AI models on its own AMD Instinct GPUs and makes them available to developers through one OpenAI-compatible API. The company is backed by AMD and SignalFire.',
       'I designed the product, the developer console where teams choose a model, get an API key and deploy, together with the Sciforium brand and the marketing website.'] },
