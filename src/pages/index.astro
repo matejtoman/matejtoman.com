@@ -30,7 +30,7 @@ const open = ['Open', 'to', 'senior', 'roles,'];
     <h1 class="sentence" id="sentence">
       {lead.map((w) => <><span class="w">{w}</span> </>)}
       {cases.map((c, i) => (
-        <><a class="case w" data-media={c.thumb} href={`/work/${c.slug}`}><img src={`/img/${c.thumb.replace(/\.(mp4|webm)$/i, '')}.jpg`} alt="" /> {c.name}{i < cases.length - 1 ? ',' : ''}</a> </>
+        <><a class="case w" data-media={c.thumb} href={`/work/${c.slug}`}><img src={`/img/w/${c.thumb.replace(/\.(mp4|webm)$/i, '')}-400.webp`} data-full={`/img/w/${c.thumb.replace(/\.(mp4|webm)$/i, '')}-800.webp`} alt="" width="400" height="225" /> {c.name}{i < cases.length - 1 ? ',' : ''}</a> </>
       ))}
       {tail.map((w) => <><span class="w">{w}</span> </>)}
       {open.map((w) => <><span class="w mute">{w}</span> </>)}
@@ -41,8 +41,8 @@ const open = ['Open', 'to', 'senior', 'roles,'];
       {columns.map((col, ci) => (
         <div class="col">
           {col.map((slug) => { const p = projects[slug]; return (
-            <a class="tile" href={p.href ?? `#${p.slug}`} data-key={p.slug} style={`aspect-ratio:469/${p.h};transition-delay:${Math.min(ci * 60, 400)}ms`} aria-label={`${p.name}, ${p.type}, ${p.year}. ${p.href ? 'Case study' : 'Open project'}`}>
-              <Media k={p.media[0]} />
+            <a class="tile" href={p.href ?? `#${p.slug}`} data-key={p.slug} style={`aspect-ratio:469/${p.h};transition-delay:${Math.min(ci * 60, 400)}ms`}>
+              <Media k={p.media[0]} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" />
               <span class="chip"><span>{p.name}</span><span>{p.type}</span><span>{p.year}</span><span>{p.href ? 'Case study →' : 'Open +'}</span></span>
             </a>
           ); })}
@@ -105,7 +105,7 @@ const open = ['Open', 'to', 'senior', 'roles,'];
       active = a; dim(a); if (REDUCE) return;
       const key = a.dataset.media || '';
       if (preview.dataset.k !== key) { preview.dataset.k = key;
-        preview.innerHTML = isVid(key) ? mediaHTML(key) : `<img src="${a.querySelector('img')!.src}" alt="">`; }
+        preview.innerHTML = isVid(key) ? mediaHTML(key) : `<img src="${a.querySelector('img')!.dataset.full}" alt="">`; }
       const pv = preview.querySelector('video'); if (pv) { pv.currentTime = 0; playV(pv); }
       tx = e.clientX + 24; ty = e.clientY + 24; if (!raf) { cx = tx; cy = ty; loop(); }
       preview.classList.add('on');
@@ -144,10 +144,13 @@ const open = ['Open', 'to', 'senior', 'roles,'];
     const stopSheetVideo = () => sMedia.querySelectorAll('video').forEach((v) => { vio.unobserve(v); v.pause(); });
     function setImg(i: number) {
       if (!cur) return; idx = (i + cur.m.length) % cur.m.length; stopSheetVideo();
-      sMedia.innerHTML = mediaHTML(cur.m[idx], { lazy: false, controls: true }); wireVideos(sMedia);
+      sMedia.innerHTML = mediaHTML(cur.m[idx], { lazy: false, controls: true, sizes: '(max-width: 900px) 100vw, 66vw' }); wireVideos(sMedia);
       $('count').textContent = `${idx + 1} / ${cur.m.length}`;
       const multi = cur.m.length > 1; $('prev').hidden = !multi; $('next').hidden = !multi;
     }
+    /* while the sheet is open, the page behind it is inert: no focus, no screen reader */
+    const behind = ['hdr', 'about', 'sentence', 'work'].map((id) => $(id)).concat([...document.querySelectorAll<HTMLElement>('.ftr')]);
+    const setInert = (on: boolean) => behind.forEach((el) => (el.inert = on));
     function flipFrom(t: HTMLElement) {
       const a = t.getBoundingClientRect(), s = sheet.getBoundingClientRect();
       return `translate(${a.left - s.left}px,${a.top - s.top}px) scale(${a.width / s.width},${a.height / s.height})`;
@@ -156,7 +159,7 @@ const open = ['Open', 'to', 'senior', 'roles,'];
       cur = P[slug]; if (!cur) return; fromTile = tile;
       $('sheetTitle').textContent = cur.n; $('sheetType').textContent = cur.t;
       $('sheetYear').textContent = cur.y; $('sheetDesc').textContent = cur.d;
-      setImg(0); wrap.hidden = false; document.body.style.overflow = 'hidden';
+      setImg(0); wrap.hidden = false; document.body.style.overflow = 'hidden'; setInert(true);
       if (!REDUCE && tile) {
         sheet.style.transition = 'none'; sheet.style.transform = flipFrom(tile); sheet.style.opacity = '.6';
         sheet.getBoundingClientRect();
@@ -170,7 +173,7 @@ const open = ['Open', 'to', 'senior', 'roles,'];
     function closeSheet() {
       if (wrap.hidden) return; wrap.classList.remove('open'); stopSheetVideo();
       if (!REDUCE && fromTile) { sheet.style.transform = flipFrom(fromTile); sheet.style.opacity = '0'; }
-      history.replaceState(null, '', location.pathname + location.search);
+      history.replaceState(null, '', location.pathname + location.search); setInert(false);
       setTimeout(() => {
         wrap.hidden = true; sheet.style.transform = ''; sheet.style.opacity = ''; document.body.style.overflow = '';
         fromTile?.focus({ preventScroll: true });
@@ -195,7 +198,7 @@ const open = ['Open', 'to', 'senior', 'roles,'];
     };
     /* footer switch: pause or resume all video (WCAG 2.2.2) */
     const motionBtn = $('motionBtn');
-    const syncMotion = () => { motionBtn.textContent = motionIsOff() ? 'Play motion' : 'Pause motion'; motionBtn.setAttribute('aria-pressed', String(motionIsOff())); };
+    const syncMotion = () => { motionBtn.textContent = motionIsOff() ? 'Play motion' : 'Pause motion'; };
     if (document.querySelector('video')) { motionBtn.hidden = false; syncMotion(); }
     motionBtn.addEventListener('click', () => { setMotion(!motionIsOff()); syncMotion(); });
 

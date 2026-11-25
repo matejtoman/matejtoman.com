@@ -1,15 +1,19 @@
 ---
 /* One media slot: image, or looping video with a .jpg poster (see src/data/projects.ts). */
-interface Props { k: string; class?: string; lazy?: boolean; controls?: boolean; alt?: string }
-const { k, class: cls = '', lazy = true, controls = false, alt = '' } = Astro.props;
+interface Props { k: string; class?: string; lazy?: boolean; controls?: boolean; alt?: string; sizes?: string }
+const { k, class: cls = '', lazy = true, controls = false, alt = '', sizes = '100vw' } = Astro.props;
 const isVid = /\.(mp4|webm)$/i.test(k);
-const poster = `/img/${k.replace(/\.(mp4|webm)$/i, '')}.jpg`;
+const base = k.replace(/\.(mp4|webm)$/i, '');
+const poster = `/img/${base}.jpg`;
+const vPoster = `/img/w/${base}-${controls ? 1600 : 800}.webp`;
+const small = `/vid/w/${base}-800.mp4`;
+const srcset = [400, 800, 1600].map((w) => `/img/w/${base}-${w}.webp ${w}w`).join(', ');
 ---
-{!isVid && <img class={cls} src={poster} alt={alt} loading={lazy ? 'lazy' : 'eager'} decoding="async" />}
-{isVid && !controls && <video class={cls} data-src={`/vid/${k}`} poster={poster} muted loop playsinline preload="none" aria-label={alt || undefined}></video>}
+{!isVid && <img class={cls} src={poster} srcset={srcset} sizes={sizes} alt={alt} loading={lazy ? 'lazy' : 'eager'} decoding="async" />}
+{isVid && !controls && <video class={cls} data-src={`/vid/${k}`} data-small={small} poster={vPoster} muted loop playsinline preload="none" aria-label={alt || undefined}></video>}
 {isVid && controls && (
   <span class={`vwrap ${cls}`}>
-    <video data-src={`/vid/${k}`} poster={poster} muted loop playsinline preload="none" aria-label={alt || undefined}></video>
+    <video data-src={`/vid/${k}`} data-small={small} poster={vPoster} muted loop playsinline preload="none" aria-label={alt || undefined}></video>
     <button class="vbtn" type="button">Pause</button>
   </span>
 )}

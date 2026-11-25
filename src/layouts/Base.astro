@@ -10,7 +10,7 @@ interface Props { title: string; description?: string; image?: string }
 const {
   title,
   description = 'Matej Toman, senior product designer. Product, web and brand for Filevine, Sciforium, Kegg and a top-3 Czech bank. Open to senior and lead roles, remote EU / US.',
-  image = '/img/fv-cover.jpg',
+  image = '/og.jpg',
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site);
 const ogImage = new URL(image, Astro.site);
@@ -24,11 +24,19 @@ const ogImage = new URL(image, Astro.site);
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Matej Toman" />
+  <meta property="og:url" content={canonical} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={ogImage} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0E0202" />
+  <link rel="sitemap" href="/sitemap.xml" />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Person', name: 'Matej Toman', jobTitle: 'Senior Product Designer',
+    url: 'https://www.matejtoman.com', email: 'mailto:info@matejtoman.com',
+    sameAs: ['https://www.linkedin.com/in/matejtoman/', 'https://x.com/matejtoman'],
+  })} />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 </head>
 <body>

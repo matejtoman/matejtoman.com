@@ -9,7 +9,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "images": "node scripts/images.mjs",
+    "videos": "sh scripts/videos.sh"
   },
   "dependencies": {
     "@fontsource/geist": "^5.3.0",

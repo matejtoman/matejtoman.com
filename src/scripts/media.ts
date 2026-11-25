@@ -7,14 +7,21 @@ const HOVER = matchMedia('(hover: hover)').matches;
 export const isVid = (k: string) => /\.(mp4|webm)$/i.test(k);
 export const poster = (k: string) => `/img/${k.replace(/\.(mp4|webm)$/i, '')}.jpg`;
 
-export function mediaHTML(k: string, { cls = '', lazy = true, controls = false } = {}) {
-  if (!isVid(k)) return `<img class="${cls}" src="${poster(k)}" alt=""${lazy ? ' loading="lazy"' : ''}>`;
-  const v = `<video data-src="/vid/${k}" poster="${poster(k)}" muted loop playsinline preload="none"${controls ? '' : ` class="${cls}"`}></video>`;
+export const srcset = (k: string) => { const b = k.replace(/\.(mp4|webm)$/i, ''); return [400, 800, 1600].map((w) => `/img/w/${b}-${w}.webp ${w}w`).join(', '); };
+
+export function mediaHTML(k: string, { cls = '', lazy = true, controls = false, sizes = '100vw' } = {}) {
+  if (!isVid(k)) return `<img class="${cls}" src="${poster(k)}" srcset="${srcset(k)}" sizes="${sizes}" alt=""${lazy ? ' loading="lazy"' : ''}>`;
+  const b = k.replace(/\.(mp4|webm)$/i, '');
+  const v = `<video data-src="/vid/${k}" data-small="/vid/w/${b}-800.mp4" poster="/img/w/${b}-${controls ? 1600 : 800}.webp" muted loop playsinline preload="none"${controls ? '' : ` class="${cls}"`}></video>`;
   return controls ? `<span class="vwrap ${cls}">${v}<button class="vbtn" type="button">Pause</button></span>` : v;
 }
 
 export function playV(v: HTMLVideoElement) {
-  if (!v.getAttribute('src') && v.dataset.src) v.src = v.dataset.src;
+  if (!v.getAttribute('src') && v.dataset.src) {
+    // small copy for grid tiles and narrow screens
+    const useSmall = v.dataset.small && (!v.closest('.vwrap') || innerWidth < 900);
+    v.src = useSmall ? v.dataset.small! : v.dataset.src;
+  }
   v.play()?.catch(() => {});
 }
 
@@ -54,7 +61,10 @@ const tio = new IntersectionObserver((es) => es.forEach((e) => {
   const v = e.target as HTMLVideoElement;
   if (e.isIntersecting && !motionOff) playV(v); else v.pause();
 }), { threshold: 0.25 });
-export function autoplayInView(el: HTMLElement) { const v = el.querySelector('video'); if (v) tio.observe(v); }
+/* Start after the page has loaded, so video decoding never competes with the first paint. */
+const afterLoad = new Promise<void>((r) => (document.readyState === 'complete' ? r() : addEventListener('load', () => r(), { once: true })))
+  .then(() => new Promise<void>((r) => setTimeout(r, 600)));
+export function autoplayInView(el: HTMLElement) { const v = el.querySelector('video'); if (v) afterLoad.then(() => tio.observe(v)); }
 
 export function setMotion(off: boolean) {
   motionOff = off;
