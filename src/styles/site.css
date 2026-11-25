@@ -103,11 +103,20 @@ main{transition:opacity var(--base) var(--ease)}
   .grid{grid-template-columns:repeat(2,1fr)}
   .about{left:8px}
   .sheet{grid-template-columns:1fr;grid-template-rows:55% 45%}
+  .sheet-text{overflow:auto}
 }
 @media (max-width:600px){
   .brand span{display:none}
   .grid{grid-template-columns:1fr;padding-top:96px}
   main{padding-top:104px}
+  .sentence{font-size:32px;line-height:1.2}
+  .sheet{inset:0;border-radius:0;grid-template-rows:auto auto;overflow:auto;overscroll-behavior:contain}
+  .sheet-media{aspect-ratio:4/3}
+  .sheet-text{overflow:visible;padding:16px 16px 24px;min-height:calc(100dvh - 75vw)}
+  .sheet-text .meta{flex-wrap:wrap;gap:4px 16px}
+  .sheet-text .desc{font-size:18px;margin:24px 0 32px}
+  .about{top:40px;left:0;right:0;border-radius:0;max-height:calc(100dvh - 40px);padding:16px}
+  .about td:nth-child(3){display:none}
   .ftr{flex-direction:column;gap:12px}
 }
 @media (hover:none){

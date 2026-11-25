@@ -116,7 +116,7 @@ const open = ['Open', 'to', 'senior', 'roles,'];
       setTimeout(() => { if (!active && raf) { cancelAnimationFrame(raf); raf = 0; } }, 320);
     }
     sentence.querySelectorAll<HTMLElement>('.case').forEach((a) => {
-      a.addEventListener('mouseenter', (e) => showPreview(a, e));
+      a.addEventListener('mouseenter', (e) => { if (matchMedia('(hover: hover)').matches) showPreview(a, e); });
       a.addEventListener('mousemove', (e) => { tx = e.clientX + 24; ty = e.clientY + 24;
         if (tx + 500 > innerWidth) tx = e.clientX - 504; if (ty + 340 > innerHeight) ty = e.clientY - 344; });
       a.addEventListener('mouseleave', hidePreview);
@@ -191,8 +191,9 @@ const open = ['Open', 'to', 'senior', 'roles,'];
     const fromHash = () => {
       const slug = decodeURIComponent(location.hash.slice(1));
       if (slug === 'about') return setAbout(true);
-      if (P[slug]) openSheet(slug, document.querySelector<HTMLElement>(`.tile[data-key="${slug}"]`));
+      if (P[slug] && wrap.hidden) openSheet(slug, document.querySelector<HTMLElement>(`.tile[data-key="${slug}"]`));
     };
     fromHash();
+    addEventListener('hashchange', fromHash);
   </script>
 </Base>

@@ -1,4 +1,10 @@
 ---
+import '@fontsource/geist/latin-400.css';
+import '@fontsource/geist/latin-ext-400.css';
+import '@fontsource/geist/latin-500.css';
+import '@fontsource/geist/latin-ext-500.css';
+import '@fontsource/roboto-mono/latin-400.css';
+import '@fontsource/roboto-mono/latin-ext-400.css';
 import '../styles/site.css';
 interface Props { title: string; description?: string; image?: string }
 const {
@@ -24,9 +30,6 @@ const ogImage = new URL(image, Astro.site);
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0E0202" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet" />
 </head>
 <body>
   <slot />
