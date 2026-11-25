@@ -4,7 +4,8 @@
 export const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const HOVER = matchMedia('(hover: hover)').matches;
 
-import { CYCLE, CYCLE_GAP as GAP } from '../data/cycle';
+import { CYCLE, FIRST_WAIT, ROUND_GAP } from '../data/cycle';
+const rand = ([a, b]: [number, number]) => a + Math.random() * (b - a);
 export { CYCLE };
 
 export const isVid = (k: string) => /\.(mp4|webm)$/i.test(k);
@@ -29,12 +30,14 @@ export function playV(v: HTMLVideoElement) {
   v.play()?.catch(() => {});
 }
 
-/* Rounds: schedule the next play only while the video is on screen and motion is allowed. */
+/* Rounds: schedule the next play only while the video is on screen and motion is allowed.
+   Each video waits its own random time, so videos never start together. */
 const timers = new WeakMap<HTMLVideoElement, number>();
 function stopCycle(v: HTMLVideoElement) { clearTimeout(timers.get(v)); timers.delete(v); v.pause(); }
 function startCycle(v: HTMLVideoElement) {
   if (timers.has(v) || !v.paused) return;
-  timers.set(v, window.setTimeout(() => { timers.delete(v); if (v.dataset.vis === '1') playV(v); }, GAP));
+  const wait = rand(v.dataset.played ? ROUND_GAP : FIRST_WAIT);
+  timers.set(v, window.setTimeout(() => { timers.delete(v); if (v.dataset.vis === '1') { v.dataset.played = '1'; playV(v); } }, wait));
 }
 function wireCycle(v: HTMLVideoElement) {
   if (v.dataset.cwired) return; v.dataset.cwired = '1';
