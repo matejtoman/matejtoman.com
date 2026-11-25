@@ -43,7 +43,7 @@ export const projects: Record<string, Project> = {
     media: ['ruepoint-cover.mp4', 'rp-collage-1-wall', 'rp-collage-2-stack'],
     text: 'Ruepoint is a communications insights and measurement company that helps organizations make smarter, data-based decisions about their media.' },
   gamee: { slug: 'gamee', name: 'Gamee', type: 'Mobile, Telegram', year: '2023', h: 520,
-    media: ['gamee-cover', 'gamee-collage-wall', 'gamee-collage-devices'],
+    media: ['gamee-cover.mp4', 'gamee-collage-wall', 'gamee-collage-devices'],
     text: 'Gamee is a mobile gaming platform with fast, skill-based games and a strong social feel.' },
   'helmut-newton': { slug: 'helmut-newton', name: 'Helmut Newton', type: 'Exhibition branding', year: '2019', h: 480,
     media: ['helmut-cover.mp4'],
