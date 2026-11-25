@@ -55,7 +55,7 @@ export const projects: Record<string, Project> = {
     media: ['emclient-cover', 'emclient-collage-wall', 'emclient-collage-stack'],
     text: 'eM Client is an email, calendar, tasks and contacts app for desktop and mobile.' },
   ksc: { slug: 'ksc', name: 'Košice Airport', type: 'Brand identity', year: '2012', h: 480,
-    media: ['ksc-cover', 'ksc-01-cover', 'ksc-03-logo-versions', 'ksc-07-travel-kit'],
+    media: ['ksc-cover.mp4', 'ksc-01-cover', 'ksc-03-logo-versions', 'ksc-07-travel-kit'],
     text: 'Košice International Airport wanted a full brand refresh, and my concept was chosen. Together, we created a new visual identity.' },
 };
 
