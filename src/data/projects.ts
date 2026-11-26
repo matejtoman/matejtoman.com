@@ -45,7 +45,7 @@ export const projects: Record<string, Project> = {
     text: 'Ruepoint is a communications insights and measurement company that helps organizations make smarter, data-based decisions about their media.' },
   gamee: { slug: 'gamee', name: 'Gamee', type: 'Mobile, Telegram', year: '2023', h: 520,
     media: ['gamee-cover.mp4', 'gamee-wall.mp4', 'gamee-stage-challenge', 'gamee-stage-reward', 'gamee-stage-comeback', 'gamee-stage-webapp'],
-    text: 'Gamee is a mobile gaming platform with fast, skill-based games and a strong social feel.' },
+    text: 'GAMEE brings 120 million gamers together through casual games and a leading Telegram mini app.' },
   'helmut-newton': { slug: 'helmut-newton', name: 'Helmut Newton', type: 'Exhibition branding', year: '2019', h: 480,
     media: ['helmut-cover.mp4'],
     text: 'Branding and design for a major Helmut Newton exhibition at Museum Kampa.' },
@@ -64,7 +64,7 @@ export const projects: Record<string, Project> = {
 const clients: Record<string, string> = {
   haven: 'Online identity protection', sciforium: 'AI infrastructure platform', kegg: 'Fertility health tech',
   filevine: 'Leader in legal AI', csob: 'One of the largest banks in CZ', 'scout-ai': 'Player scouting for football clubs',
-  dovera: 'Largest private health insurer in SK', gamee: 'Mobile games with 1.5M monthly players',
+  dovera: 'Largest private health insurer in SK', gamee: 'Casual games for 120M players',
   emclient: 'Email client used by 4M+ people', 'decision-rules': 'Leading business rules engine',
   finversum: 'AI platform for financial products', ksc: 'International airport in SK',
   malinna: 'Organic cosmetics brand', toptal: 'Leading network for remote talent',
