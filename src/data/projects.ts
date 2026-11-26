@@ -29,7 +29,7 @@ export const projects: Record<string, Project> = {
     media: ['csob-cover.mp4'],
     text: 'ČSOB is one of the largest banks in the Czech Republic. I was part of the team that redesigned its public website. My role covered the UX and setting up the UI concept: the overall visual direction and the component system.' },
   'decision-rules': { slug: 'decision-rules', name: 'Decision Rules', type: 'Website', year: '2025', h: 440,
-    media: ['dr-cover', 'dr-home', 'dr-developers', 'dr-pricing-cloud', 'dr-docker'],
+    media: ['dr-cover', 'dr-devices', 'dr-developers', 'dr-pricing-cloud', 'dr-docker'],
     text: 'DecisionRules secured investment and decided to focus on the U.S. market, so they commissioned a full website redesign. My role was to refresh their online presence to match this new growth phase.' },
   malinna: { slug: 'malinna', name: 'Malinna', type: 'E-commerce', year: '2025', h: 480,
     media: ['malinna-cover.mp4', 'malinna-home', 'malinna-collection', 'malinna-product'],

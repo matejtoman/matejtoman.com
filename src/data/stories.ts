@@ -188,7 +188,7 @@ export const stories: Record<string, Story> = {
       { tag: 'Web', h: 'Try it in Docker in three steps',
         p: ['Get ready, run the containers and get a license key, with the form for the key right next to the steps.'] },
     ],
-    extra: [['dr-on-premise', 'dr-sign-in']],
+    extra: [['dr-on-premise', 'dr-sign-in'], 'dr-mobile-home', 'dr-mobile-developers', 'dr-mobile-pricing'],
   },
 
   malinna: {
