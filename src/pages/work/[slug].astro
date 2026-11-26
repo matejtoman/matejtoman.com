@@ -169,7 +169,7 @@ const description = story.statement.replace(/\[NEED: [^\]]+\]/g, '').trim();
   .cs-img img,.cs-img video,.cs-img .vwrap{width:100%;height:100%;object-fit:cover}
 
   /* big numbers: project facts first, market context marked with its source */
-  .cs-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;padding:56px var(--pad) 64px}
+  .cs-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:48px 8px;padding:56px var(--pad) 64px}
   .cs-stats div{display:grid;gap:10px;align-content:start}
   .cs-stats b{font:400 clamp(40px,5vw,76px)/1 var(--sans);letter-spacing:-0.035em}
   .cs-stats span{max-width:24ch}
@@ -188,7 +188,8 @@ const description = story.statement.replace(/\[NEED: [^\]]+\]/g, '').trim();
   .cs-next{display:flex;justify-content:space-between;padding:32px 0 20px;margin:24px var(--pad) 0}
   @media (max-width:900px){
     .cs-intro,.cs-row{grid-template-columns:1fr}.cs-intro{gap:32px}
-    .cs-row .cs-txt,.cs-row.flip .cs-txt{padding:32px 0 24px;grid-column:auto}
+    .cs-row{margin-bottom:24px}
+    .cs-row .cs-txt,.cs-row.flip .cs-txt{padding:56px 0 28px;grid-column:auto}
     .cs-row.flip .cs-img{order:0}
     .cs-row.solo{margin:16px 0 32px}
   }
@@ -198,6 +199,8 @@ const description = story.statement.replace(/\[NEED: [^\]]+\]/g, '').trim();
     .cs-p{font-size:14px}
     .cs-gal .row.square{grid-template-columns:1fr}
     .cs-gal .row.tall{grid-template-columns:repeat(2,1fr)}
+    /* two per row on phones: drop an odd last image so no hole is left */
+    .cs-gal .row.tall > :nth-child(n+3):nth-child(odd):last-child{display:none}
   }
   @media (prefers-reduced-motion:reduce){.cs-hero,.rv{clip-path:none;opacity:1;transform:none}}
 </style>
