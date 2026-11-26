@@ -35,7 +35,7 @@ export const projects: Record<string, Project> = {
     media: ['malinna-cover.mp4', 'malinna-home', 'malinna-collection', 'malinna-product'],
     text: 'MALINNA° is a leading brand in the Czech and Slovak markets for organic cosmetics. They decided it was time to redesign their online store to match their growth and strengthen their position.' },
   finversum: { slug: 'finversum', name: 'Finversum', type: 'Product', year: '2024', h: 480,
-    media: ['finv-cover.mp4', 'finv-wall.mp4', 'finv-hero-1-overview', 'finv-hero-2-payments', 'finv-phone-home', 'finv-phone-send', 'finv-phone-insights', 'finv-phone-intro', 'finv-phone-id-scan', 'finv-phone-face-id'],
+    media: ['finv-cover.mp4', 'finv-wall.mp4', 'finv-hero-1-overview', 'finv-hero-2-payments', 'finv-phone-home', 'finv-phone-send', 'finv-phone-insights'],
     text: 'Finversum is building the future of finance with an AI-driven platform that connects products and services in one place.' },
   'scout-ai': { slug: 'scout-ai', name: 'Scout AI', type: 'Product', year: '2023', h: 560,
     media: ['scout-cover.mp4', 'sa-wall.mp4', 'sa-screen-01-overview', 'sa-screen-02-players', 'sa-screen-03-player-profile', 'sa-screen-04-process-diagram', 'sa-collage-devices'],
