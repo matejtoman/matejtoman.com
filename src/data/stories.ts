@@ -308,7 +308,7 @@ export const stories: Record<string, Story> = {
       { tag: 'Web', h: 'One home for games, tournaments and weekly draws',
         p: ['The web app opens on the current tournament and a library of games by category, with tickets and cash in the top bar. Each weekly draw shows the prize pool, the time left and how many tickets you still need to enter.'] },
     ],
-    extra: [['gamee-collage-stack', 'gamee-collage-wall'], 'gamee-collage-devices'],
+    extra: ['gamee-collage-devices'],
   },
 
   'helmut-newton': {
