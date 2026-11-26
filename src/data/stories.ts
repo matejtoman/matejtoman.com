@@ -152,20 +152,17 @@ export const stories: Record<string, Story> = {
   },
 
   csob: {
-    statement: 'UX and the UI concept for the public website of one of the largest banks in the Czech Republic.',
-    role: 'UX and UI concept, in the redesign team',
-    scope: 'Public website: visual direction, component system, UX',
-    status: 'Launches in 2027. Under NDA until then, visuals are blurred.',
+    statement: 'The public website of the Czech Republic’s second-largest bank, built for everyone it serves: people, small businesses and corporations.',
+    role: 'UX lead designer',
+    scope: 'UX and content for every section and vertical (consumer, SME, corporate), UI design, visual style and direction, and the base design system',
+    status: 'Launch planned for 2027, under NDA until then.',
     stats: [
       { n: 'CZK 2.2T', l: 'in ČSOB Group assets', src: 'ČSOB results, 2025' },
       { n: '1.58M', l: 'people on the ČSOB Smart app', src: 'ČSOB results, 2025' },
+      { n: '250+', l: 'unique subpages' },
+      { n: '∞', l: 'hours of research' },
     ],
-    sections: [
-      { tag: 'Context', h: 'A new public website for a top-3 Czech bank',
-        p: ['ČSOB is one of the largest banks in the Czech Republic. I was part of the team that redesigned its public website.'] },
-      { tag: 'Web', h: 'The visual direction and components the whole site is built on',
-        p: ['I covered the UX and the UI concept: the visual direction, the component system and the style every page uses. [NEED: what you can say about scale, e.g. page types]'] },
-    ],
+    sections: [],
   },
 
   'decision-rules': {
