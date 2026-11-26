@@ -44,6 +44,8 @@ for (const k of rest) {
 /* [NEED: ...] renders as a visible placeholder so gaps are impossible to miss. */
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const fmt = (t: string) => esc(t).replace(/\[NEED: ([^\]]+)\]/g, '<mark class="need">NEED: $1</mark>');
+/* www.domain.tld in a fact or paragraph becomes a link to that site. */
+const link = (t: string) => fmt(t).replace(/\bwww\.[a-z0-9-]+(?:\.[a-z0-9-]+)+/gi, (d) => `<a class="link" href="https://${d}" target="_blank" rel="noopener">${d}</a>`);
 const facts = [['Role', story.role], ['Scope', story.scope ?? type], ['Team', story.team], ['Status', story.status]].filter(([, v]) => v) as [string, string][];
 const description = story.statement.replace(/\[NEED: [^\]]+\]/g, '').trim();
 ---
@@ -58,7 +60,7 @@ const description = story.statement.replace(/\[NEED: [^\]]+\]/g, '').trim();
     <section class="cs-intro rv">
       <h1 set:html={fmt(story.statement)} />
       <dl class="cs-facts">
-        {facts.map(([k, v]) => <div><dt>{k}</dt><dd set:html={fmt(v)} /></div>)}
+        {facts.map(([k, v]) => <div><dt>{k}</dt><dd set:html={link(v)} /></div>)}
       </dl>
     </section>
 

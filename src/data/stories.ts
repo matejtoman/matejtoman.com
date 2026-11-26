@@ -50,7 +50,7 @@ export const stories: Record<string, Story> = {
     statement: 'Filevine is the legal work platform where law firms run their cases, documents and deadlines, with LOIS bringing AI into that daily work.',
     role: 'UX/UI designer on the website redesign',
     scope: 'A design system for the in-house team, so they can build new pages without a designer, plus one set of tokens and styles for an old site that had grown patch by patch',
-    status: 'Live at filevine.com',
+    status: 'Live at www.filevine.com',
     stats: [
       { n: '30+', l: 'unique sections in the website library' },
       { n: '60%+', l: 'lower development cost from one unified system' },
@@ -76,7 +76,7 @@ export const stories: Record<string, Story> = {
     statement: 'A developer console for running open AI models: pick one, call it through one API, or deploy it on your own GPUs.',
     role: 'Product designer who got a startup raising its next round up and running',
     scope: 'Everything for a startup that had only a name: brand, product, developer console, website and all that goes with it',
-    status: 'Live at sciforium.ai',
+    status: 'Live at www.sciforium.ai',
     stats: [
       { n: '$12M', l: 'funding secured' },
       { n: '2 mo.', l: 'from a name to a full launch' },
@@ -106,7 +106,7 @@ export const stories: Record<string, Story> = {
     statement: 'A connected fertility device and app that turns daily readings into clear, personal insights.',
     role: 'Product designer who reworked the whole app and the brand and got the product ready to raise a new round',
     scope: 'Redesign of an app that had grown cluttered and chaotic, a rebrand to a friendlier and gentler look, the website and a Shopify store redesign',
-    status: 'Live at kegg.tech',
+    status: 'Live at www.kegg.tech',
     stats: [
       { n: '$6.5M', l: 'round raised', src: 'FemTech Insider, 2025' },
       { n: '4/5', l: 'user rating on Amazon', src: 'Amazon' },
