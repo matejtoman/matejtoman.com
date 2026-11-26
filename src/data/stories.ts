@@ -192,25 +192,25 @@ export const stories: Record<string, Story> = {
   },
 
   malinna: {
-    statement: 'A redesigned Shopify store for an organic cosmetics brand sold in Slovakia and Czechia.',
-    role: 'UX / UI designer, Shopify build',
-    scope: 'E-commerce UX, visual style, branding, Shopify store',
+    statement: 'A family brand that joins natural cosmetics, food supplements and home care into one considered system, now on a new Shopify store.',
+    role: 'UX/UI designer and Shopify developer',
+    scope: 'A new e-shop, built from the ground up and migrated to Shopify',
     status: 'Live at www.malinna.com',
     stats: [
-      { n: '$31.8B', l: 'natural cosmetics market', src: 'Grand View Research, 2023' },
-      { n: '2', l: 'markets: Slovakia and Czechia' },
+      { n: '+25%', l: 'more visitors to the website' },
+      { n: '+12%', l: 'better customer conversion' },
+      { n: '+26%', l: 'higher average order value' },
+      { n: '−35%', l: 'lower yearly cost of running the e-shop' },
     ],
     sections: [
       { tag: 'Context', h: 'The brand had outgrown its store',
-        p: ['MALINNA° is a family brand of organic cosmetics. It needed a store that matched its growth and its premium, eco-friendly image, so I redesigned it and built it on Shopify.'] },
+        p: ['MALINNA° started in 2016, when Dominika took over her father’s natural formulas. The family makes every product in its own zero-waste production hall in South Bohemia and sells across Slovakia and Czechia. It needed a store that matched its growth, so I designed a new one and moved it to Shopify.'] },
       { tag: 'Web', h: 'The catalog follows what people shop for',
         p: ['Face and body, supplements, oral care, refills, household and children each have their own category, and every list can be filtered and sorted.'] },
       { tag: 'Web', h: 'A product page that sells the whole routine',
         p: ['Name, rating, benefits and price sit next to the photo, Add to cart is one tap away, and Complete your routine offers the products that go with it.'] },
-      { tag: 'Web', h: 'One brand for skin, body and home',
-        p: ['The homepage explains the idea behind MALINNA°: health starts from within, skin care comes next and a clean home finishes it, each with a link to its products.'] },
     ],
-    extra: [['malinna-live-product-photos', 'malinna-live-reviews']],
+    extra: [['malinna-live-product-photos', 'malinna-live-reviews'], 'malinna-mobile-home', 'malinna-mobile-collection', 'malinna-mobile-product'],
   },
 
   finversum: {

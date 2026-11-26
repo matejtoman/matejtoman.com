@@ -32,7 +32,7 @@ export const projects: Record<string, Project> = {
     media: ['dr-cover', 'dr-home', 'dr-developers', 'dr-pricing-cloud', 'dr-docker'],
     text: 'DecisionRules secured investment and decided to focus on the U.S. market, so they commissioned a full website redesign. My role was to refresh their online presence to match this new growth phase.' },
   malinna: { slug: 'malinna', name: 'Malinna', type: 'E-commerce', year: '2025', h: 480,
-    media: ['malinna-cover.mp4', 'malinna-live-home', 'malinna-live-collection', 'malinna-live-product', 'malinna-live-care'],
+    media: ['malinna-cover.mp4', 'malinna-home', 'malinna-collection', 'malinna-product'],
     text: 'MALINNA° is a leading brand in the Czech and Slovak markets for organic cosmetics. They decided it was time to redesign their online store to match their growth and strengthen their position.' },
   finversum: { slug: 'finversum', name: 'Finversum', type: 'Product', year: '2024', h: 480,
     media: ['finv-cover.mp4', 'finv-wall.mp4', 'finv-hero-1-overview', 'finv-screen-02-home', 'finv-screen-04-send-money-amount', 'finv-screen-06-insights', 'finv-screen-01-intro-portfolio', 'finv-screen-14-identity-scan', 'finv-screen-10-face-id', 'finv-hero-2-payments', 'finv-hero-3-security', 'collage-2-stagger'],
