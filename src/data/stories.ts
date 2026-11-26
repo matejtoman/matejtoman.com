@@ -214,9 +214,15 @@ export const stories: Record<string, Story> = {
   },
 
   finversum: {
-    statement: 'Brand, website and app for an AI platform that connects financial products in one place.',
+    statement: 'Finversum is an investment app with an AI assistant: it helps people set up their money, invest in ETFs and funds from €30 a month and keep their savings and pension in one place.',
     role: 'UX / UI designer',
-    scope: 'Brand, website, mobile app: onboarding, payments, insights, cards',
+    scope: 'A startup from the first idea and a blank page: brand, website and mobile app',
+    status: 'Live under the new name Dalinora at www.dalinora.com',
+    stats: [
+      { n: '€30', l: 'a month is enough to start investing', src: 'dalinora.com, 2026' },
+      { n: '24/7', l: 'AI assistant with no opening hours', src: 'dalinora.com, 2026' },
+      { n: '€50,000', l: 'covered by the investor guarantee fund', src: 'dalinora.com, 2026' },
+    ],
     sections: [
       { tag: 'Context', h: 'One place for every financial product an investor uses',
         p: ['Finversum is building an AI platform that connects financial products and services, with tools that adapt as an investor’s needs change.'] },
