@@ -146,14 +146,10 @@ export const stories: Record<string, Story> = {
     sections: [
       { tag: 'Context', h: 'Slovakia’s largest private health insurer turned 30 with a new brand',
         p: ['For its 30th anniversary Dôvera moved to a new brand in mint and orange, and the online branch where people handle their cases had to follow.'] },
-      { tag: 'Web', h: 'One sign-in for doctors, employers and partners',
-        p: ['Everyone enters through the same screen and picks a role: provider, employer or external access. Each role then gets only the tools it needs.'] },
       { tag: 'Product', h: 'Thousands of screens moved into one layout',
         p: ['Every screen now shares the same navigation, cards and style, so the new brand shows up everywhere at once and a new screen starts from parts that already exist.'] },
       { tag: 'Product', h: 'Patient data and quality parameters in the same system',
         p: ['Patient detail and the overview of quality parameters are built from the same components, so doctors read numbers, charts and statuses the same way on every page.'] },
-      { tag: 'Result', h: 'Twelve years and many projects with one client',
-        p: ['Since 2013 I have worked with Dôvera on its website, its first mobile app, the online insurance card and now the online branch.'] },
     ],
   },
 
