@@ -188,7 +188,7 @@ export const stories: Record<string, Story> = {
       { tag: 'Web', h: 'Try it in Docker in three steps',
         p: ['Get ready, run the containers and get a license key, with the form for the key right next to the steps.'] },
     ],
-    extra: [['dr-pricing-on-premise', 'dr-login']],
+    extra: [['dr-on-premise', 'dr-sign-in']],
   },
 
   malinna: {
@@ -331,6 +331,7 @@ export const stories: Record<string, Story> = {
     statement: 'eM Client is a Czech email, calendar and contacts app for Windows, macOS, Android and iOS, built as a better replacement for Outlook and Thunderbird.',
     role: 'UX / UI designer',
     scope: 'Desktop app, including the native Windows app, and mobile app',
+    status: 'Live at www.emclient.com',
     stats: [
       { n: '4M+', l: 'users', src: 'emclient.com, 2026' },
       { n: '100,000+', l: 'companies', src: 'emclient.com, 2026' },
