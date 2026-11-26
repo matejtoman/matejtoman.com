@@ -287,16 +287,18 @@ export const stories: Record<string, Story> = {
   },
 
   gamee: {
-    statement: 'Skill-based games inside Telegram: challenge a friend, play in seconds and win real prizes without leaving the chat.',
+    statement: 'GAMEE brings 120 million gamers together through play: casual games, a leading Telegram mini app and a layer of digital ownership on top.',
     role: 'UX and UI designer',
-    scope: 'Mobile app, Telegram game and web app, rewards and competitions',
+    scope: 'Telegram game design and a new rebrand',
     stats: [
-      { n: '100M+', l: 'registered users', src: 'Animoca Brands' },
-      { n: '1.5M', l: 'monthly players of the app' },
+      { n: '120M', l: 'registered users', src: 'gamee.com, 2026' },
+      { n: '10B', l: 'gameplays served across platforms', src: 'gamee.com, 2026' },
+      { n: '60+', l: 'proprietary games in the Telegram mini app', src: 'gamee.com, 2026' },
+      { n: '6.5M+', l: 'wallets connected', src: 'gamee.com, 2026' },
     ],
     sections: [
       { tag: 'Context', h: 'Gamee’s games, moved into Telegram',
-        p: ['Gamee is a mobile gaming platform with short, skill-based games and a strong social feel. I designed how the games work inside Telegram: a game opens from a chat or a channel, and every screen keeps the Telegram header, so players never feel they left the conversation.'] },
+        p: ['GAMEE has built casual mobile games since 2015 and is co-owned by Animoca Brands. Its Telegram mini app runs on short, skill-based games with a strong social feel. I designed how the games work inside Telegram: a game opens from a chat or a channel, and every screen keeps the Telegram header, so players never feel they left the conversation.'] },
       { tag: 'App', h: 'Every game starts as a challenge to a friend',
         p: ['Before a round, the player sees who to beat and what the win is worth. Send game shares it into any chat, and the friend lands straight in the same challenge.'] },
       { tag: 'App', h: 'The game takes the whole screen, the reward comes right after',
