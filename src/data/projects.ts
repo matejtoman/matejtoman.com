@@ -108,7 +108,7 @@ export const cases: CaseStudy[] = [
     text: ['Sciforium is an AI infrastructure company from San Francisco that runs open AI models on its own AMD Instinct GPUs and makes them available to developers through one OpenAI-compatible API. The company is backed by AMD and SignalFire.',
       'I designed the product, the developer console where teams choose a model, get an API key and deploy, together with the Sciforium brand and the marketing website.'] },
   { slug: 'kegg', name: 'kegg', type: 'Product, brand', year: '2024–25',
-    thumb: 'kegg-cover.mp4', hero: 'kegg-cover.mp4', gallery: ['kegg-collage-wall', 'kegg-collage-stack'], next: 'filevine',
+    thumb: 'kegg-cover.mp4', hero: 'kegg-cover.mp4', gallery: ['kegg-brand-3d', 'kegg-brand-cover', 'kegg-brand-idea', 'kegg-app-score', 'kegg-app-cycle', 'kegg-app-landscape', 'kegg-web-scroll.mp4'], next: 'filevine',
     statement: 'A connected fertility device and app that turns daily readings into clear, personal insights.',
     text: ['kegg Tech is advancing women’s fertility and health with a connected device and app that deliver clear, personalized insights.'] },
 ];
