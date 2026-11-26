@@ -80,7 +80,7 @@
     },
     {
       "source": "/portfolio-mt/about",
-      "destination": "/work/about",
+      "destination": "/#about",
       "permanent": true
     },
     {

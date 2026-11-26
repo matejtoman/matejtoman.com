@@ -38,6 +38,9 @@ const ogImage = new URL(image, Astro.site);
     sameAs: ['https://www.linkedin.com/in/matejtoman/', 'https://x.com/matejtoman'],
   })} />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <!-- Vercel Web Analytics: cookieless page views, no consent banner needed -->
+  <script is:inline>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script is:inline defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <slot />
