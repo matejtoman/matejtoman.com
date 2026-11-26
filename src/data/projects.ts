@@ -77,9 +77,9 @@ for (const p of Object.values(projects)) p.href ??= `/work/${p.slug}`;
 
 /* Masonry columns, top to bottom. */
 export const columns: string[][] = [
-  ['haven', 'filevine', 'dovera', 'malinna', 'scout-ai', 'toptal'],
+  ['haven', 'filevine', 'dovera', 'malinna', 'emclient', 'toptal'],
   ['sciforium', 'csob', 'gamee', 'ksc', 'helmut-newton'],
-  ['kegg', 'finversum', 'decision-rules', 'emclient', 'ruepoint'],
+  ['kegg', 'finversum', 'decision-rules', 'scout-ai', 'ruepoint'],
 ];
 
 /* Built at /work/<slug> but kept off the homepage, the Next links and the sitemap for now. */
