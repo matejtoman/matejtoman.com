@@ -307,9 +307,9 @@ export const stories: Record<string, Story> = {
   },
 
   'helmut-newton': {
-    statement: 'Branding and design for a major Helmut Newton exhibition at Museum Kampa in Prague.',
+    statement: 'Helmut Newton was one of the most famous photographers of the 20th century: his bold black-and-white fashion and portrait work for Vogue made him a household name around the world.',
     role: 'Designer',
-    scope: 'Exhibition branding and design',
+    scope: 'Branding and design for a major Helmut Newton exhibition at Museum Kampa in Prague',
     status: 'Helmut Newton in Dialogue, 29 June to 28 October 2019',
     sections: [],
   },
