@@ -168,11 +168,12 @@ export const stories: Record<string, Story> = {
   },
 
   'decision-rules': {
-    statement: 'A new website for an AI decision-automation platform moving into the U.S. market.',
+    statement: 'DecisionRules is a business rules engine from Prague: business teams change pricing, scoring and risk rules in a spreadsheet-like editor, while engineers keep control of the architecture.',
     role: 'UX and UI designer',
-    scope: 'Full website redesign: structure, visual style, UX',
+    scope: 'A full website redesign from scratch after the investment round, built for the move into the U.S. market',
     status: 'Live at www.decisionrules.io',
     stats: [
+      { n: '+33%', l: 'better conversion after the redesign' },
       { n: '€1.6M', l: 'seed round behind the U.S. push', src: 'Tech.eu, 2025' },
       { n: '80+', l: 'enterprise clients', src: 'Tech.eu, 2025' },
       { n: '$1.7B', l: 'business rules software market', src: 'Fortune Business Insights, 2025' },
@@ -326,13 +327,14 @@ export const stories: Record<string, Story> = {
   },
 
   emclient: {
-    statement: 'Email, calendar, tasks, contacts and notes in one desktop and mobile app.',
+    statement: 'eM Client is a Czech email, calendar and contacts app for Windows, macOS, Android and iOS, built as a better replacement for Outlook and Thunderbird.',
     role: 'UX and UI designer',
-    scope: 'Desktop and mobile app',
+    scope: 'Desktop app, including the native Windows app, and mobile app',
     stats: [
-      { n: '2.5M+', l: 'users', src: 'TechRadar' },
-      { n: '100,000+', l: 'companies', src: 'TechRadar' },
-      { n: '5', l: 'apps in one: email, calendar, tasks, contacts, notes' },
+      { n: '4M+', l: 'users', src: 'emclient.com, 2026' },
+      { n: '100,000+', l: 'companies', src: 'emclient.com, 2026' },
+      { n: '4', l: 'platforms: Windows, macOS, Android, iOS', src: 'emclient.com, 2026' },
+      { n: '8', l: 'AI features in eM Client 11', src: 'emclient.com, 2026' },
     ],
     sections: [
       { tag: 'Context', h: 'One app instead of five',
@@ -348,14 +350,15 @@ export const stories: Record<string, Story> = {
   },
 
   ksc: {
-    statement: 'A brand identity for Košice International Airport, in use since 2012.',
-    role: 'Brand designer, winning concept',
+    statement: 'Košice International Airport is Slovakia’s second-largest airport and the gateway to the east of the country.',
+    role: 'Brand designer',
     scope: 'Brand identity, logo system, applications',
     status: 'In use since 2012',
     stats: [
-      { n: '14 years', l: 'the identity has been in use' },
-      { n: '800,000', l: 'passengers a year, reached in 2025', src: 'SITA, 2025' },
-      { n: '3,100 m', l: 'runway' },
+      { n: '827,798', l: 'passengers in 2025', src: 'Letisko Košice, 2026' },
+      { n: '+12.5%', l: 'passengers in 2025 against 2024', src: 'Letisko Košice, 2026' },
+      { n: '3', l: 'record years in a row', src: 'Letisko Košice, 2026' },
+      { n: '+32%', l: 'more passengers in the first nine months of 2026 than a year earlier', src: 'Letisko Košice, 2026' },
     ],
     sections: [],
   },
