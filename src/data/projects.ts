@@ -23,7 +23,7 @@ export const projects: Record<string, Project> = {
   kegg: { slug: 'kegg', name: 'kegg', type: 'Product, brand', year: '2024–25', h: 440, href: '/work/kegg',
     media: ['kegg-cover.mp4'], text: '' },
   dovera: { slug: 'dovera', name: 'Dôvera', type: 'UX, UI', year: '2024', h: 520,
-    media: ['dovera-cover', 'dovera-collage-stack', 'dovera-screen-dashboard', 'dovera-screen-parameters'],
+    media: ['dovera-cover', 'dovera-login', 'dovera-screen-dashboard', 'dovera-screen-parameters'],
     text: 'Dôvera, a health insurance company, celebrated its 30th anniversary with its biggest rebrand and redesign to date. This included updating all of their online portals for patients, doctors, suppliers, and the whole healthcare network.' },
   csob: { slug: 'csob', name: 'ČSOB', type: 'Web redesign, NDA', year: '2026', h: 440,
     media: ['csob-cover.mp4'],
