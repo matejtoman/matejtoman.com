@@ -99,7 +99,7 @@ export const stories: Record<string, Story> = {
       { tag: 'Web', h: 'The website and the console share one design system',
         p: ['The marketing site shares type, color and components with the console and the brand. Across both the brand stays quiet: warm neutrals, Bitter for headings, a mono face for numbers, and magenta only where it means something.'] },
     ],
-    extra: [['sf-web-pricing', 'sf-web-models'], 'sf-app-analytics', 'sf-app-decisions', 'sf-app-model'],
+    extra: [['sf-pricing', 'sf-model-library'], 'sf-app-analytics', 'sf-app-decisions', 'sf-app-model'],
   },
 
   kegg: {
