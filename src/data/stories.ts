@@ -75,9 +75,9 @@ export const stories: Record<string, Story> = {
     status: 'Live at sciforium.ai',
     stats: [
       { n: '$12M', l: 'funding secured' },
-      { n: '2 months', l: 'from a name to a full launch' },
+      { n: '2 mo.', l: 'from a name to a full launch' },
       { n: '21', l: 'open models you can run from the console' },
-      { n: '1', l: 'OpenAI-compatible API for all of them' },
+      { n: '99.98%', l: 'uptime on Sciforium’s own AMD GPUs', src: 'sciforium.ai, 2026' },
     ],
     sections: [
       { tag: 'Context', h: 'Developers want a model, not a GPU project',
