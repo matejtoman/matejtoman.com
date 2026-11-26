@@ -161,7 +161,7 @@ export const stories: Record<string, Story> = {
       { n: 'CZK 2.2T', l: 'in ČSOB Group assets', src: 'ČSOB results, 2025' },
       { n: '1.58M', l: 'people on the ČSOB Smart app', src: 'ČSOB results, 2025' },
       { n: '250+', l: 'unique subpages' },
-      { n: '∞', l: 'hours of research' },
+      { n: '100s', l: 'of hours of research' },
     ],
     sections: [],
   },

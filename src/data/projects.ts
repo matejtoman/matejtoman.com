@@ -26,7 +26,7 @@ export const projects: Record<string, Project> = {
     media: ['dovera-cover', 'dovera-collage-wall', 'dovera-collage-stack'],
     text: 'Dôvera, a health insurance company, celebrated its 30th anniversary with its biggest rebrand and redesign to date. This included updating all of their online portals for patients, doctors, suppliers, and the whole healthcare network.' },
   csob: { slug: 'csob', name: 'ČSOB', type: 'Web redesign, NDA', year: '2026', h: 440,
-    media: ['csob-cover.mp4', 'csob-detail-1-devices', 'csob-detail-3-desktop-phones'],
+    media: ['csob-cover.mp4'],
     text: 'ČSOB is one of the largest banks in the Czech Republic. I was part of the team that redesigned its public website. My role covered the UX and setting up the UI concept: the overall visual direction and the component system.' },
   'decision-rules': { slug: 'decision-rules', name: 'Decision Rules', type: 'Website', year: '2025', h: 440,
     media: ['dr-cover', 'decision-rules-collage-wall', 'decision-rules-collage-stack'],
