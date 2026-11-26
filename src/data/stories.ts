@@ -258,9 +258,10 @@ export const stories: Record<string, Story> = {
   },
 
   ruepoint: {
-    statement: 'An in-house media intelligence system that replaced several outside tools.',
-    role: 'Product designer of the system',
-    scope: 'Product design, data and dashboards',
+    statement: 'Ruepoint is a media intelligence company from Dublin: it tracks coverage across print, radio, TV, online and social, and helps organizations make data-based decisions about their media and PR.',
+    role: 'Product designer',
+    scope: 'The whole tool, built as a web app: UX and UI design',
+    status: 'Live at www.ruepoint.com',
     stats: [
       { n: '450+', l: 'clients', src: 'Muck Rack, 2025' },
       { n: '$5.5B', l: 'media monitoring market', src: 'Grand View Research, 2024' },
@@ -278,7 +279,7 @@ export const stories: Record<string, Story> = {
       { tag: 'App', h: 'The morning check happens on the phone',
         p: ['The feed, a single article with its Lumina summary and a question to Lumina each fit one screen, so a PR team can see what changed before they reach their desk.'] },
     ],
-    extra: [['rp-screen-02-reading-pane', 'rp-screen-04-filters'], 'rp-app-feed', 'rp-app-article', 'rp-app-lumina', 'rp-collage-2-stack'],
+    extra: [['rp-reading-pane', 'rp-filters'], 'rp-app-feed', 'rp-app-article', 'rp-app-lumina'],
   },
 
   gamee: {
