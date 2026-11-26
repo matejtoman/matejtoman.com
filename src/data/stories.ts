@@ -348,7 +348,6 @@ export const stories: Record<string, Story> = {
       { tag: 'Product', h: 'Tasks grouped by when they are due',
         p: ['Today, this week and next week each have their own group, with dates, the calendar and progress on every line.'] },
     ],
-    extra: ['emclient-collage-stack'],
   },
 
   ksc: {
