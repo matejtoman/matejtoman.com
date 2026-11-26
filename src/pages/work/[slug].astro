@@ -2,6 +2,7 @@
 import sharp from 'sharp';
 import Base from '../../layouts/Base.astro';
 import Media from '../../components/Media.astro';
+import About from '../../components/About.astro';
 import { projects, cases, columns, site, hidden } from '../../data/projects';
 import { stories } from '../../data/stories';
 
@@ -58,8 +59,9 @@ const description = story.statement.replace(/\[NEED: [^\]]+\]/g, '').trim();
 <Base title={`${name} · Matej Toman`} description={description} image={still(hero)}>
   <header class="hdr" id="hdr">
     <a class="brand link" href="/">← Matej Toman<i class="caret" aria-hidden="true"></i> <span>Senior Product Designer</span></a>
-    <nav><a class="link" href="/#about">About</a><a class="link" href={site.resume}>Résumé</a><a class="link" href={`mailto:${site.email}`}>Email</a></nav>
+    <nav><button class="link" id="aboutBtn" type="button" aria-expanded="false" aria-controls="about">About</button><a class="link" href={site.resume}>Résumé</a><a class="link" href={`mailto:${site.email}`}>Email</a></nav>
   </header>
+  <About />
   <main class="cs">
     <p class="cs-meta"><span>{name}</span><span>{year}</span></p>
 
@@ -105,7 +107,7 @@ const description = story.statement.replace(/\[NEED: [^\]]+\]/g, '').trim();
     </nav>
   </main>
   <script>
-    import { wireVideos, headerAutoHide } from '../../scripts/media';
+    import { wireVideos, headerAutoHide, REDUCE } from '../../scripts/media';
     import { warmUp } from '../../scripts/warm';
     warmUp([document.getElementById('csNext')?.dataset.next ?? '']);
     const hero = document.getElementById('hero')!;
@@ -115,7 +117,22 @@ const description = story.statement.replace(/\[NEED: [^\]]+\]/g, '').trim();
     }), { rootMargin: '0px 0px -8% 0px' });
     document.querySelectorAll('.rv').forEach((el) => io.observe(el));
     wireVideos();
-    headerAutoHide();
+
+    /* About opens over the case, the same panel as on the homepage */
+    const about = document.getElementById('about')!, aboutBtn = document.getElementById('aboutBtn')!; let aboutOpen = false;
+    headerAutoHide(() => aboutOpen);
+    function setAbout(open: boolean) {
+      aboutOpen = open; aboutBtn.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('dim-grid', open);
+      if (open) {
+        about.hidden = false;
+        about.querySelectorAll<HTMLElement>('tr').forEach((tr, i) => (tr.style.transitionDelay = REDUCE ? '0ms' : `${Math.min(i * 24, 400)}ms`));
+        requestAnimationFrame(() => requestAnimationFrame(() => about.classList.add('open'))); document.getElementById('hdr')!.classList.remove('hide');
+      } else { about.classList.remove('open'); setTimeout(() => { if (!aboutOpen) about.hidden = true; }, 500); }
+    }
+    aboutBtn.addEventListener('click', () => setAbout(!aboutOpen));
+    document.getElementById('aboutClose')!.addEventListener('click', () => { setAbout(false); aboutBtn.focus(); });
+    document.addEventListener('click', (e) => { if (aboutOpen && !about.contains(e.target as Node) && e.target !== aboutBtn) setAbout(false); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && aboutOpen) setAbout(false); });
   </script>
 </Base>
 

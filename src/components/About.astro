@@ -1,0 +1,18 @@
+---
+/* About panel, shared by the homepage and the case pages. Styles live in site.css (.about). */
+import { projects, about, site, hidden } from '../data/projects';
+---
+<aside class="about" id="about" hidden>
+  <div class="top">
+    <p class="status"><i></i>Open to senior and lead product design roles. Remote, EU / US.</p>
+    <button class="link close" id="aboutClose" type="button" aria-label="Close About">Close ✕</button>
+  </div>
+  <div class="bio">
+    <p>I turn ideas and early-stage startups into products people actually use: concept, UX, UI, brand and the design system the team keeps building on.</p>
+    <p>13 years, in-house at Sudolabs, Symbio and Toptal, and directly with founders.</p>
+  </div>
+  <table>
+    {about.filter(([, n]) => !hidden.some((h) => projects[h]?.name === n)).map(([, n, t]) => <tr><td>{n}</td><td>{t}</td></tr>)}
+  </table>
+  <p class="links"><a href={site.resume}>Résumé (PDF)</a><a href={site.linkedin}>LinkedIn</a><a href={`mailto:${site.email}`}>{site.email}</a></p>
+</aside>
