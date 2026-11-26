@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Media from '../components/Media.astro';
 import About from '../components/About.astro';
+import logos from '../data/logos.json'; /* client and agency logos, from uxisboring.com; h = optical size */
 import { projects, columns, cases as allCases, about, site, hidden } from '../data/projects';
 const cases = allCases.filter((c) => !hidden.includes(c.slug));
 
@@ -52,6 +53,9 @@ const open = ['Open', 'to', 'new', 'challenges,'];
     </section>
   </main>
 
+  <section class="clients" aria-label="Clients and agencies">
+    <ul>{logos.map((l) => <li role="img" aria-label={l.n} style={`--logo:url(/logos/${l.k}.${l.e});--h:${l.h};aspect-ratio:${l.r}`} />)}</ul>
+  </section>
   <footer class="ftr">
     <div><a href={`mailto:${site.email}`}>{site.email}</a><a href={site.linkedin}>LinkedIn</a><a href={site.x}>X</a></div>
     <span><button class="link" id="motionBtn" type="button" hidden>Pause motion</button>© {new Date().getFullYear()}</span>

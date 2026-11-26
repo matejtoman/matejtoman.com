@@ -1,0 +1,170 @@
+[
+ {
+  "k": "filevine",
+  "e": "svg",
+  "n": "Filevine",
+  "h": 0.95,
+  "r": 4.923
+ },
+ {
+  "k": "csob",
+  "e": "svg",
+  "n": "ČSOB",
+  "h": 1.5,
+  "r": 1.266
+ },
+ {
+  "k": "toptal",
+  "e": "svg",
+  "n": "Toptal",
+  "h": 1.05,
+  "r": 2.897
+ },
+ {
+  "k": "dovera",
+  "e": "svg",
+  "n": "Dôvera",
+  "h": 0.9,
+  "r": 3.846
+ },
+ {
+  "k": "kosice-airport",
+  "e": "png",
+  "n": "Košice International Airport",
+  "h": 2,
+  "r": 1.981
+ },
+ {
+  "k": "gamee",
+  "e": "svg",
+  "n": "Gamee",
+  "h": 1.83,
+  "r": 2.315
+ },
+ {
+  "k": "penta",
+  "e": "svg",
+  "n": "Penta",
+  "h": 0.8,
+  "r": 7
+ },
+ {
+  "k": "sudolabs",
+  "e": "svg",
+  "n": "Sudolabs",
+  "h": 1.75,
+  "r": 2.38
+ },
+ {
+  "k": "symbio",
+  "e": "svg",
+  "n": "Symbio",
+  "h": 0.98,
+  "r": 3.571
+ },
+ {
+  "k": "footshop",
+  "e": "png",
+  "n": "Footshop",
+  "h": 1.37,
+  "r": 2.258
+ },
+ {
+  "k": "queens",
+  "e": "svg",
+  "n": "Queens",
+  "h": 0.81,
+  "r": 4.542
+ },
+ {
+  "k": "o2",
+  "e": "svg",
+  "n": "O2",
+  "h": 1.75,
+  "r": 1.017
+ },
+ {
+  "k": "cleevio",
+  "e": "svg",
+  "n": "Cleevio",
+  "h": 0.95,
+  "r": 3.5
+ },
+ {
+  "k": "vilgain",
+  "e": "svg",
+  "n": "Vilgain",
+  "h": 1,
+  "r": 3.211
+ },
+ {
+  "k": "spaceknow",
+  "e": "svg",
+  "n": "SpaceKnow",
+  "h": 0.57,
+  "r": 8.3
+ },
+ {
+  "k": "slovenska-sporitelna",
+  "e": "svg",
+  "n": "Slovenská sporiteľňa",
+  "h": 1.08,
+  "r": 3.658
+ },
+ {
+  "k": "vacuumlabs",
+  "e": "svg",
+  "n": "Vacuumlabs",
+  "h": 0.69,
+  "r": 6.708
+ },
+ {
+  "k": "harman-kardon",
+  "e": "svg",
+  "n": "Harman Kardon",
+  "h": 0.75,
+  "r": 6.052
+ },
+ {
+  "k": "wustenrot",
+  "e": "svg",
+  "n": "Wüstenrot",
+  "h": 0.71,
+  "r": 5.75
+ },
+ {
+  "k": "shoptet",
+  "e": "svg",
+  "n": "Shoptet",
+  "h": 0.91,
+  "r": 3.825
+ },
+ {
+  "k": "studio-echt",
+  "e": "svg",
+  "n": "Studio Echt",
+  "h": 0.9,
+  "r": 3.2
+ },
+ {
+  "k": "cme-group",
+  "e": "svg",
+  "n": "CME Group",
+  "h": 0.71,
+  "r": 6.512
+ },
+ {
+  "k": "zaraguza",
+  "e": "svg",
+  "n": "Zaraguza",
+  "h": 1.41,
+  "r": 1.146
+ },
+ {
+  "k": "orange",
+  "e": "svg",
+  "n": "Orange",
+  "h": 1.44,
+  "r": 1
+ }
+]
