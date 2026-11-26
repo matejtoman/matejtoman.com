@@ -44,8 +44,13 @@ for (const k of rest) {
 /* [NEED: ...] renders as a visible placeholder so gaps are impossible to miss. */
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const fmt = (t: string) => esc(t).replace(/\[NEED: ([^\]]+)\]/g, '<mark class="need">NEED: $1</mark>');
-/* www.domain.tld in a fact or paragraph becomes a link to that site. */
-const link = (t: string) => fmt(t).replace(/\bwww\.[a-z0-9-]+(?:\.[a-z0-9-]+)+/gi, (d) => `<a class="link" href="https://${d}" target="_blank" rel="noopener">${d}</a>`);
+/* [label](https://url) becomes a link with that label; otherwise www.domain.tld becomes a link to that site. */
+const link = (t: string) => {
+  const h = fmt(t), a = (href: string, label: string) => `<a class="link" href="${href}" target="_blank" rel="noopener">${label}</a>`;
+  return /\[[^\]]+\]\(https?:[^)]+\)/.test(h)
+    ? h.replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, (_, l, u) => a(u, l))
+    : h.replace(/\bwww\.[a-z0-9-]+(?:\.[a-z0-9-]+)+/gi, (d) => a(`https://${d}`, d));
+};
 const facts = [['Role', story.role], ['Scope', story.scope ?? type], ['Team', story.team], ['Status', story.status]].filter(([, v]) => v) as [string, string][];
 const description = story.statement.replace(/\[NEED: [^\]]+\]/g, '').trim();
 ---
@@ -157,6 +162,7 @@ const description = story.statement.replace(/\[NEED: [^\]]+\]/g, '').trim();
   .cs-gal{display:grid;gap:8px;padding:0 var(--pad)}
   .cs-gal .row{display:grid;gap:8px}
   .cs-gal .row.square,.cs-gal .row.pair{grid-template-columns:repeat(2,1fr)}
+  .cs-gal .row.pair{align-items:start}
   .cs-gal .row.tall{grid-template-columns:repeat(3,1fr);align-items:start}
   .cs-gal img,.cs-gal video{width:100%;border-radius:var(--r)}
   .rv{opacity:0;transform:translateY(32px);transition:opacity var(--reveal) var(--ease),transform var(--reveal) var(--ease)}

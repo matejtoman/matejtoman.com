@@ -133,18 +133,19 @@ export const stories: Record<string, Story> = {
   },
 
   dovera: {
-    statement: 'Thousands of health insurance screens moved into one new design system for Dôvera’s 30th anniversary.',
-    role: 'UX and UI designer, with Dôvera’s internal UX team',
-    scope: 'Portals for patients, doctors, suppliers and the healthcare network',
-    status: 'Live. Under NDA, few visuals can be shown.',
+    statement: 'Dôvera is Slovakia’s largest private health insurer, looking after 1.79 million people.',
+    role: 'UX and UI designer',
+    scope: 'Thousands of screens in Dôvera’s online branch, where people handle their cases, moved into one new layout and design system',
+    status: 'Live in the [Dôvera online branch](https://www.dovera.sk/lekar/tema-elektronicke-sluzby/elektronicka-pobocka)',
     stats: [
-      { n: '1.77M', l: 'people insured by Dôvera', src: 'ÚDZS, 2025' },
-      { n: '4', l: 'portals: patients, doctors, suppliers, network' },
-      { n: 'Since 2013', l: 'working with Dôvera' },
+      { n: '1.79M', l: 'people insured by Dôvera', src: 'ÚDZS, 2026' },
+      { n: '1,000+', l: 'redesigned subpages' },
+      { n: '2013', l: 'the year I started working with Dôvera, on many projects since' },
+      { n: '57,000+', l: 'people switched to Dôvera in 2025, the year of its rebrand and 30th anniversary', src: 'Dôvera, 2025' },
     ],
     sections: [
       { tag: 'Context', h: 'Dôvera’s biggest rebrand in 30 years',
-        p: ['Slovakia’s second-largest health insurer redesigned every online portal for its 30th anniversary.'] },
+        p: ['Slovakia’s largest private health insurer redesigned every online portal for its 30th anniversary.'] },
       { tag: 'Product', h: 'Thousands of screens, one layout and one design system',
         p: ['With Dôvera’s UX team I moved thousands of screens into a new layout and design system, the most demanding project I have worked on. [NEED: one flow you redesigned]'] },
       { tag: 'Result', h: 'Twelve years with one client',
@@ -250,7 +251,7 @@ export const stories: Record<string, Story> = {
       { tag: 'App', h: 'Scouting goes on at the stadium and on the road',
         p: ['On the phone, the same profile, fit score and shortlist fit one screen each. A scout can check a player between matches and add him to the process before the coach asks.'] },
     ],
-    extra: [['sa-screen-05-compare', 'sa-screen-12-report'], 'sa-app-overview', 'sa-app-profile', 'sa-app-players'],
+    extra: [['sa-compare-strikers', 'sa-scouting-report'], 'sa-app-overview', 'sa-app-profile', 'sa-app-players'],
   },
 
   ruepoint: {
