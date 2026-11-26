@@ -44,7 +44,7 @@ export const projects: Record<string, Project> = {
     media: ['ruepoint-cover.mp4', 'rp-wall.mp4', 'rp-collage-2-stack', 'rp-screen-01-feed', 'rp-screen-02-reading-pane', 'rp-screen-03-lumina-ai', 'rp-screen-04-filters', 'rp-screen-07-analyse', 'rp-screen-10-create-report', 'rp-collage-devices'],
     text: 'Ruepoint is a communications insights and measurement company that helps organizations make smarter, data-based decisions about their media.' },
   gamee: { slug: 'gamee', name: 'Gamee', type: 'Mobile, Telegram', year: '2023', h: 520,
-    media: ['gamee-cover.mp4', 'gamee-wall.mp4', 'gamee-collage-stack', 'gamee-screen-01-main-beat-friends', 'gamee-screen-03-in-game', 'gamee-screen-04-reward-1st-place', 'gamee-screen-05-leaderboard', 'gamee-screen-06-wheel-of-fortune', 'gamee-screen-07-webapp-home', 'gamee-screen-08-webapp-weekly-draw', 'gamee-collage-devices', 'gamee-collage-wall'],
+    media: ['gamee-cover.mp4', 'gamee-wall.mp4', 'gamee-stage-challenge', 'gamee-stage-reward', 'gamee-stage-comeback', 'gamee-stage-webapp'],
     text: 'Gamee is a mobile gaming platform with fast, skill-based games and a strong social feel.' },
   'helmut-newton': { slug: 'helmut-newton', name: 'Helmut Newton', type: 'Exhibition branding', year: '2019', h: 480,
     media: ['helmut-cover.mp4'],
