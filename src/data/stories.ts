@@ -54,6 +54,7 @@ export const stories: Record<string, Story> = {
     stats: [
       { n: '30+', l: 'unique sections in the website library' },
       { n: '60%+', l: 'lower development cost from one unified system' },
+      { n: 'Far fewer', l: 'manual fixes and custom sections on the website' },
       { n: '$400M', l: 'raised by Filevine in 2025', src: 'Insight Partners, 2025' },
     ],
     sections: [
@@ -65,10 +66,10 @@ export const stories: Record<string, Story> = {
         p: ['Each section has a light and a dark version built from the same tokens, so a page can switch its look without new design work.'] },
       { tag: 'Web', h: 'Every section is designed for desktop and mobile',
         p: ['Each section ships with its desktop and mobile layout, so a new page works on a phone from day one.'] },
-      { tag: 'Result', h: 'The in-house team builds new pages without a designer',
-        p: ['A new page is a matter of picking sections and writing copy, and the brand stays consistent. Development costs dropped by more than 60%, and the site needs far less manual work and far fewer custom sections.'] },
+      { tag: 'Result', h: 'The in-house content team builds new pages without a designer',
+        p: ['A new page is a matter of picking sections and writing copy, and the brand stays consistent. Development costs dropped by more than 60%.'] },
     ],
-    extra: [['fv-section-light', 'fv-section-dark'], 'fv-mobile-hero-light', 'fv-mobile-form-dark', 'fv-mobile-section-dark', 'filevine-collage-stack'],
+    extra: [['fv-section-light', 'fv-section-dark'], 'fv-mobile-hero-light', 'fv-mobile-form-dark', 'fv-mobile-section-dark', ['fv-grid-light', 'fv-grid-dark']],
   },
 
   sciforium: {

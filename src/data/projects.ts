@@ -98,7 +98,7 @@ export const cases: CaseStudy[] = [
     text: ['Haven is online identity protection with dark web monitoring. It watches your personal data and covers up to $1,000,000 if your identity is stolen.',
       'I designed the brand, the web dashboard and the mobile app around one idea: show people they are covered, and turn every leak into a few clear steps.'] },
   { slug: 'filevine', name: 'Filevine', type: 'Web design, design system', year: '2025',
-    thumb: 'fv-cover.mp4', hero: 'fv-cover.mp4', gallery: ['fv-wall', 'fv-system-scroll.mp4', 'fv-modes', 'fv-devices', 'filevine-collage-devices'], next: 'sciforium',
+    thumb: 'fv-cover.mp4', hero: 'fv-cover.mp4', gallery: ['fv-system-scroll.mp4', 'fv-tokens', 'fv-modes', 'fv-devices', 'filevine-collage-devices'], next: 'sciforium',
     statement: 'Filevine is the legal work platform where law firms run their cases, documents and deadlines, with LOIS bringing AI into that daily work.',
     text: ['Filevine is a legal work platform that thousands of law firms use to run their cases, documents and deadlines. With LOIS, its Legal Operating Intelligence System, Filevine brings AI into the everyday work of legal teams.',
       'I designed the redesign of the Filevine and LOIS website and its design system, so the in-house team can build new pages without a designer.'] },
