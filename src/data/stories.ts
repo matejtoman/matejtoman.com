@@ -48,7 +48,7 @@ export const stories: Record<string, Story> = {
 
   filevine: {
     statement: 'Filevine is the legal work platform where law firms run their cases, documents and deadlines, with LOIS bringing AI into that daily work.',
-    role: 'UX/UI designer on the website redesign',
+    role: 'UX / UI designer on the website redesign',
     scope: 'A design system for the in-house team, so they can build new pages without a designer, plus one set of tokens and styles for an old site that had grown patch by patch',
     status: 'Live at www.filevine.com',
     stats: [
@@ -134,7 +134,7 @@ export const stories: Record<string, Story> = {
 
   dovera: {
     statement: 'Dôvera is Slovakia’s largest private health insurer, looking after 1.79 million people.',
-    role: 'UX and UI designer',
+    role: 'UX / UI designer',
     scope: 'Thousands of screens in Dôvera’s online branch, where people handle their cases, moved into one new layout and design system',
     status: 'Live in the [Dôvera online branch](https://www.dovera.sk/lekar/tema-elektronicke-sluzby/elektronicka-pobocka)',
     stats: [
@@ -169,7 +169,7 @@ export const stories: Record<string, Story> = {
 
   'decision-rules': {
     statement: 'DecisionRules is a business rules engine from Prague: business teams change pricing, scoring and risk rules in a spreadsheet-like editor, while engineers keep control of the architecture.',
-    role: 'UX and UI designer',
+    role: 'UX / UI designer',
     scope: 'A full website redesign from scratch after the investment round, built for the move into the U.S. market',
     status: 'Live at www.decisionrules.io',
     stats: [
@@ -193,7 +193,7 @@ export const stories: Record<string, Story> = {
 
   malinna: {
     statement: 'A redesigned Shopify store for an organic cosmetics brand sold in Slovakia and Czechia.',
-    role: 'UX and UI designer, Shopify build',
+    role: 'UX / UI designer, Shopify build',
     scope: 'E-commerce UX, visual style, branding, Shopify store',
     status: 'Live at www.malinna.com',
     stats: [
@@ -215,7 +215,7 @@ export const stories: Record<string, Story> = {
 
   finversum: {
     statement: 'Brand, website and app for an AI platform that connects financial products in one place.',
-    role: 'UX and UI designer',
+    role: 'UX / UI designer',
     scope: 'Brand, website, mobile app: onboarding, payments, insights, cards',
     sections: [
       { tag: 'Context', h: 'One place for every financial product an investor uses',
@@ -233,7 +233,7 @@ export const stories: Record<string, Story> = {
 
   'scout-ai': {
     statement: 'A scouting app that puts a football player’s stats, behavior and market value on one screen.',
-    role: 'UX and UI designer',
+    role: 'UX / UI designer',
     scope: 'The whole app, from the first idea and a blank page all the way to real production',
     stats: [
       { n: '$9.63B', l: 'spent on international transfers in a year', src: 'FIFA, 2023' },
@@ -283,7 +283,7 @@ export const stories: Record<string, Story> = {
 
   gamee: {
     statement: 'GAMEE brings 120 million gamers together through play: casual games, a leading Telegram mini app and a layer of digital ownership on top.',
-    role: 'UX and UI designer',
+    role: 'UX / UI designer',
     scope: 'Telegram game design and a new rebrand',
     stats: [
       { n: '120M', l: 'registered users', src: 'gamee.com, 2026' },
@@ -315,9 +315,9 @@ export const stories: Record<string, Story> = {
   },
 
   toptal: {
-    statement: 'Several years on the core product team of Toptal’s talent platform.',
-    role: 'UX and UI designer, in-house',
-    scope: 'Product design, in-house',
+    statement: 'Toptal is an exclusive network of the top 3% of freelance software developers, designers, finance experts, and product and project managers.',
+    role: 'In-house UX / UI designer',
+    scope: 'Subpages and landing pages for internal use and sales, and the whole new Designers vertical, at a time when Toptal offered only developers',
     stats: [
       { n: 'Top 3%', l: 'of applicants get in', src: 'toptal.com' },
       { n: '35,000+', l: 'clients served', src: 'toptal.com' },
@@ -328,7 +328,7 @@ export const stories: Record<string, Story> = {
 
   emclient: {
     statement: 'eM Client is a Czech email, calendar and contacts app for Windows, macOS, Android and iOS, built as a better replacement for Outlook and Thunderbird.',
-    role: 'UX and UI designer',
+    role: 'UX / UI designer',
     scope: 'Desktop app, including the native Windows app, and mobile app',
     stats: [
       { n: '4M+', l: 'users', src: 'emclient.com, 2026' },
