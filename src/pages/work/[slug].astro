@@ -43,7 +43,8 @@ for (const k of rest) {
 
 /* [NEED: ...] renders as a visible placeholder so gaps are impossible to miss. */
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const fmt = (t: string) => esc(t).replace(/\[NEED: ([^\]]+)\]/g, '<mark class="need">NEED: $1</mark>');
+const fmt = (t: string) => esc(t).replace(/\[NEED: ([^\]]+)\]/g, '<mark class="need">NEED: $1</mark>')
+  .replace(/ (\S{1,14})$/, '&nbsp;$1');   /* keep the last word with the one before it: no orphans in older browsers */
 /* [label](https://url) becomes a link with that label; otherwise www.domain.tld becomes a link to that site. */
 const link = (t: string) => {
   const h = fmt(t), a = (href: string, label: string) => `<a class="link" href="${href}" target="_blank" rel="noopener">${label}</a>`;
@@ -81,7 +82,7 @@ const description = story.statement.replace(/\[NEED: [^\]]+\]/g, '').trim();
       <section class:list={['cs-row', 'rv', { flip: i % 2 === 1, solo: !paired[i] }]}>
         <div class="cs-txt">
           <span class="cs-n">{String(i + 1).padStart(2, '0')}{s.tag && <> · {s.tag}</>}</span>
-          <h2>{s.h}</h2>
+          <h2 set:html={fmt(s.h)} />
           <div class="cs-p">{s.p.map((t) => <p set:html={fmt(t)} />)}</div>
         </div>
         {paired[i] && <figure class="cs-img"><Media k={paired[i]} controls sizes="(max-width: 900px) 100vw, 50vw" /></figure>}
