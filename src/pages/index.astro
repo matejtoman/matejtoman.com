@@ -87,6 +87,8 @@ const open = ['Open', 'to', 'new', 'challenges,'];
   <script type="application/json" id="projectData" set:html={JSON.stringify(sheetData)}></script>
   <script>
     import { REDUCE, isVid, mediaHTML, playV, vio, wireVideos, autoplayInView, motionIsOff, setMotion, headerAutoHide } from '../scripts/media';
+    import { warmUp } from '../scripts/warm';
+    warmUp();
 
     type P = { n: string; t: string; y: string; m: string[]; d: string };
     const P: Record<string, P> = JSON.parse(document.getElementById('projectData')!.textContent!);

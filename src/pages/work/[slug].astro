@@ -91,13 +91,15 @@ const description = story.statement.replace(/\[NEED: [^\]]+\]/g, '').trim();
       </section>
     )}
 
-    <nav class="cs-next">
+    <nav class="cs-next" id="csNext" data-next={nextSlug}>
       <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
       <a class="link" href={`/work/${nextSlug}`}>Next&nbsp;&nbsp;&nbsp;{next.name} →</a>
     </nav>
   </main>
   <script>
     import { wireVideos, headerAutoHide } from '../../scripts/media';
+    import { warmUp } from '../../scripts/warm';
+    warmUp([document.getElementById('csNext')?.dataset.next ?? '']);
     const hero = document.getElementById('hero')!;
     requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('in')));
     const io = new IntersectionObserver((es) => es.forEach((e) => {
