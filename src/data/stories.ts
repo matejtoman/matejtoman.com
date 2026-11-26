@@ -230,10 +230,11 @@ export const stories: Record<string, Story> = {
   'scout-ai': {
     statement: 'A scouting app that puts a football player’s stats, behavior and market value on one screen.',
     role: 'UX and UI designer',
-    scope: 'Product design: scouting processes, player profiles, comparison, reports',
+    scope: 'The whole app, from the first idea and a blank page all the way to real production',
     stats: [
       { n: '$9.63B', l: 'spent on international transfers in a year', src: 'FIFA, 2023' },
       { n: '3,279', l: 'transfers with a fee', src: 'FIFA, 2023' },
+      { n: '20+', l: 'local clubs used Scout AI' },
     ],
     sections: [
       { tag: 'Context', h: 'One app from the coach’s request to the signing',
