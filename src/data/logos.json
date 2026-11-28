@@ -98,11 +98,11 @@
   "r": 3.211
  },
  {
-  "k": "spaceknow",
+  "k": "orange",
   "e": "svg",
-  "n": "SpaceKnow",
-  "h": 0.57,
-  "r": 8.3
+  "n": "Orange",
+  "h": 1.44,
+  "r": 1
  },
  {
   "k": "slovenska-sporitelna",
@@ -161,10 +161,10 @@
   "r": 1.146
  },
  {
-  "k": "orange",
+  "k": "spaceknow",
   "e": "svg",
-  "n": "Orange",
-  "h": 1.44,
-  "r": 1
+  "n": "SpaceKnow",
+  "h": 0.57,
+  "r": 8.3
  }
 ]
