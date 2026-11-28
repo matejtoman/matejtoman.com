@@ -93,6 +93,8 @@ main{padding-top:152px}
 /* 50:50, text left, portrait right at the panel's full height */
 .about-in{padding:24px;min-width:0}
 .about-photo{position:relative;min-height:100%}
+/* the photo half tries to stay square: the panel grows to the half's width, up to the screen height */
+.about-in,.about-photo{min-height:min(calc((100vw - 2 * var(--pad)) / 2), calc(100vh - 64px))}
 .about picture{display:block;position:absolute;inset:0}
 .about .about-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:0 var(--r) var(--r) 0}
 /* Close and links sit on the photo as black chips, like the tile labels on the homepage */
@@ -163,7 +165,7 @@ main{transition:opacity var(--base) var(--ease)}
   .about-in{padding:16px}
   .about-photo{order:-1;flex:none;min-height:0;aspect-ratio:4/3}
   .about .close{top:12px;right:12px}.about .links{left:12px;bottom:12px}
-  .about-in{flex:none}
+  .about-in{flex:none;min-height:0}
   .about .about-ph{border-radius:0}
   .ftr{flex-direction:column;gap:12px}
 }
