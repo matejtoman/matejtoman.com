@@ -92,9 +92,13 @@ main{padding-top:152px}
 .about[hidden]{display:none!important}
 /* 50:50, text left, portrait right at the panel's full height */
 .about-in{padding:24px;min-width:0}
-.about picture{display:block;position:relative;min-height:100%}
+.about-photo{position:relative;min-height:100%}
+.about picture{display:block;position:absolute;inset:0}
 .about .about-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:0 var(--r) var(--r) 0}
-.about .close{white-space:nowrap}
+/* Close and links sit on the photo as black chips, like the tile labels on the homepage */
+.about .close,.about .links a{background:var(--bg);color:var(--tx);padding:6px 8px;border-radius:4px;font-size:12px;white-space:nowrap}
+.about .close{position:absolute;top:20px;right:20px;color:var(--mute)}
+.about .links{position:absolute;left:20px;bottom:20px;right:20px;display:flex;flex-wrap:wrap;gap:8px;margin:0}
 .about .top{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .about .status{display:flex;align-items:center;gap:10px}
 .about .status i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--ok);animation:pulse 2s var(--ease) infinite}
@@ -102,7 +106,7 @@ main{padding-top:152px}
 .still .about .status i{animation:none;box-shadow:0 0 0 3px rgba(61,220,132,.18)}
 /* phones: the line wraps, so the dot sits on the first line, a bit bigger, with room for its ring */
 @media (max-width:600px){.about .status{align-items:flex-start;gap:14px}.about .status i{width:10px;height:10px;margin:6px 0 0 8px}}
-.about .close{color:var(--mute)}.about .close:hover{color:var(--tx)}
+.about .close:hover,.about .links a:hover{color:var(--acc)}
 .about .bio{color:var(--mute);max-width:560px;margin:16px 0 32px}
 .about .bio p+p{margin-top:1.6em}
 .about table{border-collapse:collapse;width:100%;max-width:640px}
@@ -111,7 +115,6 @@ main{padding-top:152px}
 .about td:first-child{width:50%}
 .about tr{opacity:0;transform:translateY(24px);transition:opacity var(--slow) var(--ease),transform var(--slow) var(--ease)}
 .about.open tr{opacity:1;transform:none}
-.about .links{display:flex;gap:24px;margin-top:24px}
 body.dim-grid main{opacity:.45;transition:opacity var(--base) var(--ease)}
 main{transition:opacity var(--base) var(--ease)}
 
@@ -158,7 +161,8 @@ main{transition:opacity var(--base) var(--ease)}
   .sheet-text .desc{font-size:18px;margin:24px 0 32px}
   .about{top:48px;left:0;right:0;border-radius:0;max-height:calc(100dvh - 48px);padding:0;display:flex;flex-direction:column}
   .about-in{padding:16px}
-  .about picture{order:-1;flex:none;min-height:0;aspect-ratio:16/10}
+  .about-photo{order:-1;flex:none;min-height:0;aspect-ratio:4/3}
+  .about .close{top:12px;right:12px}.about .links{left:12px;bottom:12px}
   .about-in{flex:none}
   .about .about-ph{border-radius:0}
   .ftr{flex-direction:column;gap:12px}
