@@ -87,7 +87,7 @@ main{padding-top:152px}
 #motionBtn{color:var(--mute);margin-right:32px}#motionBtn:hover{color:var(--tx)}
 
 /* about panel */
-.about{position:fixed;top:48px;left:calc(var(--pad) + (100% - 2 * var(--pad) - 16px) / 3 + 8px);right:var(--pad);background:var(--panel);border-radius:var(--r);padding:0;display:grid;grid-template-columns:1fr 1fr;z-index:35;opacity:0;transform:translateY(-16px);transition:opacity var(--slow) var(--ease),transform var(--slow) var(--ease);max-height:calc(100vh - 64px);overflow:auto}
+.about{position:fixed;top:48px;left:var(--pad);right:var(--pad);background:var(--panel);border-radius:var(--r);padding:0;display:grid;grid-template-columns:1fr 1fr;z-index:35;opacity:0;transform:translateY(-16px);transition:opacity var(--slow) var(--ease),transform var(--slow) var(--ease);max-height:calc(100vh - 64px);overflow:auto}
 .about.open{opacity:1;transform:none}
 .about[hidden]{display:none!important}
 /* 50:50, text left, portrait right at the panel's full height */
@@ -107,7 +107,7 @@ main{padding-top:152px}
 /* phones: the line wraps, so the dot sits on the first line, a bit bigger, with room for its ring */
 @media (max-width:600px){.about .status{align-items:flex-start;gap:14px}.about .status i{width:10px;height:10px;margin:6px 0 0 8px}}
 .about .close:hover,.about .links a:hover{color:var(--acc)}
-.about .bio{color:var(--mute);max-width:560px;margin:16px 0 32px}
+.about .bio{color:var(--mute);max-width:640px;margin:16px 0 32px}
 .about .bio p+p{margin-top:1.6em}
 .about table{border-collapse:collapse;width:100%;max-width:640px}
 .about td{padding:2px 0;vertical-align:top}
