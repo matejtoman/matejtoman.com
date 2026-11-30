@@ -114,7 +114,7 @@
       "permanent": true
     },
     {
-      "source": "/s/:file*",
+      "source": "/s/(.*)",
       "destination": "/resume.pdf",
       "permanent": true
     }
