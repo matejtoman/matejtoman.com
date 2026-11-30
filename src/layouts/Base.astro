@@ -1,4 +1,5 @@
 ---
+import { safeJson } from '../lib/safe-json';
 import '@fontsource/geist/latin-400.css';
 import '@fontsource/geist/latin-ext-400.css';
 import '@fontsource/geist/latin-500.css';
@@ -32,14 +33,14 @@ const ogImage = new URL(image, Astro.site);
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0E0202" />
   <link rel="sitemap" href="/sitemap.xml" />
-  <script type="application/ld+json" set:html={JSON.stringify({
+  <script type="application/ld+json" set:html={safeJson({
     '@context': 'https://schema.org', '@type': 'Person', name: 'Matej Toman', jobTitle: 'Senior Product Designer',
     url: 'https://www.matejtoman.com', email: 'mailto:info@matejtoman.com',
     sameAs: ['https://www.linkedin.com/in/matejtoman/', 'https://x.com/matejtoman'],
   })} />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <!-- Vercel Web Analytics: cookieless page views, no consent banner needed -->
-  <script is:inline>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script is:inline src="/va.js"></script>
   <script is:inline defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
