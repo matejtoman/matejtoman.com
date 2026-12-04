@@ -7,10 +7,16 @@ import { projects, cases, columns, site, hidden } from '../../data/projects';
 import { stories } from '../../data/stories';
 
 /* Order of "Next": the three featured case studies, then the grid top to bottom, left to right. */
-const order = [...cases.map((c) => c.slug), ...columns.flat().filter((s) => !cases.some((c) => c.slug === s))].filter((s) => !hidden.includes(s));
+const order = [
+  ...cases.map((c) => c.slug),
+  ...columns.flat().filter((s) => !cases.some((c) => c.slug === s)),
+].filter((s) => !hidden.includes(s));
 
 export async function getStaticPaths() {
-  const order = [...cases.map((c) => c.slug), ...columns.flat().filter((s) => !cases.some((c) => c.slug === s))];
+  const order = [
+    ...cases.map((c) => c.slug),
+    ...columns.flat().filter((s) => !cases.some((c) => c.slug === s)),
+  ];
   return order.filter((s) => stories[s]).map((slug) => ({ params: { slug } }));
 }
 
@@ -18,7 +24,9 @@ const { slug } = Astro.params as { slug: string };
 const story = stories[slug];
 const c = cases.find((x) => x.slug === slug);
 const p = projects[slug];
-const name = c?.name ?? p.name, type = c?.type ?? p.type, year = c?.year ?? p.year;
+const name = c?.name ?? p.name,
+  type = c?.type ?? p.type,
+  year = c?.year ?? p.year;
 const hero = c?.hero ?? p.media[0];
 const gallery = [...(c ? c.gallery : p.media.slice(1)), ...(story.extra ?? [])];
 const nextSlug = order[(Math.max(order.indexOf(slug), -1) + 1) % order.length];
@@ -36,58 +44,115 @@ const paired = story.sections.map((_, i) => gallery[i] as string);
 const rest = gallery.slice(story.sections.length);
 const rows: { kind: string; items: string[] }[] = [];
 for (const k of rest) {
-  if (Array.isArray(k)) { rows.push({ kind: 'pair', items: k }); continue; }
+  if (Array.isArray(k)) {
+    rows.push({ kind: 'pair', items: k });
+    continue;
+  }
   const kind = await shape(k);
-  const last = rows.at(-1), max = kind === 'tall' ? 3 : kind === 'square' ? 2 : 1;
-  if (last && last.kind === kind && last.items.length < max) last.items.push(k); else rows.push({ kind, items: [k] });
+  const last = rows.at(-1),
+    max = kind === 'tall' ? 3 : kind === 'square' ? 2 : 1;
+  if (last && last.kind === kind && last.items.length < max) last.items.push(k);
+  else rows.push({ kind, items: [k] });
 }
 
 /* [NEED: ...] renders as a visible placeholder so gaps are impossible to miss. */
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const fmt = (t: string) => esc(t).replace(/\[NEED: ([^\]]+)\]/g, '<mark class="need">NEED: $1</mark>')
-  .replace(/ (\S{1,14})$/, '&nbsp;$1');   /* keep the last word with the one before it: no orphans in older browsers */
+const fmt = (t: string) =>
+  esc(t)
+    .replace(/\[NEED: ([^\]]+)\]/g, '<mark class="need">NEED: $1</mark>')
+    .replace(
+      / (\S{1,14})$/,
+      '&nbsp;$1',
+    ); /* keep the last word with the one before it: no orphans in older browsers */
 /* [label](https://url) becomes a link with that label; otherwise www.domain.tld becomes a link to that site. */
 const link = (t: string) => {
-  const h = fmt(t), a = (href: string, label: string) => `<a class="link" href="${href}" target="_blank" rel="noopener">${label}</a>`;
+  const h = fmt(t),
+    a = (href: string, label: string) =>
+      `<a class="link" href="${href}" target="_blank" rel="noopener">${label}</a>`;
   return /\[[^\]]+\]\(https?:[^)]+\)/.test(h)
     ? h.replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, (_, l, u) => a(u, l))
     : h.replace(/\bwww\.[a-z0-9-]+(?:\.[a-z0-9-]+)+/gi, (d) => a(`https://${d}`, d));
 };
-const facts = [['Role', story.role], ['Scope', story.scope ?? type], ['Team', story.team], ['Status', story.status]].filter(([, v]) => v) as [string, string][];
+const facts = [
+  ['Role', story.role],
+  ['Scope', story.scope ?? type],
+  ['Team', story.team],
+  ['Status', story.status],
+].filter(([, v]) => v) as [string, string][];
 const description = story.statement.replace(/\[NEED: [^\]]+\]/g, '').trim();
 ---
+
 <Base title={`${name} · Matej Toman`} description={description} image={still(hero)}>
   <header class="hdr" id="hdr">
-    <a class="brand link" href="/">← Matej Toman<i class="caret" aria-hidden="true"></i> <span>Senior Product Designer</span></a>
-    <nav><button class="link" id="aboutBtn" type="button" aria-expanded="false" aria-controls="about">About</button><a class="link" href={site.resume}>Résumé</a><a class="link" href={`mailto:${site.email}`}>Email</a></nav>
+    <a class="brand link" href="/">
+      ← Matej Toman<i class="caret" aria-hidden="true"></i> <span>Senior Product Designer</span>
+    </a>
+    <nav>
+      <button class="link" id="aboutBtn" type="button" aria-expanded="false" aria-controls="about">
+        About
+      </button>
+      <a class="link" href={site.resume}>
+        Résumé
+      </a>
+      <a class="link" href={`mailto:${site.email}`}>
+        Email
+      </a>
+    </nav>
   </header>
   <About />
   <main class="cs">
-    <p class="cs-meta"><span>{name}</span><span>{year}</span></p>
+    <p class="cs-meta">
+      <span>{name}</span>
+      <span>{year}</span>
+    </p>
 
     <section class="cs-intro rv">
       <h1 set:html={fmt(story.statement)} />
       <dl class="cs-facts">
-        {facts.map(([k, v]) => <div><dt>{k}</dt><dd set:html={link(v)} /></div>)}
+        {facts.map(([k, v]) => (
+          <div>
+            <dt>{k}</dt>
+            <dd set:html={link(v)} />
+          </div>
+        ))}
       </dl>
     </section>
 
-    <figure class="cs-hero" id="hero"><Media k={hero} lazy={false} controls alt={`${name}, ${type}`} /></figure>
+    <figure class="cs-hero" id="hero">
+      <Media k={hero} lazy={false} controls alt={`${name}, ${type}`} />
+    </figure>
 
     {story.stats && (
       <section class="cs-stats rv" aria-label="In numbers">
-        {story.stats.map((x) => <div><b>{x.n}</b><span>{x.l}</span>{x.src && <small>{x.src}</small>}</div>)}
+        {story.stats.map((x) => (
+          <div>
+            <b>{x.n}</b>
+            <span>{x.l}</span>
+            {x.src && <small>{x.src}</small>}
+          </div>
+        ))}
       </section>
     )}
 
     {story.sections.map((s, i) => (
       <section class:list={['cs-row', 'rv', { flip: i % 2 === 1, solo: !paired[i] }]}>
         <div class="cs-txt">
-          <span class="cs-n">{String(i + 1).padStart(2, '0')}{s.tag && <> · {s.tag}</>}</span>
+          <span class="cs-n">
+            {String(i + 1).padStart(2, '0')}
+            {s.tag && <> · {s.tag}</>}
+          </span>
           <h2 set:html={fmt(s.h)} />
-          <div class="cs-p">{s.p.map((t) => <p set:html={fmt(t)} />)}</div>
+          <div class="cs-p">
+            {s.p.map((t) => (
+              <p set:html={fmt(t)} />
+            ))}
+          </div>
         </div>
-        {paired[i] && <figure class="cs-img"><Media k={paired[i]} controls sizes="(max-width: 900px) 100vw, 50vw" /></figure>}
+        {paired[i] && (
+          <figure class="cs-img">
+            <Media k={paired[i]} controls sizes="(max-width: 900px) 100vw, 50vw" />
+          </figure>
+        )}
       </section>
     ))}
 
@@ -95,15 +160,28 @@ const description = story.statement.replace(/\[NEED: [^\]]+\]/g, '').trim();
       <section class="cs-gal" aria-label={`${name} work`}>
         {rows.map((r) => (
           <div class={`row ${r.kind}`}>
-            {r.items.map((g) => <Media k={g} class="rv" controls sizes={r.kind === 'wide' ? '100vw' : r.kind === 'square' || r.kind === 'pair' ? '50vw' : '33vw'} />)}
+            {r.items.map((g) => (
+              <Media
+                k={g}
+                class="rv"
+                controls
+                sizes={
+                  r.kind === 'wide' ? '100vw' : r.kind === 'square' || r.kind === 'pair' ? '50vw' : '33vw'
+                }
+              />
+            ))}
           </div>
         ))}
       </section>
     )}
 
     <nav class="cs-next" id="csNext" data-next={nextSlug}>
-      <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
-      <a class="link" href={`/work/${nextSlug}`}>Next&nbsp;&nbsp;&nbsp;{next.name} →</a>
+      <a class="link" href={`mailto:${site.email}`}>
+        {site.email}
+      </a>
+      <a class="link" href={`/work/${nextSlug}`}>
+        Next&nbsp;&nbsp;&nbsp;{next.name} →
+      </a>
     </nav>
   </main>
   <script>
@@ -112,95 +190,307 @@ const description = story.statement.replace(/\[NEED: [^\]]+\]/g, '').trim();
     warmUp([document.getElementById('csNext')?.dataset.next ?? '']);
     const hero = document.getElementById('hero')!;
     requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('in')));
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }), { rootMargin: '0px 0px -8% 0px' });
+    const io = new IntersectionObserver(
+      (es) =>
+        es.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        }),
+      { rootMargin: '0px 0px -8% 0px' },
+    );
     document.querySelectorAll('.rv').forEach((el) => io.observe(el));
     wireVideos();
 
     /* About opens over the case, the same panel as on the homepage */
-    const about = document.getElementById('about')!, aboutBtn = document.getElementById('aboutBtn')!; let aboutOpen = false;
+    const about = document.getElementById('about')!,
+      aboutBtn = document.getElementById('aboutBtn')!;
+    let aboutOpen = false;
     headerAutoHide(() => aboutOpen);
     function setAbout(open: boolean) {
-      aboutOpen = open; aboutBtn.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('dim-grid', open);
+      aboutOpen = open;
+      aboutBtn.setAttribute('aria-expanded', String(open));
+      document.body.classList.toggle('dim-grid', open);
       if (open) {
         about.hidden = false;
-        about.querySelectorAll<HTMLElement>('tr').forEach((tr, i) => (tr.style.transitionDelay = REDUCE ? '0ms' : `${Math.min(i * 24, 400)}ms`));
-        requestAnimationFrame(() => requestAnimationFrame(() => about.classList.add('open'))); document.getElementById('hdr')!.classList.remove('hide');
-      } else { about.classList.remove('open'); setTimeout(() => { if (!aboutOpen) about.hidden = true; }, 500); }
+        about
+          .querySelectorAll<HTMLElement>('tr')
+          .forEach((tr, i) => (tr.style.transitionDelay = REDUCE ? '0ms' : `${Math.min(i * 24, 400)}ms`));
+        requestAnimationFrame(() => requestAnimationFrame(() => about.classList.add('open')));
+        document.getElementById('hdr')!.classList.remove('hide');
+      } else {
+        about.classList.remove('open');
+        setTimeout(() => {
+          if (!aboutOpen) about.hidden = true;
+        }, 500);
+      }
     }
     aboutBtn.addEventListener('click', () => setAbout(!aboutOpen));
-    document.getElementById('aboutClose')!.addEventListener('click', () => { setAbout(false); aboutBtn.focus(); });
-    document.addEventListener('click', (e) => { if (aboutOpen && !about.contains(e.target as Node) && e.target !== aboutBtn) setAbout(false); });
-    addEventListener('keydown', (e) => { if (e.key === 'Escape' && aboutOpen) setAbout(false); });
+    document.getElementById('aboutClose')!.addEventListener('click', () => {
+      setAbout(false);
+      aboutBtn.focus();
+    });
+    document.addEventListener('click', (e) => {
+      if (aboutOpen && !about.contains(e.target as Node) && e.target !== aboutBtn) setAbout(false);
+    });
+    addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && aboutOpen) setAbout(false);
+    });
   </script>
 </Base>
 
 <style is:global>
-  .cs{padding-top:72px}
-  .cs-meta{display:flex;justify-content:space-between;padding:0 var(--pad) 8px}
-  .cs-meta span:last-child{color:var(--mute)}
+  .cs {
+    padding-top: 72px;
+  }
+  .cs-meta {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 var(--pad) 8px;
+  }
+  .cs-meta span:last-child {
+    color: var(--mute);
+  }
 
   /* V2 (Figma WF 35:55): intro 50:50, hero full width, then each claim in a 50:50 row with its image, sides alternating */
-  .cs-intro{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:48px var(--pad) 72px}
-  .cs-intro h1{font:400 clamp(28px,2.8vw,44px)/1.18 var(--sans);letter-spacing:-0.02em;max-width:24ch}
-  .cs-facts{display:grid;gap:14px;align-content:start;padding-top:8px}
-  .cs-facts dt{color:var(--mute)}
-  .cs-facts dd{max-width:52ch}
+  .cs-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 48px var(--pad) 72px;
+  }
+  .cs-intro h1 {
+    font: 400 clamp(28px, 2.8vw, 44px)/1.18 var(--sans);
+    letter-spacing: -0.02em;
+    max-width: 24ch;
+  }
+  .cs-facts {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+    padding-top: 8px;
+  }
+  .cs-facts dt {
+    color: var(--mute);
+  }
+  .cs-facts dd {
+    max-width: 52ch;
+  }
 
-  .cs-hero{position:relative;margin:0 var(--pad) 8px;border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;clip-path:inset(0 4% 0 4% round var(--r));opacity:0;transition:clip-path var(--reveal) var(--ease),opacity var(--reveal) var(--ease)}
-  .cs-hero.in{clip-path:inset(0 0 0 0 round var(--r));opacity:1}
-  .cs-hero img,.cs-hero video{width:100%;height:100%;object-fit:cover}
-  .cs-hero .vwrap{position:absolute;inset:0}
+  .cs-hero {
+    position: relative;
+    margin: 0 var(--pad) 8px;
+    border-radius: var(--r);
+    overflow: hidden;
+    aspect-ratio: 16/9;
+    clip-path: inset(0 4% 0 4% round var(--r));
+    opacity: 0;
+    transition:
+      clip-path var(--reveal) var(--ease),
+      opacity var(--reveal) var(--ease);
+  }
+  .cs-hero.in {
+    clip-path: inset(0 0 0 0 round var(--r));
+    opacity: 1;
+  }
+  .cs-hero img,
+  .cs-hero video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cs-hero .vwrap {
+    position: absolute;
+    inset: 0;
+  }
 
   /* one gap between all media on the page: 8px (hero, rows, closing gallery) */
-  .cs-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch;padding:0 var(--pad);margin-bottom:8px}
-  .cs-txt{align-self:center}
-  .cs-txt{padding:48px 64px 48px 0}
-  .cs-row.flip .cs-img{order:-1}
-  .cs-row.flip .cs-txt{padding:48px 0 48px 64px}
-  .cs-row.solo{margin:48px 0 56px}
-  .cs-row.solo.flip .cs-txt{grid-column:2}
-  .cs-n{display:block;font:12px/1 var(--mono);color:var(--mute);margin-bottom:16px}
-  .cs-txt h2{font:400 clamp(22px,1.9vw,30px)/1.25 var(--sans);letter-spacing:-0.015em;max-width:24ch;margin-bottom:20px}
-  .cs-p{color:var(--mute);max-width:52ch;font-size:13px;line-height:1.65}
-  .cs-p p+p{margin-top:14px}
-  .cs-img{border-radius:var(--r);overflow:hidden;min-height:100%}
-  .cs-img img,.cs-img video,.cs-img .vwrap{width:100%;height:100%;object-fit:cover}
+  .cs-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    align-items: stretch;
+    padding: 0 var(--pad);
+    margin-bottom: 8px;
+  }
+  .cs-txt {
+    align-self: center;
+  }
+  .cs-txt {
+    padding: 48px 64px 48px 0;
+  }
+  .cs-row.flip .cs-img {
+    order: -1;
+  }
+  .cs-row.flip .cs-txt {
+    padding: 48px 0 48px 64px;
+  }
+  .cs-row.solo {
+    margin: 48px 0 56px;
+  }
+  .cs-row.solo.flip .cs-txt {
+    grid-column: 2;
+  }
+  .cs-n {
+    display: block;
+    font: 12px/1 var(--mono);
+    color: var(--mute);
+    margin-bottom: 16px;
+  }
+  .cs-txt h2 {
+    font: 400 clamp(22px, 1.9vw, 30px)/1.25 var(--sans);
+    letter-spacing: -0.015em;
+    max-width: 24ch;
+    margin-bottom: 20px;
+  }
+  .cs-p {
+    color: var(--mute);
+    max-width: 52ch;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .cs-p p + p {
+    margin-top: 14px;
+  }
+  .cs-img {
+    border-radius: var(--r);
+    overflow: hidden;
+    min-height: 100%;
+  }
+  .cs-img img,
+  .cs-img video,
+  .cs-img .vwrap {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 
   /* big numbers: project facts first, market context marked with its source */
-  .cs-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:48px 8px;padding:56px var(--pad) 64px}
-  .cs-stats div{display:grid;gap:10px;align-content:start}
-  .cs-stats b{font:400 clamp(40px,5vw,76px)/1 var(--sans);letter-spacing:-0.035em}
-  .cs-stats span{max-width:24ch}
-  .cs-stats small{color:var(--mute);font:11px/1.4 var(--mono)}
-
-  .need{background:none;color:var(--acc);border:1px dashed var(--acc);border-radius:2px;padding:0 4px;font:12px/1.6 var(--mono)}
-
-  .cs-gal{display:grid;gap:8px;padding:0 var(--pad)}
-  .cs-gal .row{display:grid;gap:8px}
-  .cs-gal .row.square,.cs-gal .row.pair{grid-template-columns:repeat(2,1fr)}
-  .cs-gal .row.pair{align-items:start}
-  .cs-gal .row.tall{grid-template-columns:repeat(3,1fr);align-items:start}
-  .cs-gal img,.cs-gal video{width:100%;border-radius:var(--r)}
-  .rv{opacity:0;transform:translateY(32px);transition:opacity var(--reveal) var(--ease),transform var(--reveal) var(--ease)}
-  .rv.in{opacity:1;transform:none}
-  .cs-next{display:flex;justify-content:space-between;padding:32px 0 20px;margin:24px var(--pad) 0}
-  @media (max-width:900px){
-    .cs-intro,.cs-row{grid-template-columns:1fr}.cs-intro{gap:32px}
-    .cs-row{margin-bottom:24px}
-    .cs-row .cs-txt,.cs-row.flip .cs-txt{padding:56px 0 28px;grid-column:auto}
-    .cs-row.flip .cs-img{order:0}
-    .cs-row.solo{margin:16px 0 32px}
+  .cs-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 48px 8px;
+    padding: 56px var(--pad) 64px;
   }
-  @media (max-width:600px){
-    .cs-hero{aspect-ratio:4/3}
-    .cs-intro{padding:24px var(--pad) 40px}
-    .cs-p{font-size:14px}
-    .cs-gal .row.square{grid-template-columns:1fr}
-    .cs-gal .row.tall{grid-template-columns:repeat(2,1fr)}
+  .cs-stats div {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+  .cs-stats b {
+    font: 400 clamp(40px, 5vw, 76px)/1 var(--sans);
+    letter-spacing: -0.035em;
+  }
+  .cs-stats span {
+    max-width: 24ch;
+  }
+  .cs-stats small {
+    color: var(--mute);
+    font: 11px/1.4 var(--mono);
+  }
+
+  .need {
+    background: none;
+    color: var(--acc);
+    border: 1px dashed var(--acc);
+    border-radius: 2px;
+    padding: 0 4px;
+    font: 12px/1.6 var(--mono);
+  }
+
+  .cs-gal {
+    display: grid;
+    gap: 8px;
+    padding: 0 var(--pad);
+  }
+  .cs-gal .row {
+    display: grid;
+    gap: 8px;
+  }
+  .cs-gal .row.square,
+  .cs-gal .row.pair {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cs-gal .row.pair {
+    align-items: start;
+  }
+  .cs-gal .row.tall {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+  }
+  .cs-gal img,
+  .cs-gal video {
+    width: 100%;
+    border-radius: var(--r);
+  }
+  .rv {
+    opacity: 0;
+    transform: translateY(32px);
+    transition:
+      opacity var(--reveal) var(--ease),
+      transform var(--reveal) var(--ease);
+  }
+  .rv.in {
+    opacity: 1;
+    transform: none;
+  }
+  .cs-next {
+    display: flex;
+    justify-content: space-between;
+    padding: 32px 0 20px;
+    margin: 24px var(--pad) 0;
+  }
+  @media (max-width: 900px) {
+    .cs-intro,
+    .cs-row {
+      grid-template-columns: 1fr;
+    }
+    .cs-intro {
+      gap: 32px;
+    }
+    .cs-row {
+      margin-bottom: 24px;
+    }
+    .cs-row .cs-txt,
+    .cs-row.flip .cs-txt {
+      padding: 56px 0 28px;
+      grid-column: auto;
+    }
+    .cs-row.flip .cs-img {
+      order: 0;
+    }
+    .cs-row.solo {
+      margin: 16px 0 32px;
+    }
+  }
+  @media (max-width: 600px) {
+    .cs-hero {
+      aspect-ratio: 4/3;
+    }
+    .cs-intro {
+      padding: 24px var(--pad) 40px;
+    }
+    .cs-p {
+      font-size: 14px;
+    }
+    .cs-gal .row.square {
+      grid-template-columns: 1fr;
+    }
+    .cs-gal .row.tall {
+      grid-template-columns: repeat(2, 1fr);
+    }
     /* two per row on phones: drop an odd last image so no hole is left */
-    .cs-gal .row.tall > :nth-child(n+3):nth-child(odd):last-child{display:none}
+    .cs-gal .row.tall > :nth-child(n + 3):nth-child(odd):last-child {
+      display: none;
+    }
   }
-  @media (prefers-reduced-motion:reduce){.cs-hero,.rv{clip-path:none;opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce) {
+    .cs-hero,
+    .rv {
+      clip-path: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
 </style>

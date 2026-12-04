@@ -7,5 +7,7 @@ export const safeJson = (data: unknown): string =>
     .replace(/</g, '\\u003c')
     .replace(/>/g, '\\u003e')
     .replace(/&/g, '\\u0026')
-    .split(LS).join('\\u2028')
-    .split(PS).join('\\u2029');
+    .split(LS)
+    .join('\\u2028')
+    .split(PS)
+    .join('\\u2029');

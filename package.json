@@ -1,7 +1,12 @@
 {
-  "name": "site",
+  "name": "matejtoman.com",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio of Matej Toman, senior product designer. Astro, static, deployed on Vercel.",
+  "author": "Matej Toman (https://www.matejtoman.com)",
+  "license": "UNLICENSED",
+  "homepage": "https://www.matejtoman.com",
   "type": "module",
-  "version": "0.0.1",
   "engines": {
     "node": ">=22.23.4"
   },
@@ -11,11 +16,18 @@
     "preview": "astro preview",
     "astro": "astro",
     "images": "node scripts/images.mjs",
-    "videos": "sh scripts/videos.sh"
+    "videos": "sh scripts/videos.sh",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@fontsource/geist": "^5.3.0",
     "@fontsource/roboto-mono": "^5.3.0",
     "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2",
+    "sharp": "^0.35.5"
   }
 }

@@ -1,0 +1,6 @@
+dist/
+node_modules/
+public/
+package-lock.json
+src/data/img-sizes.json
+src/data/logos.json
