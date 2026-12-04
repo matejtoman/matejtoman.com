@@ -128,4 +128,5 @@ export const site = {
   resume: '/resume.pdf',
   linkedin: 'https://www.linkedin.com/in/matejtoman/',
   x: 'https://x.com/matejtoman',
+  github: 'https://github.com/matejtoman',
 };

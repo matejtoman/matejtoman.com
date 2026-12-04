@@ -58,7 +58,7 @@ const open = ['Open', 'to', 'new', 'challenges,'];
     <ul>{logos.map((l) => <li role="img" aria-label={l.n} style={`--logo:url(/logos/${l.k}.${l.e});--h:${l.h};aspect-ratio:${l.r}`} />)}</ul>
   </section>
   <footer class="ftr">
-    <div><a href={`mailto:${site.email}`}>{site.email}</a><a href={site.linkedin}>LinkedIn</a><a href={site.x}>X</a></div>
+    <div><a href={`mailto:${site.email}`}>{site.email}</a><a href={site.linkedin}>LinkedIn</a><a href={site.x}>X</a><a href={site.github}>GitHub</a></div>
     <span><button class="link" id="motionBtn" type="button" hidden>Pause motion</button>© {new Date().getFullYear()}</span>
   </footer>
 
