@@ -119,6 +119,16 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    {
+      "source": "/case-studies",
+      "destination": "https://mt-case-studies.vercel.app/case-studies"
+    },
+    {
+      "source": "/case-studies/:path*",
+      "destination": "https://mt-case-studies.vercel.app/case-studies/:path*"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
